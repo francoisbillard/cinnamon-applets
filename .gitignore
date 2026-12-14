@@ -1,0 +1,14 @@
+# fichiers générés ou temporaires
+__pycache__/
+*.pyc
+*.mo
+*~
+*.swp
+.directory
+# conflits de synchronisation Dropbox
+*conflicted copy*
+*copie en conflit*
+# notes de travail privées (pour Claude), jamais publiées
+CLAUDE.md
+# premier prototype WebGL de Jello : gardé sur le disque, hors du dépôt
+jello/index.html

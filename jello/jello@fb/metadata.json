@@ -1,0 +1,11 @@
+{
+    "uuid": "jello@fb",
+    "name": "Jello",
+    "description": "A jelly cube bouncing in a box: grab it, throw it, shake it.",
+    "version": "1.1.1",
+    "max-instances": 1,
+    "multiversion": false,
+    "author": "François Billard",
+    "contributors": "François Billard",
+    "comments": "A tribute to the jelly cube of the SGI workstations running IRIX.\nMass-spring physics, 3D rendering drawn with Cairo.\nMade with Claude.\n© 2026 François Billard"
+}

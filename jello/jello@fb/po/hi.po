@@ -1,0 +1,253 @@
+# Jello (jello@fb) — हिन्दी.
+msgid ""
+msgstr ""
+"Project-Id-Version: jello@fb 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 22:01+0100\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid ""
+"Drag the jelly: grab and throw it · drag the background: tilt the box\n"
+"Right click: orbit the camera · Wheel: zoom"
+msgstr ""
+"जेली खींचें: पकड़ें और फेंकें · पृष्ठभूमि खींचें: डिब्बा झुकाएँ\n"
+"दायाँ क्लिक: कैमरा घुमाएँ · व्हील: ज़ूम"
+
+msgid "ACTIONS"
+msgstr "क्रियाएँ"
+
+msgid "≋ Shake"
+msgstr "≋ हिलाएँ"
+
+msgid "⤓ Drop"
+msgstr "⤓ गिराएँ"
+
+msgid "▶ Resume"
+msgstr "▶ जारी रखें"
+
+msgid "❚❚ Pause"
+msgstr "❚❚ रोकें"
+
+msgid "⟲ Straighten"
+msgstr "⟲ सीधा करें"
+
+msgid "↻ Auto-rotate"
+msgstr "↻ स्वतः घुमाव"
+
+msgid "⚙ Settings"
+msgstr "⚙ सेटिंग्स"
+
+msgid "ⓘ About"
+msgstr "ⓘ परिचय"
+
+msgid "SHAPE"
+msgstr "आकार"
+
+msgid "Stiffness"
+msgstr "कठोरता"
+
+msgid "Viscosity"
+msgstr "श्यानता"
+
+msgid "Gravity"
+msgstr "गुरुत्व"
+
+msgid "Detail"
+msgstr "विवरण"
+
+msgid "View"
+msgstr "दृश्य"
+
+msgid "Springs"
+msgstr "स्प्रिंग"
+
+msgid "Wireframe"
+msgstr "वायरफ़्रेम"
+
+msgid "Live icon"
+msgstr "जीवंत आइकन"
+
+msgid "Camera"
+msgstr "कैमरा"
+
+msgid "Defaults"
+msgstr "डिफ़ॉल्ट"
+
+msgid "Automatic"
+msgstr "स्वचालित"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "a jelly toy"
+msgstr "जेली का खिलौना"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "CREATED BY"
+msgstr "निर्माता"
+
+msgid "TRIBUTE"
+msgstr "श्रद्धांजलि"
+
+msgid ""
+"To the jelly cube of the Silicon Graphics workstations running IRIX, "
+"wobbling in its glass box."
+msgstr ""
+"IRIX पर चलने वाले Silicon Graphics वर्कस्टेशनों के उस जेली क्यूब को, जो अपने काँच के डिब्बे "
+"में थरथराता था।"
+
+msgid "UNDER THE HOOD"
+msgstr "अंदर की बात"
+
+msgid "DID YOU KNOW?"
+msgstr "क्या आप जानते हैं?"
+
+msgid ""
+"With “Live icon”, the panel jelly shivers when the processor is busy and "
+"jumps at every notification."
+msgstr ""
+"“जीवंत आइकन” के साथ, पैनल की जेली प्रोसेसर व्यस्त होने पर काँपती है और हर सूचना पर उछलती "
+"है।"
+
+#, javascript-format
+msgid "%s: %s particles, %s triangles"
+msgstr "%s: %s कण, %s त्रिभुज"
+
+#, javascript-format
+msgid "physics %s steps/s, Cairo drawing %s"
+msgstr "भौतिकी %s चरण/सेकंड, Cairo चित्रण %s"
+
+msgid "paused ❚❚"
+msgstr "रुका हुआ ❚❚"
+
+msgid "asleep, using no CPU 💤"
+msgstr "सो रही है, CPU नहीं ले रही 💤"
+
+msgid "moving"
+msgstr "गतिमान"
+
+msgid "Cube"
+msgstr "घन"
+
+msgid "Duck"
+msgstr "बत्तख"
+
+msgid "Teddy"
+msgstr "भालू"
+
+msgid "Glouglou"
+msgstr "ग्लूग्लू"
+
+msgid "Donut"
+msgstr "डोनट"
+
+msgid "Jellyfish"
+msgstr "जेलीफ़िश"
+msgid "Pikachu"
+msgstr "Pikachu"
+
+
+msgid "Neon green"
+msgstr "नियॉन हरा"
+
+msgid "Neon pink"
+msgstr "नियॉन गुलाबी"
+
+msgid "Neon yellow"
+msgstr "नियॉन पीला"
+
+msgid "Neon orange"
+msgstr "नियॉन नारंगी"
+
+msgid "Electric blue"
+msgstr "बिजली नीला"
+
+msgid "Neon purple"
+msgstr "नियॉन बैंगनी"
+
+msgid "Physics"
+msgstr "भौतिकी"
+
+msgid "Viscosity (0 = wobbles for a long time, 10 = thick, settles quickly)"
+msgstr "श्यानता (0 = देर तक थरथराती है, 10 = गाढ़ी, जल्दी शांत होती है)"
+
+msgid "Appearance"
+msgstr "रूप"
+
+msgid "Model"
+msgstr "मॉडल"
+
+msgid "Model detail (1 = coarse, 8 = normal, 20 = very fine)"
+msgstr "मॉडल का विवरण (1 = मोटा, 8 = सामान्य, 20 = बहुत बारीक)"
+
+msgid "Jelly color"
+msgstr "जेली का रंग"
+
+msgid "Window size"
+msgstr "विंडो का आकार"
+
+msgid "Show the internal springs"
+msgstr "आंतरिक स्प्रिंग दिखाएँ"
+
+msgid ""
+"Live icon: the panel jelly shivers when the processor is busy and jumps at "
+"notifications"
+msgstr "जीवंत आइकन: प्रोसेसर व्यस्त होने पर पैनल की जेली काँपती है और सूचनाओं पर उछलती है"
+
+msgid ""
+"Camera inset: side view of the scene, with a wireframe camera showing the "
+"tilt of the view"
+msgstr ""
+"कैमरा इनसेट: दृश्य का बगल से चित्र, वायरफ़्रेम कैमरे के साथ जो दृश्य का झुकाव दिखाता है"
+
+msgid "English"
+msgstr "English"
+
+msgid "中文"
+msgstr "中文"
+
+msgid "हिन्दी"
+msgstr "हिन्दी"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "Français"
+msgstr "Français"
+
+msgid "العربية"
+msgstr "العربية"
+
+msgid "বাংলা"
+msgstr "বাংলা"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Русский"
+msgstr "Русский"
+
+msgid "اردو"
+msgstr "اردو"
+
+msgid "Jello"
+msgstr "Jello"
+
+msgid "A jelly cube bouncing in a box: grab it, throw it, shake it."
+msgstr "डिब्बे में उछलता जेली क्यूब: पकड़ें, फेंकें, हिलाएँ।"
+
+msgid ""
+"A tribute to the jelly cube of the SGI workstations running IRIX.\n"
+"Mass-spring physics, 3D rendering drawn with Cairo.\n"
+"Made with Claude.\n"
+"© 2026 François Billard"
+msgstr ""
+"IRIX पर चलने वाले SGI वर्कस्टेशनों के जेली क्यूब को श्रद्धांजलि।\n"
+"द्रव्यमान-स्प्रिंग भौतिकी, Cairo से बना 3D चित्रण।\n"
+"Made with Claude.\n"
+"© 2026 François Billard"

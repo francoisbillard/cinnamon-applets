@@ -1,0 +1,107 @@
+{
+    "head-physics": {
+        "type": "header",
+        "description": "Physics"
+    },
+    "stiffness": {
+        "type": "scale",
+        "default": 900,
+        "min": 20,
+        "max": 3000,
+        "step": 5,
+        "description": "Stiffness"
+    },
+    "damping": {
+        "type": "scale",
+        "default": 1.8,
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "description": "Viscosity (0 = wobbles for a long time, 10 = thick, settles quickly)"
+    },
+    "gravity": {
+        "type": "scale",
+        "default": 10,
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "description": "Gravity"
+    },
+    "head-look": {
+        "type": "header",
+        "description": "Appearance"
+    },
+    "model": {
+        "type": "combobox",
+        "default": "cube",
+        "description": "Model",
+        "options": {
+            "Cube": "cube",
+            "Duck": "canard",
+            "Teddy": "ourson",
+            "Glouglou": "glouglou",
+            "Donut": "donut",
+            "Pikachu": "pikachu"
+        }
+    },
+    "finesse": {
+        "type": "scale",
+        "default": 8,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "description": "Model detail (1 = coarse, 8 = normal, 20 = very fine)"
+    },
+    "color": {
+        "type": "colorchooser",
+        "default": "rgb(57,255,20)",
+        "description": "Jelly color"
+    },
+    "view-size": {
+        "type": "spinbutton",
+        "default": 440,
+        "min": 240,
+        "max": 900,
+        "step": 20,
+        "units": "px",
+        "description": "Window size"
+    },
+    "show-springs": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the internal springs"
+    },
+    "wireframe": {
+        "type": "switch",
+        "default": false,
+        "description": "Wireframe"
+    },
+    "live-icon": {
+        "type": "switch",
+        "default": true,
+        "description": "Live icon: the panel jelly shivers when the processor is busy and jumps at notifications"
+    },
+    "camera-gizmo": {
+        "type": "switch",
+        "default": true,
+        "description": "Camera inset: side view of the scene, with a wireframe camera showing the tilt of the view"
+    },
+    "language": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Language",
+        "options": {
+            "Automatic": "auto",
+            "English": "en",
+            "中文": "zh_CN",
+            "हिन्दी": "hi",
+            "Español": "es",
+            "Français": "fr",
+            "العربية": "ar",
+            "বাংলা": "bn",
+            "Português": "pt",
+            "Русский": "ru",
+            "اردو": "ur"
+        }
+    }
+}

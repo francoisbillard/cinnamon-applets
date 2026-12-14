@@ -1,0 +1,97 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-general"],
+        "page-general": {
+            "type": "page",
+            "title": "Général",
+            "sections": ["sec-location", "sec-panel", "sec-refresh"]
+        },
+        "sec-location": {
+            "type": "section",
+            "title": "Lieu",
+            "keys": ["location-name", "location-sub", "latitude", "longitude", "location-help"]
+        },
+        "sec-panel": {
+            "type": "section",
+            "title": "Panneau et alertes",
+            "keys": ["show-temp", "show-rain-hint", "rain-notify"]
+        },
+        "sec-refresh": {
+            "type": "section",
+            "title": "Actualisation",
+            "keys": ["refresh-minutes", "nowcast-minutes"]
+        }
+    },
+    "location-name": {
+        "type": "entry",
+        "default": "Paris",
+        "description": "Nom affiché"
+    },
+    "location-sub": {
+        "type": "entry",
+        "default": "Île-de-France, France",
+        "description": "Sous-titre"
+    },
+    "latitude": {
+        "type": "spinbutton",
+        "default": 48.8566,
+        "min": -90,
+        "max": 90,
+        "step": 0.0001,
+        "digits": 4,
+        "units": "°",
+        "description": "Latitude"
+    },
+    "longitude": {
+        "type": "spinbutton",
+        "default": 2.3522,
+        "min": -180,
+        "max": 180,
+        "step": 0.0001,
+        "digits": 4,
+        "units": "°",
+        "description": "Longitude"
+    },
+    "location-help": {
+        "type": "label",
+        "description": "Astuce : le plus simple est de choisir le lieu depuis la carte ou la recherche de l'applet."
+    },
+    "show-temp": {
+        "type": "switch",
+        "default": true,
+        "description": "Afficher la température dans le panneau"
+    },
+    "show-rain-hint": {
+        "type": "switch",
+        "default": true,
+        "description": "Indiquer l'arrivée de la pluie dans le panneau (☂ 14h25)"
+    },
+    "rain-notify": {
+        "type": "switch",
+        "default": true,
+        "description": "Notification quand la pluie arrive dans l'heure"
+    },
+    "refresh-minutes": {
+        "type": "spinbutton",
+        "default": 20,
+        "min": 5,
+        "max": 180,
+        "step": 5,
+        "units": "min",
+        "description": "Actualisation des prévisions"
+    },
+    "nowcast-minutes": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 5,
+        "max": 30,
+        "step": 1,
+        "units": "min",
+        "description": "Actualisation de la pluie dans l'heure"
+    },
+    "favorites": {
+        "type": "generic",
+        "default": []
+    }
+}

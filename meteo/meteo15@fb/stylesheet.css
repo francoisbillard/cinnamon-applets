@@ -1,0 +1,226 @@
+/* ---------- Météo 15 jours : thème sombre "glass" indépendant du thème du bureau ---------- */
+
+.m15-root {
+    background-gradient-direction: vertical;
+    background-gradient-start: #1c2d48;
+    background-gradient-end: #0e1626;
+    border-radius: 14px;
+    padding: 14px 16px 12px 16px;
+    color: #e8eef7;
+    font-size: 13px;
+    spacing: 12px;
+}
+
+/* ----- En-tête ----- */
+.m15-header { spacing: 10px; }
+.m15-loc-icon { color: #ff6b6b; icon-size: 22px; padding-top: 3px; }
+.m15-loc-name { font-size: 20px; font-weight: bold; color: #ffffff; }
+.m15-loc-sub { font-size: 11.5px; color: #8fa3bf; }
+
+.m15-hbtn {
+    border-radius: 9px;
+    padding: 6px 10px;
+    background-color: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #dbe6f5;
+    spacing: 6px;
+}
+.m15-hbtn:hover { background-color: rgba(255,255,255,0.14); }
+.m15-hbtn:active, .m15-hbtn:checked { background-color: rgba(79,195,247,0.30); border-color: rgba(79,195,247,0.6); }
+.m15-hbtn-icon { icon-size: 16px; }
+.m15-hbtn-label { font-size: 12px; font-weight: bold; }
+.m15-star-btn { border-radius: 8px; padding: 3px 5px; color: #8fa3bf; }
+.m15-star-btn:hover { background-color: rgba(255,213,79,0.18); color: #ffd54f; }
+.m15-star-icon { icon-size: 18px; }
+.m15-star-on { color: #ffd54f; }
+
+/* ----- Cartes ----- */
+.m15-columns { spacing: 14px; }
+.m15-col { spacing: 12px; }
+.m15-card {
+    background-color: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 12px 14px;
+    spacing: 8px;
+}
+.m15-card-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: #8fa3bf;
+}
+.m15-card-title-accent { color: #4fc3f7; }
+
+/* ----- Conditions actuelles ----- */
+.m15-now { spacing: 14px; }
+.m15-now-temp { font-size: 50px; font-weight: 300; color: #ffffff; }
+.m15-now-desc { font-size: 15px; font-weight: bold; color: #ffffff; }
+.m15-now-feel { font-size: 12px; color: #9fb2cc; }
+.m15-details { spacing: 6px; }
+.m15-detail-row { spacing: 10px; }
+.m15-detail { spacing: 0; width: 96px; }
+.m15-detail-k { font-size: 10.5px; color: #7f93ae; }
+.m15-detail-v { font-size: 13px; font-weight: bold; color: #e8eef7; }
+
+/* ----- Pluie dans l'heure ----- */
+.m15-rain-summary { font-size: 14px; font-weight: bold; color: #ffffff; }
+.m15-rain-dry { color: #9be7a8; }
+.m15-rain-wet { color: #6fd0ff; }
+.m15-rain-source { font-size: 10px; color: #6c7f99; }
+
+/* ----- Heure par heure ----- */
+.m15-hour-col { width: 37px; spacing: 2px; }
+.m15-hour-time { font-size: 11px; color: #9fb2cc; text-align: center; }
+.m15-hour-now { color: #4fc3f7; font-weight: bold; }
+.m15-hour-icon { icon-size: 26px; }
+
+/* ----- 15 jours ----- */
+.m15-days { spacing: 1px; }
+.m15-day-btn {
+    border-radius: 8px;
+    padding: 3px 8px;
+}
+.m15-day-btn:hover { background-color: rgba(255,255,255,0.08); }
+.m15-day-selected { background-color: rgba(79,195,247,0.18); }
+.m15-day-selected:hover { background-color: rgba(79,195,247,0.26); }
+.m15-day-row { spacing: 8px; }
+.m15-day-name { width: 92px; font-weight: bold; color: #e8eef7; }
+.m15-day-date { font-weight: normal; color: #7f93ae; font-size: 11px; }
+.m15-day-weekend { color: #ffcf7a; }
+.m15-day-icon { icon-size: 28px; }
+.m15-day-precip { width: 68px; font-size: 11.5px; color: #6fd0ff; }
+.m15-day-precip-none { color: #4d5e77; }
+.m15-day-min { width: 30px; text-align: right; color: #8fb4e0; font-size: 13px; }
+.m15-day-max { width: 30px; color: #ffffff; font-weight: bold; font-size: 13px; }
+.m15-day-wind { width: 62px; font-size: 11.5px; color: #9fb2cc; }
+.m15-day-wind-strong { color: #ffb74d; font-weight: bold; }
+.m15-legend { font-size: 10.5px; color: #6c7f99; }
+
+/* ----- Carte / lieux ----- */
+.m15-map-frame {
+    background-color: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+}
+.m15-badge {
+    background-color: rgba(9,16,30,0.82);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 9px;
+    padding: 1px 4px 2px 2px;
+    spacing: 1px;
+}
+.m15-badge-active { border: 2px solid #ff6b6b; background-color: rgba(120,30,40,0.85); }
+.m15-badge:hover { background-color: rgba(79,195,247,0.55); border-color: #4fc3f7; }
+.m15-badge-icon { icon-size: 20px; }
+.m15-badge-temp { font-size: 12px; font-weight: bold; color: #ffffff; }
+.m15-badge-name { font-size: 9px; color: #b9c8dd; text-align: center; }
+.m15-map-hint { font-size: 11px; color: #8fa3bf; }
+
+.m15-side { spacing: 10px; width: 330px; }
+.m15-entry {
+    border-radius: 9px;
+    padding: 7px 10px;
+    background-color: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ffffff;
+    caret-color: #4fc3f7;
+    selected-color: #0e1626;
+    selection-background-color: #4fc3f7;
+    font-size: 13px;
+}
+.m15-entry:focus { border-color: #4fc3f7; }
+.m15-entry StLabel.hint-text { color: #6c7f99; }
+.m15-list { spacing: 2px; }
+.m15-item {
+    border-radius: 8px;
+    padding: 6px 10px;
+    spacing: 8px;
+}
+.m15-item:hover { background-color: rgba(255,255,255,0.09); }
+.m15-item-icon { icon-size: 16px; color: #8fa3bf; }
+.m15-item-star { icon-size: 16px; color: #ffd54f; }
+.m15-item-name { font-weight: bold; color: #ffffff; }
+.m15-item-sub { font-size: 11px; color: #7f93ae; }
+.m15-item-del { border-radius: 6px; padding: 2px 6px; color: #7f93ae; }
+.m15-item-del:hover { background-color: rgba(255,107,107,0.25); color: #ff8a8a; }
+.m15-empty { font-size: 11.5px; color: #6c7f99; padding: 4px 10px; }
+
+/* ----- Divers ----- */
+.m15-footer { font-size: 10px; color: #5d708a; }
+.m15-message { font-size: 14px; color: #9fb2cc; padding: 40px; text-align: center; }
+.m15-error { color: #ff8a8a; }
+
+/* ----- Sélecteur rapide des favoris ----- */
+.m15-hbtn-on { background-color: rgba(255,213,79,0.20); border-color: rgba(255,213,79,0.55); }
+.m15-favpanel {
+    background-color: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,213,79,0.25);
+    border-radius: 12px;
+    padding: 10px 12px;
+    spacing: 8px;
+}
+.m15-chip {
+    background-color: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 10px;
+    padding: 0 2px 0 0;
+}
+.m15-chip-active { border-color: #ff6b6b; background-color: rgba(255,107,107,0.14); }
+.m15-chip-main { border-radius: 10px; padding: 5px 8px; }
+.m15-chip-main:hover { background-color: rgba(79,195,247,0.22); }
+.m15-chip-icon { icon-size: 26px; }
+.m15-chip-name { font-weight: bold; color: #ffffff; font-size: 12.5px; }
+.m15-chip-sub { font-size: 10px; color: #7f93ae; }
+.m15-chip-temp { font-size: 15px; font-weight: bold; color: #ffffff; padding-left: 4px; }
+.m15-chip-del { border-radius: 6px; padding: 2px 6px; color: #7f93ae; font-size: 11px; }
+.m15-chip-del:hover { background-color: rgba(255,107,107,0.28); color: #ff8a8a; }
+
+/* ----- Indice de confiance ----- */
+.m15-conf-badge { font-size: 11.5px; font-weight: bold; }
+.m15-conf-detail { font-size: 11px; color: #9fb2cc; }
+
+/* ----- Menu discret, à propos, documentation ----- */
+.m15-more-btn { border-radius: 9px; padding: 7px 5px; color: #6c7f99; }
+.m15-more-btn:hover { background-color: rgba(255,255,255,0.08); color: #dbe6f5; }
+.m15-more-on { background-color: rgba(255,255,255,0.10); color: #dbe6f5; }
+.m15-more-icon { icon-size: 16px; }
+.m15-moremenu {
+    background-color: #17243a;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 5px;
+    spacing: 1px;
+    min-width: 250px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+.m15-moremenu-item { border-radius: 7px; padding: 7px 10px; }
+.m15-moremenu-item:hover { background-color: rgba(79,195,247,0.20); }
+.m15-moremenu-icon { icon-size: 16px; color: #8fa3bf; }
+.m15-moremenu-label { color: #e8eef7; font-size: 12.5px; }
+
+.m15-doc-text { font-size: 12px; color: #c3d0e2; }
+.m15-about-title { font-size: 26px; font-weight: bold; color: #ffffff; }
+.m15-about-version { font-size: 12px; color: #8fa3bf; }
+.m15-about-desc { font-size: 13px; }
+.m15-link { color: #4fc3f7; font-size: 12px; padding: 2px 0; }
+.m15-link:hover { color: #9be0ff; text-decoration: underline; }
+
+/* ----- Indicateurs de chargement ----- */
+.m15-searching { spacing: 10px; padding: 8px 10px; }
+.m15-searching-label { font-size: 12px; color: #9fb2cc; font-style: italic; }
+.m15-map-spinner { background-color: rgba(9,16,30,0.75); border-radius: 21px; padding: 6px; border: 1px solid rgba(79,195,247,0.6); }
+
+/* ----- Menu déroulant des favoris ----- */
+.m15-favmenu { min-width: 300px; spacing: 2px; }
+.m15-favmenu-row { border-radius: 8px; spacing: 2px; padding-right: 4px; }
+.m15-favmenu-active { background-color: rgba(255,107,107,0.14); }
+.m15-favmenu-item { border-radius: 8px; padding: 5px 8px; }
+.m15-favmenu-item:hover { background-color: rgba(79,195,247,0.20); }
+.m15-favmenu-sep { height: 1px; background-color: rgba(255,255,255,0.10); margin: 4px 6px; }
+
+/* ----- Icônes jour / nuit des prévisions 15 jours ----- */
+.m15-night-icon { icon-size: 20px; width: 22px; }
+.m15-day-hdr { padding: 0 8px; }
+.m15-day-hdr-day, .m15-day-hdr-night { font-size: 9.5px; color: #7f93ae; text-align: center; }
+.m15-day-hdr-day { width: 28px; }
+.m15-day-hdr-night { width: 22px; }

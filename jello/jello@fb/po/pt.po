@@ -1,0 +1,256 @@
+# Jello (jello@fb) — Português.
+msgid ""
+msgstr ""
+"Project-Id-Version: jello@fb 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 22:01+0100\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid ""
+"Drag the jelly: grab and throw it · drag the background: tilt the box\n"
+"Right click: orbit the camera · Wheel: zoom"
+msgstr ""
+"Arraste a gelatina: pegue e jogue · arraste o fundo: incline a caixa\n"
+"Clique direito: girar a câmera · Roda: zoom"
+
+msgid "ACTIONS"
+msgstr "AÇÕES"
+
+msgid "≋ Shake"
+msgstr "≋ Sacudir"
+
+msgid "⤓ Drop"
+msgstr "⤓ Soltar"
+
+msgid "▶ Resume"
+msgstr "▶ Retomar"
+
+msgid "❚❚ Pause"
+msgstr "❚❚ Pausa"
+
+msgid "⟲ Straighten"
+msgstr "⟲ Endireitar"
+
+msgid "↻ Auto-rotate"
+msgstr "↻ Giro auto"
+
+msgid "⚙ Settings"
+msgstr "⚙ Ajustes"
+
+msgid "ⓘ About"
+msgstr "ⓘ Sobre"
+
+msgid "SHAPE"
+msgstr "FORMA"
+
+msgid "Stiffness"
+msgstr "Rigidez"
+
+msgid "Viscosity"
+msgstr "Viscosidade"
+
+msgid "Gravity"
+msgstr "Gravidade"
+
+msgid "Detail"
+msgstr "Detalhe"
+
+msgid "View"
+msgstr "Vista"
+
+msgid "Springs"
+msgstr "Molas"
+
+msgid "Wireframe"
+msgstr "Aramado"
+
+msgid "Live icon"
+msgstr "Ícone vivo"
+
+msgid "Camera"
+msgstr "Câmera"
+
+msgid "Defaults"
+msgstr "Padrões"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "a jelly toy"
+msgstr "um brinquedo de gelatina"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "CREATED BY"
+msgstr "CRIADO POR"
+
+msgid "TRIBUTE"
+msgstr "HOMENAGEM"
+
+msgid ""
+"To the jelly cube of the Silicon Graphics workstations running IRIX, "
+"wobbling in its glass box."
+msgstr ""
+"Ao cubo de gelatina das estações Silicon Graphics com IRIX, que tremia na "
+"sua caixa de vidro."
+
+msgid "UNDER THE HOOD"
+msgstr "POR DENTRO"
+
+msgid "DID YOU KNOW?"
+msgstr "VOCÊ SABIA?"
+
+msgid ""
+"With “Live icon”, the panel jelly shivers when the processor is busy and "
+"jumps at every notification."
+msgstr ""
+"Com «Ícone vivo», a gelatina do painel treme quando o processador está "
+"ocupado e pula a cada notificação."
+
+#, javascript-format
+msgid "%s: %s particles, %s triangles"
+msgstr "%s: %s partículas, %s triângulos"
+
+#, javascript-format
+msgid "physics %s steps/s, Cairo drawing %s"
+msgstr "física %s passos/s, desenho Cairo %s"
+
+msgid "paused ❚❚"
+msgstr "em pausa ❚❚"
+
+msgid "asleep, using no CPU 💤"
+msgstr "dormindo, sem gastar CPU 💤"
+
+msgid "moving"
+msgstr "em movimento"
+
+msgid "Cube"
+msgstr "Cubo"
+
+msgid "Duck"
+msgstr "Pato"
+
+msgid "Teddy"
+msgstr "Ursinho"
+
+msgid "Glouglou"
+msgstr "Glouglou"
+
+msgid "Donut"
+msgstr "Donut"
+
+msgid "Jellyfish"
+msgstr "Água-viva"
+msgid "Pikachu"
+msgstr "Pikachu"
+
+
+msgid "Neon green"
+msgstr "Verde neon"
+
+msgid "Neon pink"
+msgstr "Rosa neon"
+
+msgid "Neon yellow"
+msgstr "Amarelo neon"
+
+msgid "Neon orange"
+msgstr "Laranja neon"
+
+msgid "Electric blue"
+msgstr "Azul elétrico"
+
+msgid "Neon purple"
+msgstr "Roxo neon"
+
+msgid "Physics"
+msgstr "Física"
+
+msgid "Viscosity (0 = wobbles for a long time, 10 = thick, settles quickly)"
+msgstr "Viscosidade (0 = treme por muito tempo, 10 = espessa, acalma rápido)"
+
+msgid "Appearance"
+msgstr "Aparência"
+
+msgid "Model"
+msgstr "Modelo"
+
+msgid "Model detail (1 = coarse, 8 = normal, 20 = very fine)"
+msgstr "Detalhe dos modelos (1 = grosseiro, 8 = normal, 20 = muito fino)"
+
+msgid "Jelly color"
+msgstr "Cor da gelatina"
+
+msgid "Window size"
+msgstr "Tamanho da janela"
+
+msgid "Show the internal springs"
+msgstr "Mostrar as molas internas"
+
+msgid ""
+"Live icon: the panel jelly shivers when the processor is busy and jumps at "
+"notifications"
+msgstr ""
+"Ícone vivo: a gelatina do painel treme quando o processador está ocupado e "
+"pula com as notificações"
+
+msgid ""
+"Camera inset: side view of the scene, with a wireframe camera showing the "
+"tilt of the view"
+msgstr ""
+"Quadro da câmera: vista lateral da cena, com uma câmera aramada que mostra a "
+"inclinação da vista"
+
+msgid "English"
+msgstr "English"
+
+msgid "中文"
+msgstr "中文"
+
+msgid "हिन्दी"
+msgstr "हिन्दी"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "Français"
+msgstr "Français"
+
+msgid "العربية"
+msgstr "العربية"
+
+msgid "বাংলা"
+msgstr "বাংলা"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Русский"
+msgstr "Русский"
+
+msgid "اردو"
+msgstr "اردو"
+
+msgid "Jello"
+msgstr "Jello"
+
+msgid "A jelly cube bouncing in a box: grab it, throw it, shake it."
+msgstr "Um cubo de gelatina que quica numa caixa: pegue, jogue, sacuda."
+
+msgid ""
+"A tribute to the jelly cube of the SGI workstations running IRIX.\n"
+"Mass-spring physics, 3D rendering drawn with Cairo.\n"
+"Made with Claude.\n"
+"© 2026 François Billard"
+msgstr ""
+"Homenagem ao cubo de gelatina das estações SGI com IRIX.\n"
+"Física massa-mola, renderização 3D desenhada com Cairo.\n"
+"Made with Claude.\n"
+"© 2026 François Billard"

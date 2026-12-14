@@ -1,0 +1,68 @@
+{
+    "head-values": {
+        "type": "header",
+        "description": "Valeurs suivies"
+    },
+    "isins": {
+        "type": "list",
+        "description": "Codes ISIN (ex. FR0000120271) ou tickers Yahoo (ex. AAPL, TTE.PA)",
+        "columns": [
+            {"id": "isin", "title": "ISIN / ticker", "type": "string"},
+            {"id": "label", "title": "Nom court (optionnel)", "type": "string"},
+            {"id": "show", "title": "Dans le panneau", "type": "boolean", "default": true}
+        ],
+        "default": [
+            {"isin": "FR0000120271", "label": "Total", "show": true},
+            {"isin": "FR0000121014", "label": "LVMH", "show": true},
+            {"isin": "LU1681043599", "label": "CW8", "show": false}
+        ]
+    },
+    "preferred-exchange": {
+        "type": "entry",
+        "default": "PAR",
+        "description": "Place de cotation préférée (code Yahoo : PAR, AMS, GER, LSE, NMS, NYQ…)",
+        "tooltip": "Quand un ISIN est coté sur plusieurs places, celle-ci est choisie en priorité."
+    },
+    "head-display": {
+        "type": "header",
+        "description": "Affichage"
+    },
+    "panel-mode": {
+        "type": "combobox",
+        "default": "all",
+        "description": "Dans le panneau",
+        "options": {
+            "Toutes les valeurs cochées": "all",
+            "Défilement (une à la fois)": "rotate",
+            "Icône seule": "icon"
+        }
+    },
+    "rotate-interval": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 2,
+        "max": 60,
+        "step": 1,
+        "units": "secondes",
+        "description": "Durée d'affichage en mode défilement",
+        "dependency": "panel-mode=rotate"
+    },
+    "show-price-in-panel": {
+        "type": "switch",
+        "default": true,
+        "description": "Afficher le cours dans le panneau (sinon seulement la variation)"
+    },
+    "refresh-interval": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 120,
+        "step": 1,
+        "units": "minutes",
+        "description": "Fréquence de mise à jour"
+    },
+    "symbol-cache": {
+        "type": "generic",
+        "default": {}
+    }
+}
