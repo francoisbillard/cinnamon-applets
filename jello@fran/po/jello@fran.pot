@@ -192,8 +192,10 @@ msgstr ""
 #: applet.js: MODELS settings-schema.json->model->options
 msgid "Jellyfish"
 msgstr ""
-msgid "Pikachu"
-msgstr "Pikachu"
+
+#: applet.js: MODELS settings-schema.json->model->options
+msgid "Teapot"
+msgstr ""
 
 
 #: applet.js: SWATCHES

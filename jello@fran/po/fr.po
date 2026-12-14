@@ -149,8 +149,10 @@ msgstr "Donut"
 
 msgid "Jellyfish"
 msgstr "Méduse"
-msgid "Pikachu"
-msgstr "Pikachu"
+
+#: applet.js: MODELS settings-schema.json->model->options
+msgid "Teapot"
+msgstr "Théière"
 
 
 msgid "Neon green"

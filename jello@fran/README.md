@@ -4,7 +4,7 @@
 
 Jello is a Cinnamon applet that pays tribute to the jelly cube demo of the Silicon Graphics workstations running IRIX. A soft-body object made of jelly bounces around a glass box. You can grab it, throw it, shake it and turn the box upside down, and gravity always pulls it back down.
 
-![Jello popup: the jelly cube wobbling in its glass box, with the settings panel open](screenshot.png)
+![Jello popup: a soft jelly cube pulled by one corner inside its glass box, with the controls and settings below](screenshot.png)
 
 The panel shows a tiny live version of the jelly. Click it to open the popup with the full simulation.
 
@@ -14,7 +14,7 @@ The panel shows a tiny live version of the jelly. Click it to open the popup wit
 
 - **Real soft-body physics**: a mass-spring lattice with shape matching, so the jelly squishes, wobbles and settles back into shape.
 - **Gravity stays fixed in the world.** Tilt or flip the box and the contents fall. The floor and its checkerboard never rotate; only the box does.
-- **Six models**: Cube, Duck, Teddy, Glouglou (a googly-eyed blob), Donut and Jellyfish (it swims on its own while the popup is open).
+- **Seven models**: Cube, Duck, Teddy, Glouglou (a googly-eyed blob), Donut, Teapot (the famous Utah teapot of 3D graphics) and Jellyfish (it swims on its own while the popup is open).
 - **Hands-on control**:
   - drag the jelly to grab and throw it;
   - drag the background to tilt the box;
@@ -98,11 +98,15 @@ Click the jelly in your panel to open the popup.
 | Right-drag | Orbit the camera |
 | Mouse wheel | Zoom in and out |
 
-Pick a model in the **SHAPE** row, use the **ACTIONS** row to play with it, and click a color dot to repaint the jelly.
+Under the view, a single row holds all the controls:
+
+- on the left, the **model** menu (for example **◆ Cube ▾**);
+- then the **actions** as icons: ≋ Shake, ⤓ Drop, ❚❚ Pause, ⟲ Straighten and ↻ Auto-rotate (hover an icon to see its name);
+- on the right, the **colors**, then **ⓘ**, which slides in the About panel: version, credits and live statistics (particle and triangle counts, drawing time).
 
 ### Settings
 
-Click **⚙ Settings** to unfold the settings panel inside the popup:
+The settings sit right below, always visible in the popup:
 
 | Setting | What it does |
 |---|---|
@@ -117,8 +121,6 @@ Click **⚙ Settings** to unfold the settings panel inside the popup:
 | Camera | Show the camera inset |
 | 🌐 Language | Automatic, or one of the 10 languages |
 | Defaults | Reset the physics and display settings |
-
-Click **ⓘ About** to see the version, the credits and live statistics: particle and triangle counts, and the drawing time.
 
 ## How it works
 

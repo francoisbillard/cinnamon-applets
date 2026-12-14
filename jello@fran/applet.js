@@ -216,42 +216,19 @@ function meduseParts() {
     return p;
 }
 
-// Pikachu : corps et tête ronds, grandes oreilles pointues à bouts noirs, joues rouges,
-// yeux noirs, queue en zigzag (plusieurs capsules).
-function pikachuParts() {
-    let p = [
-        // corps
-        S([0, -0.28, 0], [0.72, 0.78, 0.62], 0, { main: 1 }),
-        // tête
-        S([0, 0.52, 0.05], 0.52, 0, { main: 1 }),
-        // oreilles (capsules inclinées)
-        CA([-0.32, 1.05, 0], [0.11, 0.58], 0, { main: 1, r: [0, 0, 0.45] }),
-        CA([0.32, 1.05, 0], [0.11, 0.58], 0, { main: 1, r: [0, 0, -0.45] }),
-        // bouts d'oreilles noirs
-        S([-0.42, 1.42, 0], 0.13, BLACK, { opaque: 1 }),
-        S([0.42, 1.42, 0], 0.13, BLACK, { opaque: 1 }),
-        // yeux
-        S([-0.18, 0.60, 0.42], 0.09, BLACK, { opaque: 1, deco: 1 }),
-        S([0.18, 0.60, 0.42], 0.09, BLACK, { opaque: 1, deco: 1 }),
-        // joues rouges
-        S([-0.38, 0.42, 0.32], 0.14, 0xff3333, { opaque: 1, deco: 1 }),
-        S([0.38, 0.42, 0.32], 0.14, 0xff3333, { opaque: 1, deco: 1 }),
-        // nez
-        S([0, 0.48, 0.48], 0.035, BLACK, { opaque: 1, deco: 1 }),
-        // bras
-        S([-0.58, -0.05, 0.12], [0.18, 0.26, 0.16], 0, { main: 1, r: [0, 0, 0.55] }),
-        S([0.58, -0.05, 0.12], [0.18, 0.26, 0.16], 0, { main: 1, r: [0, 0, -0.55] }),
-        // pieds
-        S([-0.28, -0.92, 0.12], [0.24, 0.16, 0.28], 0, { main: 1 }),
-        S([0.28, -0.92, 0.12], [0.24, 0.16, 0.28], 0, { main: 1 }),
-        // queue en zigzag (éclair)
-        ROD([0.25, -0.15, -0.48], [0.65, 0.25, -0.58], 0.075, 0, { main: 1 }),
-        ROD([0.65, 0.25, -0.58], [0.35, 0.55, -0.68], 0.075, 0, { main: 1 }),
-        ROD([0.35, 0.55, -0.68], [0.85, 0.88, -0.72], 0.07, 0, { main: 1 }),
+// Théière de l'Utah (Martin Newell, 1975) : le modèle fétiche de l'infographie 3D, des démos SGI aux moteurs actuels.
+// Corps bombé, rebord et couvercle avec son bouton, bec droit qui remonte, anse en C.
+function theiereParts() {
+    const k = 1, P = v => v.map(x => x * k);
+    return [
+        S(P([0, -0.25, 0]), P([0.82, 0.6, 0.82]), 0, { main: 1 }),                                   // corps
+        TO(P([0, 0.3, 0]), [0.45 * k, 0.06 * k, Math.PI * 2], 0, { main: 1, r: [Math.PI / 2, 0, 0] }),  // rebord
+        DO(P([0, 0.3, 0]), P([0.46, 0.2, 0.46]), 0, { main: 1 }),                                     // couvercle
+        S(P([0, 0.56, 0]), P([0.1, 0.08, 0.1]), 0, { main: 1 }),                                      // bouton
+        ROD(P([0.55, -0.42, 0]), P([1.12, 0.2, 0]), 0.11 * k, 0, { main: 1 }),                        // bec, d'un seul segment
+        TO(P([-0.82, -0.15, 0]), [0.3 * k, 0.085 * k, Math.PI * 1.2], 0, { main: 1, r: [0, 0, Math.PI * 0.4] }),  // anse
     ];
-    return p;
 }
-
 
 const MODELS = [
     { id: "cube", name: "Cube", color: 0x39ff14, R: 1, h: 1 / 3, scale: 1.5, parts: [BX([0, 0, 0], [2, 2, 2], 0, { main: 1, seg: 12 })] },
@@ -277,7 +254,7 @@ const MODELS = [
         TO([0, -0.12, 0.78], [0.28, 0.045, Math.PI], 0x2a0a3a, { opaque: 1, deco: 1, r: [-0.2, 0, Math.PI] }),
         S([-0.45, -1.0, 0.2], [0.3, 0.15, 0.36], 0, { main: 1 }), S([0.45, -1.0, 0.2], [0.3, 0.15, 0.36], 0, { main: 1 })] },
     { id: "donut", name: "Donut", scale: 2, color: 0xff1fa9, parts: donutParts() },
-    { id: "pikachu", name: "Pikachu", scale: 2, color: 0xffe14a, parts: pikachuParts() },
+    { id: "theiere", name: "Teapot", scale: 2, R: 1.35, color: 0xff8c1a, parts: theiereParts() },
     // swim : nage (période, part de contraction) ; drag : frein de l'eau
     { id: "meduse", name: "Jellyfish", scale: 2, h: 0.22, meshScale: 0.5, color: 0x00c8ff, drag: 2, buoy: 0.7,
       swim: { T: 1.3, D: 0.45, on: 4, off: 2, lift: 1.45, squeeze: 0.3, right: 6 }, parts: meduseParts() },

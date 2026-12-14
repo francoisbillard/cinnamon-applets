@@ -1,20 +1,18 @@
 # Cinnamon applets
 
-A small collection of applets for the **Cinnamon** desktop (Linux Mint), by François Billard.
+Three applets for the **Cinnamon** desktop (Linux Mint), by François Billard.
 
-Each applet is a folder named after its UUID (for example `jello@fran`): that folder is the applet itself, the one that gets installed. Open it to see the applet's features and its own instructions.
+| | Applet | What it does |
+|---|---|---|
+| 🟩 | [**Jello**](jello@fran/) | A wobbly jelly cube in your panel. Grab it, throw it, shake it, flip its glass box: gravity always wins. A tribute to the SGI/IRIX jelly cube demo. |
+| 🌦️ | [**Météo 15 jours**](meteo15@fran/) | Weather for France: 15-day forecast, rain in the next hour, and a clickable map of France. Interface in French. |
+| 📈 | [**Bourse**](bourse@fran/) | Stock prices in your panel, from ISIN codes or Yahoo tickers. Interface in French. |
 
-| Applet | What it does |
-|---|---|
-| [**Jello**](jello@fran/) | A wobbly jelly cube in your panel. Grab it, throw it, shake it, and flip its glass box upside down: gravity always wins. A tribute to the SGI/IRIX jelly cube demo. |
-| [**Météo 15 jours**](meteo15@fran/) | A 15-day weather forecast, rain in the next hour and an interactive map of France (Open-Meteo, Météo-France AROME). |
-| [**Bourse**](bourse@fran/) | Stock prices in your panel, from ISIN codes or Yahoo tickers. |
-
-[![Jello](jello@fran/screenshot.png)](jello@fran/)
+Each applet is a folder named after its UUID. That folder is the applet itself: it is what gets installed. Open it to see a screenshot, the full feature list and the settings.
 
 ## Installation
 
-Every applet installs the same way: copy its UUID folder into `~/.local/share/cinnamon/applets/`, then add it to your panel.
+Copy the applet's folder into `~/.local/share/cinnamon/applets/`, then add it to your panel.
 
 With git:
 
@@ -24,7 +22,7 @@ mkdir -p ~/.local/share/cinnamon/applets
 cp -r cinnamon-applets/jello@fran ~/.local/share/cinnamon/applets/
 ```
 
-Without git, in a single command (replace `jello@fran` with the applet you want: `bourse@fran`, `meteo15@fran`):
+Without git, in a single command (replace `jello@fran` with `meteo15@fran` or `bourse@fran`):
 
 ```bash
 APPLET=jello@fran; mkdir -p ~/.local/share/cinnamon/applets && \
@@ -33,17 +31,21 @@ curl -L https://github.com/francoisbillard/cinnamon-applets/archive/refs/heads/m
 ```
 
 Then right-click your panel, choose **Applets**, select the applet and click **+** (Add to panel).
-
-If the applet does not show up in the list, restart Cinnamon with <kbd>Alt</kbd>+<kbd>F2</kbd>, then type `r` and press <kbd>Enter</kbd>.
-
-## Tools
-
-- `tools/build_meteo_assets.py` regenerates the map of France and the weather icons of `meteo15@fran`. Not needed to use the applet.
+If it does not show up in the list, restart Cinnamon with <kbd>Alt</kbd>+<kbd>F2</kbd>, then `r` and <kbd>Enter</kbd>.
 
 ## Requirements
 
-- Linux Mint, or any distribution running the Cinnamon desktop.
-- The applets are developed and tested on Linux Mint 22.3 with Cinnamon 6.6. Each applet's README lists anything extra it needs.
+Linux Mint, or any distribution running Cinnamon. The applets are developed and tested on Linux Mint 22.3 with Cinnamon 6.6. They need nothing else: no API key, no extra package.
+
+## Repository layout
+
+```
+bourse@fran/      Bourse applet
+jello@fran/       Jello applet
+meteo15@fran/     Météo 15 jours applet
+tools/            build_meteo_assets.py: regenerates the map of France and the weather icons
+                  of meteo15@fran (not needed to use the applet)
+```
 
 ## Credits
 
