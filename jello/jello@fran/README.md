@@ -42,12 +42,12 @@ The panel shows a tiny live version of the jelly. Click it to open the popup wit
 
 ## Installation
 
-Jello is part of the [cinnamon-applets](https://github.com/francoisbillard/cinnamon-applets) collection: the applet is the `jello@fb` folder of that repository. Copy that folder into your local applets directory:
+Jello is part of the [cinnamon-applets](https://github.com/francoisbillard/cinnamon-applets) collection: the applet is the `jello@fran` folder of that repository. Copy that folder into your local applets directory:
 
 ```bash
 git clone https://github.com/francoisbillard/cinnamon-applets.git
 mkdir -p ~/.local/share/cinnamon/applets
-cp -r cinnamon-applets/jello@fb ~/.local/share/cinnamon/applets/
+cp -r cinnamon-applets/jello@fran ~/.local/share/cinnamon/applets/
 ```
 
 Without git, a single command downloads and installs it:
@@ -55,7 +55,7 @@ Without git, a single command downloads and installs it:
 ```bash
 mkdir -p ~/.local/share/cinnamon/applets && \
 curl -L https://github.com/francoisbillard/cinnamon-applets/archive/refs/heads/main.tar.gz \
-  | tar xz --strip-components=1 -C ~/.local/share/cinnamon/applets 'cinnamon-applets-main/jello@fb'
+  | tar xz --strip-components=1 -C ~/.local/share/cinnamon/applets 'cinnamon-applets-main/jello@fran'
 ```
 
 Then add it to your panel:
@@ -71,10 +71,10 @@ Pull the latest version, replace the folder, then reload the applet:
 
 ```bash
 cd cinnamon-applets && git pull
-rm -rf ~/.local/share/cinnamon/applets/jello@fb
-cp -r jello@fb ~/.local/share/cinnamon/applets/
+rm -rf ~/.local/share/cinnamon/applets/jello@fran
+cp -r jello@fran ~/.local/share/cinnamon/applets/
 dbus-send --session --dest=org.Cinnamon.LookingGlass --type=method_call /org/Cinnamon/LookingGlass \
-  org.Cinnamon.LookingGlass.ReloadExtension string:'jello@fb' string:'APPLET'
+  org.Cinnamon.LookingGlass.ReloadExtension string:'jello@fran' string:'APPLET'
 ```
 
 Your settings are kept.
@@ -84,7 +84,7 @@ Your settings are kept.
 Remove Jello from the panel, then delete its folder:
 
 ```bash
-rm -rf ~/.local/share/cinnamon/applets/jello@fb
+rm -rf ~/.local/share/cinnamon/applets/jello@fran
 ```
 
 ## Usage
@@ -141,23 +141,23 @@ Everything is plain GJS (JavaScript for GNOME and Cinnamon) in a single file, `a
 
 ## Translations
 
-Translations live in `jello@fb/po/`:
+Translations live in `jello@fran/po/`:
 
-- `jello@fb.pot` is the template;
+- `jello@fran.pot` is the template;
 - each language has its own `<code>.po` file.
 
 The applet reads the `.po` files directly, so nothing needs to be compiled.
 
 To add a language:
 
-1. Copy `jello@fb.pot` to `<code>.po`, for example `de.po`, and fill in the `msgstr` lines.
+1. Copy `jello@fran.pot` to `<code>.po`, for example `de.po`, and fill in the `msgstr` lines.
 2. Add the language to the `LANGUAGES` list near the top of `applet.js`, with its name written in that language.
 3. Add the language to the `language` options in `settings-schema.json`.
 
 Check your file with:
 
 ```bash
-msgfmt --check --statistics -o /dev/null jello@fb/po/de.po
+msgfmt --check --statistics -o /dev/null jello@fran/po/de.po
 ```
 
 The non-English translations were machine-assisted and have not all been reviewed by native speakers yet. Corrections are very welcome.
@@ -167,11 +167,11 @@ The non-English translations were machine-assisted and have not all been reviewe
 From the root of the repository, after editing the source, copy it again and reload the applet without restarting Cinnamon:
 
 ```bash
-cd jello@fb && node --check applet.js \
-  && rm -rf ~/.local/share/cinnamon/applets/jello@fb \
-  && cp -r . ~/.local/share/cinnamon/applets/jello@fb \
+cd jello@fran && node --check applet.js \
+  && rm -rf ~/.local/share/cinnamon/applets/jello@fran \
+  && cp -r . ~/.local/share/cinnamon/applets/jello@fran \
   && dbus-send --session --dest=org.Cinnamon.LookingGlass --type=method_call /org/Cinnamon/LookingGlass \
-     org.Cinnamon.LookingGlass.ReloadExtension string:'jello@fb' string:'APPLET'
+     org.Cinnamon.LookingGlass.ReloadExtension string:'jello@fran' string:'APPLET'
 ```
 
 - Errors are logged to `~/.xsession-errors`.
@@ -180,7 +180,7 @@ cd jello@fb && node --check applet.js \
 ### Folder layout
 
 ```
-jello@fb/               the applet (this folder is what gets installed)
+jello@fran/               the applet (this folder is what gets installed)
 ├── applet.js           physics, models, rendering and user interface
 ├── stylesheet.css      popup styles
 ├── settings-schema.json

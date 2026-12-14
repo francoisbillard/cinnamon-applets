@@ -16,11 +16,11 @@ Applet pour Linux Mint Cinnamon (testé sur Cinnamon 6.6).
 
 ## Installation
 ```bash
-ln -sfn "$PWD/meteo15@fb" ~/.local/share/cinnamon/applets/meteo15@fb
+ln -sfn "$PWD/meteo15@fran" ~/.local/share/cinnamon/applets/meteo15@fran
 ```
 Ajoutez ensuite l'applet via *Paramètres système → Applets*. Pour recharger après une modification :
 ```bash
-gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon --method org.Cinnamon.ReloadXlet 'meteo15@fb' 'APPLET'
+gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon --method org.Cinnamon.ReloadXlet 'meteo15@fran' 'APPLET'
 ```
 
 ## Sources de données (gratuites, sans clé)

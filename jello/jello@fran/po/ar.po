@@ -1,10 +1,10 @@
-# Jello (jello@fb) — Português.
+# Jello (jello@fran) — العربية.
 msgid ""
 msgstr ""
-"Project-Id-Version: jello@fb 1.1.0\n"
+"Project-Id-Version: jello@fran 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 22:01+0100\n"
-"Language: pt\n"
+"Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -13,200 +13,197 @@ msgid ""
 "Drag the jelly: grab and throw it · drag the background: tilt the box\n"
 "Right click: orbit the camera · Wheel: zoom"
 msgstr ""
-"Arraste a gelatina: pegue e jogue · arraste o fundo: incline a caixa\n"
-"Clique direito: girar a câmera · Roda: zoom"
+"اسحب الهلام: أمسكه وارمِه · اسحب الخلفية: أمِل الصندوق\n"
+"النقر الأيمن: تدوير الكاميرا · العجلة: تكبير"
 
 msgid "ACTIONS"
-msgstr "AÇÕES"
+msgstr "إجراءات"
 
 msgid "≋ Shake"
-msgstr "≋ Sacudir"
+msgstr "≋ هزّ"
 
 msgid "⤓ Drop"
-msgstr "⤓ Soltar"
+msgstr "⤓ إسقاط"
 
 msgid "▶ Resume"
-msgstr "▶ Retomar"
+msgstr "▶ استئناف"
 
 msgid "❚❚ Pause"
-msgstr "❚❚ Pausa"
+msgstr "❚❚ إيقاف مؤقت"
 
 msgid "⟲ Straighten"
-msgstr "⟲ Endireitar"
+msgstr "⟲ تقويم"
 
 msgid "↻ Auto-rotate"
-msgstr "↻ Giro auto"
+msgstr "↻ دوران تلقائي"
 
 msgid "⚙ Settings"
-msgstr "⚙ Ajustes"
+msgstr "⚙ الإعدادات"
 
 msgid "ⓘ About"
-msgstr "ⓘ Sobre"
+msgstr "ⓘ حول"
 
 msgid "SHAPE"
-msgstr "FORMA"
+msgstr "الشكل"
 
 msgid "Stiffness"
-msgstr "Rigidez"
+msgstr "الصلابة"
 
 msgid "Viscosity"
-msgstr "Viscosidade"
+msgstr "اللزوجة"
 
 msgid "Gravity"
-msgstr "Gravidade"
+msgstr "الجاذبية"
 
 msgid "Detail"
-msgstr "Detalhe"
+msgstr "التفاصيل"
 
 msgid "View"
-msgstr "Vista"
+msgstr "العرض"
 
 msgid "Springs"
-msgstr "Molas"
+msgstr "النوابض"
 
 msgid "Wireframe"
-msgstr "Aramado"
+msgstr "إطار سلكي"
 
 msgid "Live icon"
-msgstr "Ícone vivo"
+msgstr "أيقونة حيّة"
 
 msgid "Camera"
-msgstr "Câmera"
+msgstr "الكاميرا"
 
 msgid "Defaults"
-msgstr "Padrões"
+msgstr "الافتراضي"
 
 msgid "Automatic"
-msgstr "Automático"
+msgstr "تلقائي"
 
 msgid "Language"
-msgstr "Idioma"
+msgstr "اللغة"
 
 msgid "a jelly toy"
-msgstr "um brinquedo de gelatina"
+msgstr "لعبة من الهلام"
 
 msgid "Close"
-msgstr "Fechar"
+msgstr "إغلاق"
 
 msgid "CREATED BY"
-msgstr "CRIADO POR"
+msgstr "من إعداد"
 
 msgid "TRIBUTE"
-msgstr "HOMENAGEM"
+msgstr "تحية"
 
 msgid ""
 "To the jelly cube of the Silicon Graphics workstations running IRIX, "
 "wobbling in its glass box."
 msgstr ""
-"Ao cubo de gelatina das estações Silicon Graphics com IRIX, que tremia na "
-"sua caixa de vidro."
+"إلى مكعّب الهلام في محطات عمل Silicon Graphics العاملة بنظام IRIX، الذي كان "
+"يرتجف في صندوقه الزجاجي."
 
 msgid "UNDER THE HOOD"
-msgstr "POR DENTRO"
+msgstr "خلف الكواليس"
 
 msgid "DID YOU KNOW?"
-msgstr "VOCÊ SABIA?"
+msgstr "هل تعلم؟"
 
 msgid ""
 "With “Live icon”, the panel jelly shivers when the processor is busy and "
 "jumps at every notification."
 msgstr ""
-"Com «Ícone vivo», a gelatina do painel treme quando o processador está "
-"ocupado e pula a cada notificação."
+"مع «أيقونة حيّة» يرتجف الهلام في اللوحة عندما يكون المعالج مشغولًا ويقفز مع كل "
+"إشعار."
 
 #, javascript-format
 msgid "%s: %s particles, %s triangles"
-msgstr "%s: %s partículas, %s triângulos"
+msgstr "%s: %s جسيمًا، %s مثلثًا"
 
 #, javascript-format
 msgid "physics %s steps/s, Cairo drawing %s"
-msgstr "física %s passos/s, desenho Cairo %s"
+msgstr "فيزياء %s خطوة/ث، رسم Cairo %s"
 
 msgid "paused ❚❚"
-msgstr "em pausa ❚❚"
+msgstr "متوقف مؤقتًا ❚❚"
 
 msgid "asleep, using no CPU 💤"
-msgstr "dormindo, sem gastar CPU 💤"
+msgstr "نائم، لا يستهلك المعالج 💤"
 
 msgid "moving"
-msgstr "em movimento"
+msgstr "في حركة"
 
 msgid "Cube"
-msgstr "Cubo"
+msgstr "مكعّب"
 
 msgid "Duck"
-msgstr "Pato"
+msgstr "بطة"
 
 msgid "Teddy"
-msgstr "Ursinho"
+msgstr "دبدوب"
 
 msgid "Glouglou"
-msgstr "Glouglou"
+msgstr "غلوغلو"
 
 msgid "Donut"
-msgstr "Donut"
+msgstr "دونات"
 
 msgid "Jellyfish"
-msgstr "Água-viva"
+msgstr "قنديل البحر"
 msgid "Pikachu"
 msgstr "Pikachu"
 
 
 msgid "Neon green"
-msgstr "Verde neon"
+msgstr "أخضر نيون"
 
 msgid "Neon pink"
-msgstr "Rosa neon"
+msgstr "وردي نيون"
 
 msgid "Neon yellow"
-msgstr "Amarelo neon"
+msgstr "أصفر نيون"
 
 msgid "Neon orange"
-msgstr "Laranja neon"
+msgstr "برتقالي نيون"
 
 msgid "Electric blue"
-msgstr "Azul elétrico"
+msgstr "أزرق كهربائي"
 
 msgid "Neon purple"
-msgstr "Roxo neon"
+msgstr "بنفسجي نيون"
 
 msgid "Physics"
-msgstr "Física"
+msgstr "الفيزياء"
 
 msgid "Viscosity (0 = wobbles for a long time, 10 = thick, settles quickly)"
-msgstr "Viscosidade (0 = treme por muito tempo, 10 = espessa, acalma rápido)"
+msgstr "اللزوجة (0 = يرتجف طويلًا، 10 = كثيف ويهدأ بسرعة)"
 
 msgid "Appearance"
-msgstr "Aparência"
+msgstr "المظهر"
 
 msgid "Model"
-msgstr "Modelo"
+msgstr "النموذج"
 
 msgid "Model detail (1 = coarse, 8 = normal, 20 = very fine)"
-msgstr "Detalhe dos modelos (1 = grosseiro, 8 = normal, 20 = muito fino)"
+msgstr "تفاصيل النماذج (1 = خشن، 8 = عادي، 20 = دقيق جدًا)"
 
 msgid "Jelly color"
-msgstr "Cor da gelatina"
+msgstr "لون الهلام"
 
 msgid "Window size"
-msgstr "Tamanho da janela"
+msgstr "حجم النافذة"
 
 msgid "Show the internal springs"
-msgstr "Mostrar as molas internas"
+msgstr "إظهار النوابض الداخلية"
 
 msgid ""
 "Live icon: the panel jelly shivers when the processor is busy and jumps at "
 "notifications"
 msgstr ""
-"Ícone vivo: a gelatina do painel treme quando o processador está ocupado e "
-"pula com as notificações"
+"أيقونة حيّة: يرتجف هلام اللوحة عندما يكون المعالج مشغولًا ويقفز مع الإشعارات"
 
 msgid ""
 "Camera inset: side view of the scene, with a wireframe camera showing the "
 "tilt of the view"
-msgstr ""
-"Quadro da câmera: vista lateral da cena, com uma câmera aramada que mostra a "
-"inclinação da vista"
+msgstr "إطار الكاميرا: منظر جانبي للمشهد مع كاميرا سلكية تُظهر ميل الرؤية"
 
 msgid "English"
 msgstr "English"
@@ -242,7 +239,7 @@ msgid "Jello"
 msgstr "Jello"
 
 msgid "A jelly cube bouncing in a box: grab it, throw it, shake it."
-msgstr "Um cubo de gelatina que quica numa caixa: pegue, jogue, sacuda."
+msgstr "مكعّب هلام يرتدّ في صندوق: أمسكه، ارمِه، هزّه."
 
 msgid ""
 "A tribute to the jelly cube of the SGI workstations running IRIX.\n"
@@ -250,7 +247,7 @@ msgid ""
 "Made with Claude.\n"
 "© 2026 François Billard"
 msgstr ""
-"Homenagem ao cubo de gelatina das estações SGI com IRIX.\n"
-"Física massa-mola, renderização 3D desenhada com Cairo.\n"
+"تحية لمكعّب الهلام في محطات عمل SGI بنظام IRIX.\n"
+"فيزياء الكتلة والنابض، رسم ثلاثي الأبعاد بواسطة Cairo.\n"
 "Made with Claude.\n"
 "© 2026 François Billard"

@@ -2,15 +2,15 @@
 
 A small collection of applets for the **Cinnamon** desktop (Linux Mint), by François Billard.
 
-Each applet has its own folder. Inside it, the folder named after the applet's UUID (for example `jello/jello@fb`) is the applet itself, the one that gets installed. Open an applet's folder to see its screenshot, its features and its own instructions.
+Each applet has its own folder. Inside it, the folder named after the applet's UUID (for example `jello/jello@fran`) is the applet itself, the one that gets installed. Open an applet's folder to see its screenshot, its features and its own instructions.
 
 | Applet | What it does |
 |---|---|
-| [**Jello**](jello/jello@fb/) | A wobbly jelly cube in your panel. Grab it, throw it, shake it, and flip its glass box upside down: gravity always wins. A tribute to the SGI/IRIX jelly cube demo. |
+| [**Jello**](jello/jello@fran/) | A wobbly jelly cube in your panel. Grab it, throw it, shake it, and flip its glass box upside down: gravity always wins. A tribute to the SGI/IRIX jelly cube demo. |
 | [**Météo 15 jours**](meteo/) | A 15-day weather forecast, rain in the next hour and an interactive map of France (Open-Meteo, Météo-France AROME). |
-| [**Bourse**](bourse/bourse@fb/) | Stock prices in your panel, from ISIN codes or Yahoo tickers. |
+| [**Bourse**](bourse/) | Stock prices in your panel, from ISIN codes or Yahoo tickers. |
 
-[![Jello](jello/jello@fb/screenshot.png)](jello/jello@fb/)
+[![Jello](jello/jello@fran/screenshot.png)](jello/jello@fran/)
 
 ## Installation
 
@@ -21,13 +21,13 @@ With git:
 ```bash
 git clone https://github.com/francoisbillard/cinnamon-applets.git
 mkdir -p ~/.local/share/cinnamon/applets
-cp -r cinnamon-applets/jello/jello@fb ~/.local/share/cinnamon/applets/
+cp -r cinnamon-applets/jello/jello@fran ~/.local/share/cinnamon/applets/
 ```
 
-Without git, in a single command (replace `jello/jello@fb` with the applet you want):
+Without git, in a single command (replace `jello/jello@fran` with the applet you want):
 
 ```bash
-APPLET=jello/jello@fb; mkdir -p ~/.local/share/cinnamon/applets && \
+APPLET=jello/jello@fran; mkdir -p ~/.local/share/cinnamon/applets && \
 curl -L https://github.com/francoisbillard/cinnamon-applets/archive/refs/heads/main.tar.gz \
   | tar xz --strip-components=2 -C ~/.local/share/cinnamon/applets "cinnamon-applets-main/$APPLET"
 ```

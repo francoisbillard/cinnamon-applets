@@ -1,5 +1,5 @@
 {
-    "uuid": "meteo15@fb",
+    "uuid": "meteo15@fran",
     "name": "Météo 15 jours",
     "description": "Prévisions météo sur 15 jours, pluie dans l'heure, carte de France interactive (Open-Meteo / Météo-France AROME).",
     "version": "1.0.0",

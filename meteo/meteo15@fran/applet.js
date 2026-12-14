@@ -18,7 +18,7 @@ const Pango = imports.gi.Pango;
 const PangoCairo = imports.gi.PangoCairo;
 const Cairo = imports.cairo;
 
-const UUID = "meteo15@fb";
+const UUID = "meteo15@fran";
 const UA = "Cinnamon-Meteo15-Applet/1.0";
 
 /* ======================================================================== */

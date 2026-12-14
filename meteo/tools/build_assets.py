@@ -8,7 +8,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APPLET = os.path.join(ROOT, "meteo15@fb")
+APPLET = os.path.join(ROOT, "meteo15@fran")
 
 
 # --------------------------------------------------------------------------- carte

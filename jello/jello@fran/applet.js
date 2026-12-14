@@ -20,7 +20,7 @@ const GLib = imports.gi.GLib;
 const Cairo = imports.cairo;
 const Pango = imports.gi.Pango;
 
-const UUID = "jello@fb";
+const UUID = "jello@fran";
 
 /* ---------------------------------------------------------------- traductions
  * Textes sources en anglais, entourés de _() ; traductions dans po/<langue>.po.

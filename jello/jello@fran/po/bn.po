@@ -1,7 +1,7 @@
-# Jello (jello@fb) — বাংলা.
+# Jello (jello@fran) — বাংলা.
 msgid ""
 msgstr ""
-"Project-Id-Version: jello@fb 1.1.0\n"
+"Project-Id-Version: jello@fran 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 22:01+0100\n"
 "Language: bn\n"
