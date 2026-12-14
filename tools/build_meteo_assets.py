@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère les ressources de l'applet : données de la carte de France et icônes météo SVG.
 
-Usage : python3 tools/build_assets.py <regions.geojson>
+Usage (depuis la racine du dépôt) : python3 tools/build_meteo_assets.py <regions.geojson>
 """
 import json
 import os

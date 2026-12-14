@@ -15,6 +15,7 @@ Applet pour Linux Mint Cinnamon (testé sur Cinnamon 6.6).
 - **Menu ⋮** (en haut à droite) : À propos (crédits, licences), Sources des données & aide (provenance de chaque donnée et lecture de l'interface), accès aux paramètres.
 
 ## Installation
+Depuis la racine du dépôt :
 ```bash
 ln -sfn "$PWD/meteo15@fran" ~/.local/share/cinnamon/applets/meteo15@fran
 ```
@@ -26,4 +27,4 @@ gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon --method or
 ## Sources de données (gratuites, sans clé)
 - api.open-meteo.com : prévisions et prévision immédiate
 - geocoding-api.open-meteo.com et geo.api.gouv.fr : recherche et géocodage inverse
-- Contours des régions : gregoiredavid/france-geojson (régénérer avec `tools/build_assets.py`)
+- Contours des régions : gregoiredavid/france-geojson (régénérer avec `tools/build_meteo_assets.py`, à la racine du dépôt)

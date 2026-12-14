@@ -35,7 +35,7 @@ Exemples : `FR0000120271` (TotalEnergies), `FR0000121014` (LVMH), `LU1681043599`
 ## Installation
 Depuis la racine du dépôt :
 ```bash
-ln -sfn "$PWD/bourse/bourse@fran" ~/.local/share/cinnamon/applets/bourse@fran
+ln -sfn "$PWD/bourse@fran" ~/.local/share/cinnamon/applets/bourse@fran
 ```
 Ajoutez ensuite l'applet via *Paramètres système → Applets*. Pour recharger après une modification :
 ```bash
