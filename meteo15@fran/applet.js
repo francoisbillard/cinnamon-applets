@@ -86,6 +86,20 @@ function wmoInfo(code, isDay) {
     return { desc: e[0], icon: icon };
 }
 
+/* Open-Meteo (best_match) peut renvoyer un code de pluie/neige (51-86) avec 0 mm de précipitations :
+   le code et la quantité viennent de modèles différents. Sans précipitation, on revient à la nébulosité. */
+function cleanCode(code, precip, cloud) {
+    if (code === null || code === undefined || precip === null || precip === undefined) return code;
+    if (code < 51 || code > 86 || precip >= 0.1) return code;
+    if (cloud === null || cloud === undefined) return 3;
+    return cloud < 15 ? 0 : cloud < 40 ? 1 : cloud < 75 ? 2 : 3;
+}
+
+function cleanCurrent(c) {
+    if (c) c.weather_code = cleanCode(c.weather_code, c.precipitation, c.cloud_cover);
+    return c;
+}
+
 function fmtHour(sec, withMin) {
     let d = new Date(sec * 1000);
     let h = d.getUTCHours(), m = d.getUTCMinutes();
@@ -308,7 +322,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
             "latitude=" + this.latitude.toFixed(4), "longitude=" + this.longitude.toFixed(4),
             "timezone=auto", "forecast_days=16", "wind_speed_unit=kmh",
             "current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
-            "hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,uv_index,visibility",
+            "hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,uv_index,visibility,cloud_cover",
             "daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,uv_index_max",
         ];
         return "https://api.open-meteo.com/v1/forecast?" + p.join("&");
@@ -327,6 +341,10 @@ class Meteo15Applet extends Applet.TextIconApplet {
     async _refreshForecast() {
         try {
             let data = await this._getJSON(this._forecastURL());
+            cleanCurrent(data.current);
+            if (data.hourly && data.hourly.weather_code)
+                data.hourly.weather_code = data.hourly.weather_code.map((c, k) =>
+                    cleanCode(c, data.hourly.precipitation[k], data.hourly.cloud_cover ? data.hourly.cloud_cover[k] : null));
             this._fc = data;
             this._switching = false;
             this._fcTime = Date.now();
@@ -368,10 +386,10 @@ class Meteo15Applet extends Applet.TextIconApplet {
         try {
             let url = "https://api.open-meteo.com/v1/forecast?latitude=" + CITIES.map(c => c.lat).join(",") +
                 "&longitude=" + CITIES.map(c => c.lon).join(",") +
-                "&current=temperature_2m,weather_code,is_day&timezone=auto";
+                "&current=temperature_2m,weather_code,is_day,precipitation,cloud_cover&timezone=auto";
             let data = await this._getJSON(url);
             if (!Array.isArray(data)) data = [data];
-            this._cities = data.map(d => d.current);
+            this._cities = data.map(d => cleanCurrent(d.current));
             this._citiesTime = Date.now();
             if (this._page === "map") this._renderMapBadges();
             if (this._mapArea) this._mapArea.queue_repaint();
@@ -1022,7 +1040,10 @@ class Meteo15Applet extends Applet.TextIconApplet {
             let t = label(isNow ? "Maint." : fmtHour(parseLocal(fc.hourly.time[i])), "m15-hour-time" + (isNow ? " m15-hour-now" : ""));
             t.x_align = Clutter.ActorAlign.CENTER;
             col.add_child(t);
-            let info = wmoInfo(fc.hourly.weather_code[i], fc.hourly.is_day[i]);
+            // colonne « Maint. » : mêmes conditions que la carte actuelle (current), pas le code horaire prévu
+            let info = isNow && fc.current
+                ? wmoInfo(fc.current.weather_code, fc.current.is_day)
+                : wmoInfo(fc.hourly.weather_code[i], fc.hourly.is_day[i]);
             let ic = this._icon(info.icon, "m15-hour-icon");
             ic.x_align = Clutter.ActorAlign.CENTER;
             col.add_child(ic);
@@ -1043,7 +1064,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
             let fc = this._fc, idx = this._hourIdx || [];
             if (!idx.length) { cr.$dispose(); return; }
             let cw = 37;
-            let temps = idx.map(i => fc.hourly.temperature_2m[i]);
+            let temps = idx.map((i, k) => (k === 0 && this._selectedDay === 0 && fc.current) ? fc.current.temperature_2m : fc.hourly.temperature_2m[i]);
             let tmin = Math.min(...temps), tmax = Math.max(...temps);
             if (tmax - tmin < 4) { let m = (tmax + tmin) / 2; tmin = m - 2; tmax = m + 2; }
             let T = 18, B = 46;
@@ -1774,10 +1795,10 @@ class Meteo15Applet extends Applet.TextIconApplet {
         if (key === this._favWxKey && Date.now() - this._favWxTime < 10 * 60 * 1000) return;
         try {
             let data = await this._getJSON("https://api.open-meteo.com/v1/forecast?latitude=" + list.map(f => f.lat).join(",") +
-                "&longitude=" + list.map(f => f.lon).join(",") + "&current=temperature_2m,weather_code,is_day&timezone=auto");
+                "&longitude=" + list.map(f => f.lon).join(",") + "&current=temperature_2m,weather_code,is_day,precipitation,cloud_cover&timezone=auto");
             if (!Array.isArray(data)) data = [data];
             this._favWx = {};
-            list.forEach((f, k) => { if (data[k]) this._favWx[f.lat + "," + f.lon] = data[k].current; });
+            list.forEach((f, k) => { if (data[k]) this._favWx[f.lat + "," + f.lon] = cleanCurrent(data[k].current); });
             this._favWxKey = key;
             this._favWxTime = Date.now();
             if (this._favOpen) this._renderFavPanel();
