@@ -54,4 +54,6 @@ tools/            build_meteo_assets.py: regenerates the map of France and the w
 
 ## License
 
-To be defined.
+MIT — see [LICENSE](LICENSE). Each applet folder also contains a copy, so it stays licensed when installed on its own.
+
+The France map data bundled with Météo 15 comes from IGN Admin Express (via france-geojson) and is under Licence Ouverte 2.0 / Etalab.

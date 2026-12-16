@@ -112,4 +112,6 @@ Les erreurs sont écrites dans `~/.xsession-errors`.
 
 ## Licence
 
-À définir.
+Code sous licence MIT — voir [LICENSE](LICENSE).
+
+Les contours des régions (`francemap.json`) proviennent d'IGN Admin Express via france-geojson, sous Licence Ouverte 2.0 / Etalab. Les données météo (Open-Meteo) et la recherche de lieux (GeoNames) sont sous CC BY 4.0 et sont créditées dans le menu « À propos ».

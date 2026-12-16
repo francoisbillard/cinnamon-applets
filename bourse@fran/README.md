@@ -108,4 +108,4 @@ Les erreurs sont écrites dans `~/.xsession-errors`, avec le préfixe `[bourse]`
 
 ## Licence
 
-À définir.
+MIT — voir [LICENSE](LICENSE).

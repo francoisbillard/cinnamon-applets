@@ -201,4 +201,4 @@ jello@fran/               the applet (this folder is what gets installed)
 
 ## License
 
-To be defined.
+MIT — see [LICENSE](LICENSE).
