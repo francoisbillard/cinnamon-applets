@@ -19,6 +19,7 @@ const PangoCairo = imports.gi.PangoCairo;
 const Cairo = imports.cairo;
 
 const { fetchAlerts } = require("./alerts.js");
+const { Units } = require("./units.js");
 
 const UUID = "atlas-meteo@fran";
 const UA = "Cinnamon-Atlas-Meteo/1.1";
@@ -112,11 +113,18 @@ function cleanCurrent(c) {
     return c;
 }
 
-function fmtHour(sec, withMin) {
-    let d = new Date(sec * 1000);
-    let h = d.getUTCHours(), m = d.getUTCMinutes();
-    return withMin ? h + "h" + (m < 10 ? "0" : "") + m : h + "h";
+let U = new Units({}, "FR", true);      // unités d'affichage, voir _applyUnits
+
+// Région des unités de mesure du système : LC_MEASUREMENT=fr_FR.UTF-8 → « FR »
+function measurementRegion() {
+    for (let v of ["LC_ALL", "LC_MEASUREMENT", "LANG"]) {
+        let m = (GLib.getenv(v) || "").match(/^[a-z]{2,3}_([A-Z]{2})/);
+        if (m) return m[1];
+    }
+    return "";
 }
+
+function fmtHour(sec, withMin) { return U.hour(sec, withMin, "h"); }
 
 function parseLocal(iso) { // heure locale du lieu → secondes "UTC fictives"
     return Date.parse(iso.length === 10 ? iso + "T00:00Z" : iso + "Z") / 1000;
@@ -627,6 +635,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.settings.bind("alerts-seen", "alerts_seen");
         this.settings.bind("show-alerts", "show_alerts", () => { this._refreshAlerts(); this._updatePanel(); this._renderIfOpen(); });
         this.settings.bind("globe-animation", "globe_animation");
+        for (let k of ["unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"])
+            this.settings.bind(k, k.replace(/-/g, "_"), () => this._applyUnits(true));
+        this._desktop = new Gio.Settings({ schema_id: "org.cinnamon.desktop.interface" });
+        this._clockId = this._desktop.connect("changed::clock-use-24h", () => this._applyUnits(true));
+        this._applyUnits(false);
         this.settings.bind("refresh-minutes", "refresh_minutes", () => this._schedule());
         this.settings.bind("nowcast-minutes", "nowcast_minutes", () => this._schedule());
         this.settings.connect("changed::latitude", () => this._onLocationEdited());
@@ -669,6 +682,16 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._watchNetwork();
         this._refreshAll();
         this._schedule();
+    }
+
+    _applyUnits(refresh) {
+        U = new Units({ temp: this.unit_temp, wind: this.unit_wind, pressure: this.unit_pressure,
+            distance: this.unit_distance, clock: this.clock_format }, measurementRegion(), this._desktop.get_boolean("clock-use-24h"));
+        U.comma = ",";
+        if (!refresh) return;
+        this._refreshNowcast();        // son résumé contient des heures déjà mises en forme
+        this._updatePanel();
+        if (this.menu.isOpen) this._render();
     }
 
     // Premier lancement : lieu de départ d'après le fuseau horaire. location_state : "new" → "guessed"
@@ -1210,7 +1233,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let c = fc.current;
         let info = wmoInfo(c.weather_code, c.is_day);
         this.set_applet_icon_path(this._iconPath(info.icon));
-        let txt = this.show_temp ? round(c.temperature_2m) + "°" : "";
+        let txt = this.show_temp ? U.t(c.temperature_2m) + "°" : "";
         let nc = this._nc;
         if (this.show_rain_hint && nc && nc.slots.length) {
             if (nc.raining) txt += (txt ? " " : "") + "☔";
@@ -1219,7 +1242,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let alerts = this._activeAlerts();
         if (alerts.length && alerts[0].level >= 3) txt = "⚠" + (txt ? " " + txt : "");
         this.set_applet_label(this._isVertical() ? "" : txt);
-        let tip = this.location_name + " — " + info.desc + ", " + round(c.temperature_2m) + " °C";
+        let tip = this.location_name + " — " + info.desc + ", " + U.t(c.temperature_2m) + " " + U.tUnit;
         for (let a of alerts.slice(0, 3)) tip += "\n⚠ " + a.title + " (" + this._alertPeriod(a) + ")";
         if (nc && nc.summary) tip += "\n" + (nc.unavailable ? "Pluie dans l'heure : non disponible" : nc.summary);
         this.set_applet_tooltip(tip);
@@ -1238,6 +1261,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
         this._stopNetwork();
+        this._desktop.disconnect(this._clockId);
         this._stopGlobe();
         if (this._searchTimer) GLib.source_remove(this._searchTimer);
         this._searchTimer = 0;
@@ -1462,7 +1486,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let sub = this.location_sub ? this.location_sub + " · " : "";
         sub += Math.abs(this.latitude).toFixed(2) + "°" + (this.latitude >= 0 ? "N" : "S") + " " +
             Math.abs(this.longitude).toFixed(2) + "°" + (this.longitude >= 0 ? "E" : "O");
-        if (this._fc && this._fc.elevation !== undefined) sub += " · " + Math.round(this._fc.elevation) + " m";
+        if (this._fc && this._fc.elevation !== undefined) sub += " · " + U.altitude(this._fc.elevation);
         this._locSub.text = sub;
         this._fitLabel(this._locSub);
 
@@ -1552,10 +1576,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
         row.add_child(this._icon(info.icon, "", 86));
         let mid = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER, style: "min-width: 138px;" });
-        mid.add_child(label(round(c.temperature_2m) + "°", "m15-now-temp"));
-        mid.add_child(label(info.desc, "m15-now-desc"));
-        mid.add_child(label("Ressenti " + round(c.apparent_temperature) + "° · " +
-            round(d.temperature_2m_min[0]) + "° / " + round(d.temperature_2m_max[0]) + "°", "m15-now-feel"));
+        mid.add_child(label(U.t(c.temperature_2m) + "°", "m15-now-temp"));
+        let desc = label(info.desc, "m15-now-desc");
+        if (info.desc.length > 16) desc.style = "font-size: 13px;";     // « Partiellement nuageux » en entier
+        mid.add_child(desc);
+        mid.add_child(label("Ressenti " + U.t(c.apparent_temperature) + "° · " +
+            U.t(d.temperature_2m_min[0]) + "° / " + U.t(d.temperature_2m_max[0]) + "°", "m15-now-feel"));
         row.add_child(mid);
 
         let hi = this._hourIndex();
@@ -1565,12 +1591,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let ok = v => v !== null && v !== undefined && !isNaN(v);
         let or = (v, text) => ok(v) ? text : "Non disponible";
         let details = [
-            ["Vent", !ok(c.wind_speed_10m) ? "Non disponible" : wd.arrow + " " + round(c.wind_speed_10m) + " km/h " + wd.name],
-            ["Rafales", or(c.wind_gusts_10m, round(c.wind_gusts_10m) + " km/h")],
+            ["Vent", !ok(c.wind_speed_10m) ? "Non disponible" : wd.arrow + " " + U.wu(c.wind_speed_10m) + " " + wd.name],
+            ["Rafales", or(c.wind_gusts_10m, U.wu(c.wind_gusts_10m))],
             ["Humidité", or(c.relative_humidity_2m, round(c.relative_humidity_2m) + " %")],
-            ["Pression", or(c.pressure_msl, round(c.pressure_msl) + " hPa")],
+            ["Pression", !ok(c.pressure_msl) ? "Non disponible" : U.p(c.pressure_msl)],
             ["Indice UV", or(uv, round(uv) + " (max " + round(d.uv_index_max[0]) + ")")],
-            ["Visibilité", !ok(vis) ? "Non disponible" : (vis >= 10000 ? "> 10 km" : (vis / 1000).toFixed(1).replace(".", ",") + " km")],
+            ["Visibilité", !ok(vis) ? "Non disponible" : U.visibility(vis)],
             ["Lever", fmtHour(parseLocal(d.sunrise[0]), true)],
             ["Coucher", fmtHour(parseLocal(d.sunset[0]), true)],
         ];
@@ -1726,7 +1752,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let badge = label("Confiance " + conf.index + "/5 · " + ["", "très faible", "faible", "moyenne", "bonne", "très bonne"][conf.index], "m15-conf-badge");
             badge.style = "color: rgb(" + c.map(v => Math.round(v * 255)).join(",") + ");";
             line.add_child(badge);
-            let fr = v => Math.round(v) + "°";
+            let fr = v => U.t(v) + "°";
             let txt = "Selon les scénarios : max " + fr(conf.tmax[0]) + " à " + fr(conf.tmax[1]) + ", min " + fr(conf.tmin[0]) + " à " + fr(conf.tmin[1]) +
                 " · pluie dans " + Math.round(conf.pRain * 100) + " % des cas";
             let det = label(txt, "m15-conf-detail");
@@ -1789,7 +1815,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                     cr.fill();
                 }
                 let txt = prob >= 10 ? prob + "%" : "";
-                if (mm >= 0.5) txt = (mm < 10 ? mm.toFixed(1).replace(".", ",") : Math.round(mm)) + "";
+                if (mm >= 0.5) txt = U.r(mm);
                 if (txt) drawText(cr, txt, x, PB + 1, "Sans 7.5", [0.44, 0.82, 1, prob >= 10 || mm >= 0.5 ? 1 : 0.6], "center");
             });
 
@@ -1819,7 +1845,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 cr.setSourceRGBA(c[0], c[1], c[2], 1);
                 cr.arc(p[0], p[1], 2.6, 0, 2 * Math.PI);
                 cr.fill();
-                drawText(cr, round(temps[k]) + "°", p[0], p[1] - 17, "Sans Bold 8.5", [1, 1, 1, 0.95], "center");
+                drawText(cr, U.t(temps[k]) + "°", p[0], p[1] - 17, "Sans Bold 8.5", [1, 1, 1, 0.95], "center");
             });
         } catch (e) {
             global.logError(UUID + ": graphe horaire " + e);
@@ -1927,12 +1953,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         row.add_child(nic);
 
         let mm = d.precipitation_sum[i];
-        let ptxt = mm === null || mm === undefined ? "n. d." : mm >= 0.1 ? "💧 " + (mm < 10 ? mm.toFixed(1).replace(".", ",") : Math.round(mm)) + " mm" : "";
+        let ptxt = mm === null || mm === undefined ? "n. d." : mm >= 0.1 ? "💧 " + U.r(mm) + " " + U.rUnit : "";
         let pl = label(ptxt || "—", "m15-day-precip" + (ptxt ? "" : " m15-day-precip-none"));
         pl.y_align = Clutter.ActorAlign.CENTER;
         row.add_child(pl);
 
-        let lmin = label(round(d.temperature_2m_min[i]) + "°", "m15-day-min");
+        let lmin = label(U.t(d.temperature_2m_min[i]) + "°", "m15-day-min");
         lmin.y_align = Clutter.ActorAlign.CENTER;
         row.add_child(lmin);
 
@@ -1969,7 +1995,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         });
         row.add_child(bar);
 
-        let lmax = label(round(tmax) + "°", "m15-day-max");
+        let lmax = label(U.t(tmax) + "°", "m15-day-max");
         lmax.y_align = Clutter.ActorAlign.CENTER;
         row.add_child(lmax);
 
@@ -1977,7 +2003,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
         let wd = windDir(d.wind_direction_10m_dominant[i] || 0);
         let gust = d.wind_gusts_10m_max[i];
-        let wl = label(d.wind_speed_10m_max[i] === null ? "n. d." : wd.arrow + " " + round(d.wind_speed_10m_max[i]) + (gust >= 60 ? " ▲" + round(gust) : " km/h"),
+        let wl = label(d.wind_speed_10m_max[i] === null ? "n. d." : wd.arrow + " " + (gust >= 60 ? U.w(d.wind_speed_10m_max[i]) + " ▲" + U.w(gust) : U.wu(d.wind_speed_10m_max[i])),
             "m15-day-wind" + (gust >= 60 ? " m15-day-wind-strong" : ""));
         wl.y_align = Clutter.ActorAlign.CENTER;
         row.add_child(wl);
@@ -2141,7 +2167,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             "Deux icônes : la journée (lever → coucher du soleil) et, plus petite, la nuit qui suit (coucher → lever du lendemain). 💧 cumul de précipitations prévu sur les 24 h.",
             "Barre de températures : position du min et du max par rapport à l'ensemble des 15 jours, couleur selon la température ; le point blanc indique la température actuelle.",
             "▮▮▮▮▮ indice de confiance (vert = fiable, orange/rouge = incertain, gris = non disponible).",
-            "Vent : la flèche indique où va le vent (↗ = vent de sud-ouest). ▲ en orange : rafales de 60 km/h ou plus.",
+            "Vent : la flèche indique où va le vent (↗ = vent de sud-ouest). ▲ en orange : rafales de " + U.wu(60) + " ou plus.",
             "Cliquez sur un jour pour son détail heure par heure, les fourchettes des scénarios et la part de scénarios pluvieux.",
         ]));
         c2.add_child(this._docBlock("Lieux et favoris", [
@@ -2439,7 +2465,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         row.add_child(names);
         row.add_child(new St.Widget({ x_expand: true }));
         if (cur) {
-            let t = label(round(cur.temperature_2m) + "°", "m15-place-temp");
+            let t = label(U.t(cur.temperature_2m) + "°", "m15-place-temp");
             t.y_align = Clutter.ActorAlign.CENTER;
             row.add_child(t);
         }
@@ -2549,8 +2575,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             cr.setSource(lg);
             roundedRect(cr, lx, ly, lw, 6, 3);
             cr.fill();
-            drawText(cr, "-5°", lx, ly - 14, "Sans 7.5", [0.7, 0.78, 0.88, 1]);
-            drawText(cr, "35°", lx + lw, ly - 14, "Sans 7.5", [0.7, 0.78, 0.88, 1], "right");
+            drawText(cr, U.t(-5) + "°", lx, ly - 14, "Sans 7.5", [0.7, 0.78, 0.88, 1]);
+            drawText(cr, U.t(35) + "°", lx + lw, ly - 14, "Sans 7.5", [0.7, 0.78, 0.88, 1], "right");
             drawText(cr, "Température actuelle", lx + lw / 2, ly - 14, "Sans 7.5", [0.7, 0.78, 0.88, 1], "center");
         } catch (e) {
             global.logError(UUID + ": carte " + e);
@@ -2564,7 +2590,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let line = new St.BoxLayout({ style: "spacing: 1px;" });
         if (cur) {
             line.add_child(this._icon(wmoInfo(cur.weather_code, cur.is_day).icon, "m15-badge-icon"));
-            let t = label(round(cur.temperature_2m) + "°", "m15-badge-temp");
+            let t = label(U.t(cur.temperature_2m) + "°", "m15-badge-temp");
             t.y_align = Clutter.ActorAlign.CENTER;
             line.add_child(t);
         } else {
@@ -2905,7 +2931,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let sb = null;
             if (f.sub) { sb = label(f.sub, "m15-chip-sub"); names.add_child(sb); }
             inner.add_child(names);
-            let t = label(wx ? round(wx.temperature_2m) + "°" : "", "m15-chip-temp");
+            let t = label(wx ? U.t(wx.temperature_2m) + "°" : "", "m15-chip-temp");
             t.y_align = Clutter.ActorAlign.CENTER;
             inner.add_child(t);
 

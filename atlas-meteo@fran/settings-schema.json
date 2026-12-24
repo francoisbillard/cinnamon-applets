@@ -5,7 +5,7 @@
         "page-general": {
             "type": "page",
             "title": "Général",
-            "sections": ["sec-location", "sec-panel", "sec-refresh"]
+            "sections": ["sec-location", "sec-panel", "sec-units", "sec-refresh"]
         },
         "sec-location": {
             "type": "section",
@@ -16,6 +16,11 @@
             "type": "section",
             "title": "Panneau et alertes",
             "keys": ["show-temp", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
+        },
+        "sec-units": {
+            "type": "section",
+            "title": "Unités",
+            "keys": ["unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"]
         },
         "sec-refresh": {
             "type": "section",
@@ -89,6 +94,61 @@
     "alerts-seen": {
         "type": "generic",
         "default": []
+    },
+    "unit-temp": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Température",
+        "options": {
+            "Automatique": "auto",
+            "Celsius (°C)": "c",
+            "Fahrenheit (°F)": "f"
+        }
+    },
+    "unit-wind": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Vent",
+        "options": {
+            "Automatique": "auto",
+            "km/h": "kmh",
+            "mph": "mph",
+            "m/s": "ms",
+            "Nœuds": "kn",
+            "Beaufort": "bft"
+        }
+    },
+    "unit-pressure": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Pression",
+        "options": {
+            "Automatique": "auto",
+            "hPa": "hpa",
+            "inHg": "inhg",
+            "mmHg": "mmhg"
+        }
+    },
+    "unit-distance": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Pluie et distances",
+        "options": {
+            "Automatique": "auto",
+            "Métrique (mm, km)": "metric",
+            "Britannique (mm, miles)": "uk",
+            "Américain (pouces, miles)": "imperial"
+        }
+    },
+    "clock-format": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Format de l'heure",
+        "options": {
+            "Automatique": "auto",
+            "24 heures": "24",
+            "12 heures (AM/PM)": "12"
+        }
     },
     "refresh-minutes": {
         "type": "spinbutton",
