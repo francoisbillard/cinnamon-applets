@@ -651,6 +651,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.set_applet_tooltip("Atlas Meteo");
 
         this._buildUI();
+        this._watchNetwork();
         this._refreshAll();
         this._schedule();
     }
@@ -678,6 +679,54 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     /* ---------------------------------------------------------------- réseau */
+
+    // Retour du réseau (coupure, sortie de veille) : actualiser aussitôt ce qui a échoué ou vieilli
+    _watchNetwork() {
+        this._fails = {};
+        this._retryTimers = {};
+        let mon = Gio.NetworkMonitor.get_default();
+        this._online = mon.get_network_available();
+        this._netId = mon.connect("network-changed", (m, available) => {
+            let back = available && !this._online;
+            this._online = available;
+            if (!available) return;
+            // le signal arrive en rafale, souvent avant que la connexion soit utilisable
+            this._later("net", 3, () => {
+                let old = !this._fcTime || Date.now() - this._fcTime > Math.max(5, this.refresh_minutes) * 60000;
+                if (back || old || Object.keys(this._fails).length) this._refreshAll();
+            });
+        });
+    }
+
+    _later(key, seconds, fn) {
+        if (this._retryTimers[key]) GLib.source_remove(this._retryTimers[key]);
+        this._retryTimers[key] = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, seconds, () => {
+            delete this._retryTimers[key];
+            fn();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    // Après un échec : nouvel essai à 15 s, 30 s, 1 min, 2 min, 4 min puis toutes les 5 min
+    _outcome(key, ok, retry) {
+        if (this._removed) return;
+        if (ok) {
+            delete this._fails[key];
+            if (this._retryTimers[key]) GLib.source_remove(this._retryTimers[key]);
+            delete this._retryTimers[key];
+            return;
+        }
+        this._fails[key] = (this._fails[key] || 0) + 1;
+        this._later(key, Math.min(300, 15 * Math.pow(2, this._fails[key] - 1)), retry);
+    }
+
+    _stopNetwork() {
+        this._removed = true;
+        if (this._netId) Gio.NetworkMonitor.get_default().disconnect(this._netId);
+        this._netId = 0;
+        for (let k in this._retryTimers) GLib.source_remove(this._retryTimers[k]);
+        this._retryTimers = {};
+    }
 
     _getJSON(url) {
         return new Promise((resolve, reject) => {
@@ -730,9 +779,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._switching = false;
             this._fcTime = Date.now();
             this._error = null;
+            this._outcome("fc", true);
         } catch (e) {
             if (key !== this._locKey()) return;
             global.logError(UUID + ": prévisions " + e);
+            this._outcome("fc", false, () => this._refreshForecast());
             this._error = "Impossible de récupérer les prévisions (" + e.message + ").";
             if (this._switching) { this._fc = null; this._switching = false; }
         }
@@ -772,13 +823,15 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         try {
             let data = await this._fetchNowcast();
             if (key !== this._locKey()) return;
+            this._outcome("nc", true);
             this._nc = data ? this._analyseNowcast(data) : none(
                 "Aucun modèle au quart d'heure ne couvre ce lieu. Cette prévision existe pour la France et ses voisins, l'Europe centrale, les États-Unis et le sud du Canada. Les précipitations heure par heure restent affichées ci-dessous.");
             if (!this._nc.slots.length && !this._nc.unavailable) this._nc = none("Le modèle n'a pas renvoyé de données pour l'heure qui vient.");
         } catch (e) {
             if (key !== this._locKey()) return;
             global.logError(UUID + ": pluie dans l'heure " + e);
-            this._nc = none("Service momentanément injoignable. Nouvel essai à la prochaine actualisation.");
+            this._outcome("nc", false, () => this._refreshNowcast());
+            this._nc = none("Service momentanément injoignable. Nouvel essai automatique dans un instant.");
         }
         this._updatePanel();
         this._maybeNotifyRain();
@@ -813,9 +866,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let data = await this._getJSON(url);
             if (key !== this._locKey()) return;
             this._ens = this._analyseEnsemble(data.daily);
+            this._outcome("ens", true);
         } catch (e) {
             if (key !== this._locKey()) return;
             global.logError(UUID + ": ensemble " + e);
+            this._outcome("ens", false, () => this._refreshEnsemble());
             this._ens = null;
         }
         this._renderIfOpen();
@@ -1008,6 +1063,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     on_applet_removed_from_panel() {
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
+        this._stopNetwork();
         this._stopGlobe();
         if (this._searchTimer) GLib.source_remove(this._searchTimer);
         this._searchTimer = 0;
