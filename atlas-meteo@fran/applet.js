@@ -1145,7 +1145,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _renderAlertsPage() {
         let list = this._activeAlerts();
-        let wrap = new St.BoxLayout({ vertical: true, style: "width: 1050px; spacing: 12px;" });
+        let wrap = new St.BoxLayout({ vertical: true, style: "width: " + this._pageWidth() + "px; spacing: 12px;" });
         wrap.add_child(label((_("Official warnings") + " — " + this.location_name).toUpperCase(), "m15-card-title"));
         if (!list.length) wrap.add_child(label(this._alertStatus() || _("Warnings are turned off in the settings."), "m15-doc-text"));
         let col = new St.BoxLayout({ vertical: true, style: "spacing: 12px; padding-right: 12px;" });
@@ -1163,7 +1163,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 let l = this._para(t);
                 l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
                 l.clutter_text.single_line_mode = false;
-                l.style = "width: 980px;";
+                l.style = "width: " + (this._pageWidth() - 70) + "px;";
                 return l;
             };
             if (a.text) card.add_child(full(a.text));
@@ -1439,6 +1439,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._brandLabels = [label(this._meta.name || "Atlas Meteo", "m15-brand-name"), label("v" + (this._meta.version || "1.0"), "m15-brand-version")];
         for (let l of this._brandLabels) brand.add_child(l);
         header.add_child(brand);
+        this._brand = brand;
         header.add_child(new St.Icon({ icon_name: "mark-location-symbolic", style_class: "m15-loc-icon", y_align: Clutter.ActorAlign.START }));
         let titles = new St.BoxLayout({ vertical: true });
         this._locName = label("", "m15-loc-name");
@@ -1531,6 +1532,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     // (requête largeur-pour-hauteur) : on impose leur largeur naturelle en min-width.
     _fitLabel(lbl) {
         lbl.style = null;
+        lbl.ensure_style();
+        lbl.clutter_text.queue_relayout();      // Cinnamon 6.0 garde sinon la largeur d'avant le style
         let [, nat] = lbl.get_preferred_width(-1);
         lbl.style = "min-width: " + Math.ceil(nat) + "px;";
     }
@@ -1563,6 +1566,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             // rendre le focus clavier au menu avant de détruire un champ focalisé
             if (this.menu.isOpen) global.stage.set_key_focus(this.menu.actor);
             this._entry = null;
+            this._results = null;      // une recherche en attente ne doit plus toucher à la liste détruite
             this._body.destroy_all_children();
             this._mapArea = null;
             this._mapFrame = null;
@@ -1583,6 +1587,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _renderHeader() {
+        this._brand.visible = this._pageWidth() >= 1000;       // sur un écran étroit, le logo suffit
         for (let l of this._brandLabels) this._fitLabel(l);
         this._locName.text = this.location_name || "";
         this._fitLabel(this._locName);
@@ -1629,6 +1634,21 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         return Math.floor((m.height - panels) / global.ui_scale) - 125;
     }
 
+    // Largeur d'une page, en pixels CSS : 1050, ou moins sur un écran étroit
+    _pageWidth() {
+        let m = Main.layoutManager.findMonitorForActor(this.actor);
+        return clamp(Math.floor(m.width / global.ui_scale) - 70, 560, 1050);
+    }
+
+    // Deux colonnes, l'une sous l'autre sur un écran étroit
+    _columns(w1, w2) {
+        let w = this._pageWidth(), narrow = w < w1 + w2 + 14;
+        let cols = new St.BoxLayout({ style_class: "m15-columns", vertical: narrow });
+        let pair = [w1, w2].map(x => new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: " + (narrow ? w : x) + "px;" }));
+        for (let c of pair) cols.add_child(c);
+        return [cols, ...pair];
+    }
+
     _fitScreen() {
         let max = this._pageHeight(), [, w] = this._body.get_preferred_width(-1);
         let [, nat] = this._body.get_preferred_height(w);       // à la largeur réelle : les textes sur plusieurs lignes comptent
@@ -1650,11 +1670,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._body.add_child(box);
             return;
         }
-        let cols = new St.BoxLayout({ style_class: "m15-columns" });
-        let left = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 480px;" });
-        let right = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 556px;" });
-        cols.add_child(left);
-        cols.add_child(right);
+        let [cols, left, right] = this._columns(480, 556);
         let alerts = this._activeAlerts();
         if (alerts.length) {
             let wrap = new St.BoxLayout({ vertical: true, style: "spacing: 12px;" });
@@ -2234,10 +2250,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _renderAboutPage() {
-        let wrap = new St.BoxLayout({ vertical: true, style: "width: 1050px; spacing: 14px;" });
+        let wrap = new St.BoxLayout({ vertical: true, style: "width: " + this._pageWidth() + "px; spacing: 14px;" });
         let card = new St.BoxLayout({ style_class: "m15-card", style: "spacing: 22px; padding: 22px 26px;" });
         card.add_child(this._icon("logo", "", 120));
-        let info = new St.BoxLayout({ vertical: true, style: "spacing: 6px; width: 850px;", y_align: Clutter.ActorAlign.CENTER });
+        let info = new St.BoxLayout({ vertical: true, style: "spacing: 6px; width: " + (this._pageWidth() - 200) + "px;", y_align: Clutter.ActorAlign.CENTER });
         info.add_child(label(this._meta.name || "Atlas Meteo", "m15-about-title"));
         info.add_child(label(_("Version {v} · Cinnamon applet", { v: this._meta.version || "1.0" }) + " · " + UUID, "m15-about-version"));
         info.add_child(label(_("By {name}", { name: "François Billard" }) + " · Made with Claude", "m15-about-author"));
@@ -2250,9 +2266,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         card.add_child(info);
         wrap.add_child(card);
 
-        let cols = new St.BoxLayout({ style_class: "m15-columns" });
-        let c1 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
-        let c2 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
+        let [cols, c1, c2] = this._columns(518, 518);
         c1.add_child(this._docBlock(_("Data credits"), [
             _("Weather data: Open-Meteo.com, licensed under CC BY 4.0."),
             _("Backup forecast: MET Norway (CC BY 4.0)."),
@@ -2264,8 +2278,6 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             _("Weather icons drawn specially for the applet (SVG). Interface and charts rendered with St and Cairo."),
             _("Forecasts are provided for information only. In dangerous situations, check your national weather service (Météo-France in France)."),
         ], ["vigilance.meteofrance.fr ↗", "https://vigilance.meteofrance.fr/"]));
-        cols.add_child(c1);
-        cols.add_child(c2);
         wrap.add_child(cols);
         this._body.add_child(wrap);
     }
@@ -2294,7 +2306,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _renderReportPage() {
         let text = this._reportDetails();
-        let wrap = new St.BoxLayout({ vertical: true, style: "width: 760px; spacing: 12px;" });
+        let wrap = new St.BoxLayout({ vertical: true, style: "width: " + Math.min(760, this._pageWidth()) + "px; spacing: 12px;" });
         let card = this._card(_("Report a problem"), true);
         for (let t of [
             _("The button below opens a pre-filled form on GitHub in your browser. The applet sends nothing itself: describe the problem, check the text, then submit it. A GitHub account is needed."),
@@ -2323,11 +2335,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _renderDocPage() {
-        let cols = new St.BoxLayout({ style_class: "m15-columns", style: "width: 1050px;" });
-        let c1 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
-        let c2 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
-        cols.add_child(c1);
-        cols.add_child(c2);
+        let [cols, c1, c2] = this._columns(518, 518);
         this._body.add_child(cols);
 
         c1.add_child(label(_("DATA SOURCES"), "m15-card-title"));
@@ -2370,7 +2378,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     /* ------------------------------------------------------------------ carte */
 
     _renderMapPage() {
-        let cols = new St.BoxLayout({ style_class: "m15-columns" });
+        let cols = new St.BoxLayout({ style_class: "m15-columns", vertical: this._pageWidth() < MAP_W + 344 });
         this._body.add_child(cols);
 
         // --- carte
