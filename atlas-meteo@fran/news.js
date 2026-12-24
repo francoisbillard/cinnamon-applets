@@ -9,6 +9,7 @@ const N_ = s => s;      // texte à traduire, traduit à l'affichage
 const NEWS = [
     { version: "1.9", date: "2026-12-24", title: N_("Every country on the map"), notes: [
         ["new", N_("Click anywhere on the globe to see the forecast there, in any country.")],
+        ["improved", N_("The globe moves straight to the chosen city and zooms in on it.")],
     ] },
     { version: "1.8", date: "2026-12-24", title: N_("Tooltips"), notes: [
         ["new", N_("Hover over a weather icon or the confidence bars to see what they mean.")],

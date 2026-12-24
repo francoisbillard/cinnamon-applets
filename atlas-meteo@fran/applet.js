@@ -501,7 +501,7 @@ class Globe {
     }
 
     // o.fast : en mouvement, dessin allégé (l'applet tourne dans le processus de Cinnamon)
-    // o : { country, pin: [lon, lat], from: [lon, lat], progress, name, pulse, sun }
+    // o : { country, pin: [lon, lat], name, pulse, sun }
     paint(cr, o) {
         let W = this.w, H = this.h, R = this.view.R, cx = W / 2, cy = H / 2, B = this._basis();
         this._fast = !!o.fast;
@@ -582,31 +582,7 @@ class Globe {
 
         this._paintNight(cr, o.sun, B, clamp(1.25 - R / 1600, 0.35, 1) * 0.5);
 
-        // trajet depuis le lieu précédent
         let P = unitVec(o.pin[0], o.pin[1]);
-        if (o.from && o.progress > 0) {
-            let A = unitVec(o.from[0], o.from[1]), w = angleBetween(A, P);
-            if (w > 1e-5 && w < 3.1) {
-                let pen = false;
-                for (let k = 0; k <= 40; k++) {
-                    let t = o.progress * k / 40, a = Math.sin((1 - t) * w) / Math.sin(w), b = Math.sin(t * w) / Math.sin(w);
-                    let [x, y, z] = this._project([0, 1, 2].map(i => a * A[i] + b * P[i]), B);
-                    if (z < 0) { pen = false; continue; }
-                    if (pen) cr.lineTo(x, y); else cr.moveTo(x, y);
-                    pen = true;
-                }
-                cr.setSourceRGBA(1, 0.83, 0.31, 0.9);
-                cr.setLineWidth(2);
-                cr.stroke();
-            }
-        }
-        if (o.from && o.fromName) {                // départ d'un trajet proche
-            let [x, y] = this._project(unitVec(o.from[0], o.from[1]), B);
-            cr.setSourceRGBA(1, 0.83, 0.31, 1);
-            cr.arc(x, y, 5, 0, 2 * Math.PI); cr.fill();
-            this._paintTag(cr, o.fromName, x, y, true);
-        }
-
         // repère du lieu
         let [x, y, z] = this._project(P, B);
         if (z > 0.12 && R > 60) {
@@ -630,14 +606,14 @@ class Globe {
         cr.setFillRule(Cairo.FillRule.WINDING);
     }
 
-    _paintTag(cr, text, x, y, below) {
+    _paintTag(cr, text, x, y) {
         let l = PangoCairo.create_layout(cr);
         l.set_font_description(Pango.FontDescription.from_string("Sans Bold 10"));
         l.set_text(text, -1);
         let [w, h] = l.get_pixel_size();
         let bw = w + 18, bh = h + 8;
         let bx = clamp(x - bw / 2, 6, this.w - bw - 6), by = y - bh - 14;
-        if (below || by < 6) by = y + 14;
+        if (by < 6) by = y + 14;
         roundedRect(cr, bx, by, bw, bh, bh / 2);
         cr.setSourceRGBA(0.035, 0.063, 0.118, 0.85);
         cr.fillPreserve();
@@ -1474,7 +1450,6 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     // stay : rester sur la page de la carte et y faire voler le globe jusqu'au lieu
     _setLocation(name, sub, lat, lon, stay) {
-        let from = [this.longitude, this.latitude, this.location_name];
         this.location_state = "set";
         this._firstOpen = false;
         this._settingLocation = true;
@@ -1491,7 +1466,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._renderFavPanel();
             this._renderPlaceCard();
             this._renderMapBadges();
-            this._flyTo(this._placeView(), this._tripStart(from));
+            this._zoomed = true;
+            this._flyTo(this._cityView());
             this._refreshAll();
             return;
         }
@@ -2827,7 +2803,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._mapArea = area;
         this._mapFrame = layer;
         this._viewBtn = new St.Button({ label: "", style_class: "m15-view-btn", track_hover: true, visible: false });
-        this._viewBtn.connect("clicked", () => this._flyTo(this._atFrance ? this._placeView() : this._franceView(), null));
+        this._viewBtn.connect("clicked", () => this._flyTo(this._atFrance ? this._cityView() : this._franceView()));
         this._viewBtn.set_position(12, 12);
         frame.add_child(this._viewBtn);
         left.add_child(frame);
@@ -2868,10 +2844,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._refreshCities(false);
         if (this._globeArea) {
             this._flight = null;
+            if (this._mapIntro) this._zoomed = false;
             if (this._mapIntro && this.globe_animation) this._flyIntro();
-            else this._arrive(this._placeView());
+            else this._arrive(this._zoomed ? this._cityView() : this._placeView());
         }
-        if (this._mapIntro || !this._origin) this._origin = [this.longitude, this.latitude, this.location_name];
         this._mapIntro = false;
         // Jamais de focus sur un champ non affiché : détruit ensuite, il laisserait à la scène une référence morte,
         // et Cinnamon planterait à l'ouverture suivante du menu.
@@ -2957,6 +2933,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     // Cadrage du lieu affiché : carte de France en métropole, sinon son pays sur le globe
+    _cityView() {                               // lieu choisi : centré, avec ses environs (de 200 à 650 km autour)
+        let t = this._globe.target(this.longitude, this.latitude), r = this._globe.find(this.longitude, this.latitude);
+        let ang = clamp((r ? r.ang : 0) * 0.45, 2 * RAD, 6 * RAD);
+        return { lon: this.longitude, lat: this.latitude, R: 0.42 * MAP_H / Math.sin(ang), country: t.country };
+    }
+
     _placeView() {
         let t = this._globe.target(this.longitude, this.latitude), c = this._globe.world[t.country];
         let b = BOUNDS, metro = this.longitude > b.lonMin && this.longitude < b.lonMax && this.latitude > b.latMin && this.latitude < b.latMax;
@@ -2976,7 +2958,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _flyIntro() {
         let d = this._placeView(), R0 = MAP_H * 0.41;
-        this._startFlight(d, null, 3000, u => {
+        this._startFlight(d, 3000, u => {
             let a = easeOut(u / 0.42), b = easeInOut((u - 0.42) / 0.58);
             return {
                 lon: d.lon - 170 * (1 - easeOut(u)),
@@ -2986,61 +2968,27 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         });
     }
 
-    // Départ du trajet : la ville affichée à l'ouverture de la carte (this._origin), pas le dernier résultat
-    // cliqué ; sauf pour revenir à cette ville. direct : le globe est déjà posé sur le point de départ.
-    _tripStart(prev) {
-        let same = (a, b) => Math.abs(a[0] - b[0]) < 1e-3 && Math.abs(a[1] - b[1]) < 1e-3;
-        let o = this._origin, from = !o || same(o, [this.longitude, this.latitude]) ? prev : o;
-        let r = [from[0], from[1], from[2]];
-        r.direct = same(from, prev) && !this._flight;
-        return r;
-    }
-
-    // Vol du cadrage courant vers d : recul d'autant plus grand que la distance est longue
-    _flyTo(d, from) {
+    // Va du cadrage courant à d, en zoomant. Le globe ne recule que si d est trop loin pour rester lisible en route.
+    _flyTo(d) {
         if (!this.globe_animation) { this._arrive(d); return; }
         let s = Object.assign({}, this._globe.view);
         let dist = angleBetween(unitVec(s.lon, s.lat), unitVec(d.lon, d.lat));
-        if (from) dist = Math.max(dist, angleBetween(unitVec(from[0], from[1]), unitVec(this.longitude, this.latitude)));
-        let wrap = x => ((x % 360) + 540) % 360 - 180;
-        let gap = from ? angleBetween(unitVec(from[0], from[1]), unitVec(this.longitude, this.latitude)) : 0;
-        let isNear = gap < 25 * RAD;
-        if (gap > 1e-4 && (isNear || !from.direct)) {
-            // Lieux proches, ou globe posé ailleurs qu'au départ : cadrer d'abord tout le trajet, le tracer, puis aller au lieu
-            let A = unitVec(from[0], from[1]), Z = unitVec(this.longitude, this.latitude);
-            let M = gap > 3 ? Z : [0, 1, 2].map(i => A[i] + Z[i]), len = Math.hypot(M[0], M[1], M[2]);
-            let m = {
-                lon: Math.atan2(M[1], M[0]) / RAD, lat: Math.asin(M[2] / len) / RAD,
-                R: isNear ? Math.min(100000, 250 / gap) : 0.41 * MAP_H / Math.sin(clamp(gap * 0.75, 20 * RAD, Math.PI / 2)),
-            };
-            // e = 0 : cadrage v, e = 1 : trajet entier
-            let move = (v, e) => {
-                let away = angleBetween(unitVec(v.lon, v.lat), unitVec(m.lon, m.lat));
-                let r = Math.log(v.R) + Math.log(m.R / v.R) * e, k = 1 - e;
-                if (away < 25 * RAD) k *= Math.min(1, v.R / Math.exp(r));   // le trajet reste dans le cadre pendant le zoom
-                else r -= Math.max(0, Math.log(v.R * m.R) / 2 - Math.log(0.41 * MAP_H / Math.sin(Math.min(Math.PI / 2, away * 0.75)))) * Math.pow(Math.sin(Math.PI * e), 2);
-                return { lon: m.lon + wrap(v.lon - m.lon) * k, lat: m.lat + (v.lat - m.lat) * k, R: Math.exp(r) };
-            };
-            this._startFlight(d, from, isNear ? 3600 : 4200, u => u < 0.6 ? move(s, easeInOut(u / 0.32)) : move(d, 1 - easeInOut((u - 0.7) / 0.3)),
-                u => easeInOut((u - 0.26) / 0.26));
-            return;
-        }
-        let dlon = wrap(d.lon - s.lon);
+        let dlon = ((d.lon - s.lon) % 360 + 540) % 360 - 180;
         let l0 = Math.log(s.R), l1 = Math.log(d.R);
-        let far = Math.log(0.41 * MAP_H / Math.sin(clamp(dist * 0.75, 20 * RAD, Math.PI / 2)));
-        let dip = Math.max(0, (l0 + l1) / 2 - far);
-        this._startFlight(d, from, 1500 + 1100 * Math.min(1, dist / 1.5), u => {
+        let far = Math.log(0.41 * MAP_H / Math.sin(clamp(dist * 0.5, 0.01, Math.PI / 2)));
+        let dip = Math.max(0, Math.min(l0, l1) - far);
+        this._startFlight(d, 1300 + 1300 * Math.min(1, dist / 1.5), u => {
             let e = easeInOut(u), w = Math.sin(Math.PI * u);
             return { lon: s.lon + dlon * e, lat: s.lat + (d.lat - s.lat) * e, R: Math.exp(l0 + (l1 - l0) * e - dip * w * w) };
         });
     }
 
-    _startFlight(d, from, ms, path, trace) {     // trace : avancement du tracé (trajet proche)
+    _startFlight(d, ms, path) {
         this._stopGlobe();
         let t0 = GLib.get_monotonic_time() / 1000, op0 = this._atFrance && !this._mapIntro ? 1 : 0;
         this._globeDest = d;
         this._loadWorldWx(d);
-        this._flight = { from, progress: 0, pulse: 0, u: 0, near: !!trace };
+        this._flight = { pulse: 0, u: 0 };
         this._atFrance = false;
         this._mapHover = null;
         this._hoverGlobe();
@@ -3052,7 +3000,6 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let t = GLib.get_monotonic_time() / 1000 - t0, u = Math.min(1, t / ms);
             this._globe.view = path(u);
             this._flight.u = u;
-            this._flight.progress = (trace || easeInOut)(u);
             this._flight.pulse = t / 1100;
             let fade = d.france ? (t - ms) / 350 : (t >= ms ? 1 : 0);
             this._setLayer(Math.max(op0 * (1 - t / 250), d.france ? fade : 0));
@@ -3097,12 +3044,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let cr = area.get_context(), t0 = GLib.get_monotonic_time();
         try {
             let f = this._flight, d = this._globeDest;
-            let tags = f && f.near && f.u > 0.22 && f.u < 0.8;      // noms des deux villes pendant le tracé
             if (d) this._globe.paint(cr, {
                 fast: !!f, country: d.country, pin: [this.longitude, this.latitude], sun: subsolarVec(),
-                from: f && f.from, progress: f ? f.progress : 1, pulse: f ? f.pulse : 0.35,
-                fromName: tags ? f.from[2] : null,
-                name: tags || (!d.france && f && f.u > 0.8) ? this.location_name : null,
+                pulse: f ? f.pulse : 0.35, name: !d.france && f && f.u > 0.6 ? this.location_name : null,
             });
             if (!f) paintLeads(cr, this._globeLeads);
             else {                                                  // temps moyen de dessin, pour les signalements

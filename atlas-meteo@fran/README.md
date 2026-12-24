@@ -10,7 +10,7 @@ An applet for the Cinnamon desktop (Linux Mint), in English, French, German, Ita
 
 ![Atlas Meteo window for New York: official warning, current conditions, rain in the next hour, next 24 hours and 15-day forecast](screenshot.png)
 
-![The globe flies from Paris to Tokyo, then shows the weather of the Japanese cities](screenshot-flight.gif)
+![The globe moves from Paris to Tokyo and zooms in, then shows the weather of the nearby cities](screenshot-flight.gif)
 
 The panel shows the weather icon and the temperature. Click it to open the full forecast.
 
@@ -22,7 +22,7 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 - **Official warnings** from national weather services (Europe and the United States), with their full text and a notification from the orange level.
 - **15 days**: day and night icons, rain, temperature bars, wind, and hour-by-hour details for each day.
 - **Confidence index** from 1 to 5: how well the 51 scenarios of the ECMWF ensemble agree.
-- **Animated globe**: it flies to the place you choose, shows the night in real time and the current weather of the main cities.
+- **Animated globe**: it moves to the city you choose and zooms in on it, shows the night in real time and the current weather of the main cities.
 - **Clickable maps of every country**: click anywhere on the globe, or on a city, to get the forecast there. France also has its own map, with regions coloured by temperature.
 - **Three window sizes**: compact, medium or full, with the small slider at the bottom right of the forecast.
 - **Search and favourites**, with the current weather of each favourite.

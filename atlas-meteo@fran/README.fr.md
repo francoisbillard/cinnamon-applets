@@ -10,7 +10,7 @@ Une applet pour Linux Mint Cinnamon, en français, allemand, anglais, espagnol, 
 
 ![Fenêtre d'Atlas Meteo pour New York : alerte officielle, conditions actuelles, pluie dans l'heure, prochaines 24 heures et prévisions sur 15 jours](screenshot.fr.png)
 
-![Le globe vole de Paris à Tokyo, puis affiche la météo des villes japonaises](screenshot-flight.gif)
+![Le globe va de Paris à Tokyo en zoomant, puis affiche la météo des villes voisines](screenshot-flight.gif)
 
 Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouvrir les prévisions complètes.
 
@@ -28,7 +28,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **15 jours** : icônes jour et nuit, cumul de pluie, minimales et maximales avec une barre de températures, vent (alerte dès 60 km/h de rafales). Un clic sur un jour affiche son détail heure par heure.
 - **Indice de confiance** de 1 à 5 pour chaque jour : l'accord entre les 51 scénarios du modèle d'ensemble ECMWF, sur les températures et la pluie. Le détail d'un jour montre les fourchettes de températures et la part de scénarios pluvieux.
 - **Carte de France** : régions colorées selon la température, et 22 villes avec leur météo en direct, plus celle du lieu choisi. Les étiquettes ne se chevauchent pas. Un clic n'importe où sur la carte donne les prévisions de la commune.
-- **Globe terrestre animé** : à l'ouverture de la carte, la Terre arrive, tourne et zoome jusqu'à votre pays. Un lieu choisi dans la recherche ou les favoris y est rejoint en vol, avec son pays en surbrillance et la nuit en temps réel. À l'arrivée dans un autre pays, ses grandes villes affichent leur météo du moment. Un clic passe l'animation, et un réglage la désactive.
+- **Globe terrestre animé** : à l'ouverture de la carte, la Terre arrive, tourne et zoome jusqu'à votre pays. Il va ensuite directement au lieu choisi dans la recherche ou les favoris et zoome sur lui, avec son pays en surbrillance et la nuit en temps réel. À l'arrivée, les grandes villes voisines affichent leur météo du moment. Un clic passe l'animation, et un réglage la désactive.
 - **Cartes cliquables de tous les pays** : à l'arrivée, un clic n'importe où sur le globe, ou sur une ville, donne les prévisions de cet endroit.
 - **Recherche** par nom de ville ou code postal, et **favoris** (☆ à côté du nom du lieu).
 - **Menu des favoris** : le bouton « Favoris (n) ▾ » montre la météo actuelle de chaque favori. Un clic affiche le lieu, ✕ le retire.
