@@ -2,7 +2,7 @@
     "uuid": "atlas-meteo@fran",
     "name": "Atlas Meteo",
     "description": "15-day forecast, rain in the next hour, official weather warnings, animated globe and clickable map of France. No API key needed.",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "max-instances": 3,
     "multiversion": false,
     "website": "https://open-meteo.com"

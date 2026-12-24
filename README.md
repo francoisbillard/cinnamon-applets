@@ -5,7 +5,7 @@ Three applets for the **Cinnamon** desktop (Linux Mint), by François Billard.
 | | Applet | What it does |
 |---|---|---|
 | 🟩 | [**Jello**](jello@fran/) | A wobbly jelly cube in your panel. Grab it, throw it, shake it, flip its glass box: gravity always wins. A tribute to the SGI/IRIX jelly cube demo. |
-| 🌦️ | [**Atlas Meteo**](atlas-meteo@fran/) | 15-day weather on an animated globe: forecasts worldwide, rain in the next hour, and a clickable map of France. Interface in French. |
+| 🌦️ | [**Atlas Meteo**](atlas-meteo@fran/) | 15-day weather on an animated globe: worldwide forecasts, official warnings, rain in the next hour, and a clickable map of France. English and French. |
 | 📈 | [**Bourse**](bourse@fran/) | Stock prices in your panel, from ISIN codes or Yahoo tickers. Interface in French. |
 
 Each applet is a folder named after its UUID. That folder is the applet itself: it is what gets installed. Open it to see a screenshot, the full feature list and the settings.

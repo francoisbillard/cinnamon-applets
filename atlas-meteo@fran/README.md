@@ -1,41 +1,37 @@
-<img src="icons/logo.svg" width="128" alt="Logo d'Atlas Meteo : un soleil derrière la Terre et un nuage">
+<img src="icons/logo.svg" width="128" alt="Atlas Meteo logo: a sun behind the Earth and a cloud">
 
 # Atlas Meteo
 
-**La météo de la France et du monde dans votre panneau Cinnamon : 15 jours de prévisions, la pluie dans l'heure, un globe animé et une carte interactive.**
+**English** · [Français](README.fr.md)
 
-Une applet pour Linux Mint Cinnamon, en français. Elle utilise les modèles de Météo-France (AROME) via Open-Meteo, sans compte ni clé d'API.
+**Weather for the whole world in your Cinnamon panel: a 15-day forecast, rain in the next hour, official warnings, an animated globe and a clickable map of France.**
 
-![Popup d'Atlas Meteo pour Paris : conditions actuelles, pluie dans l'heure, prochaines 24 heures et prévisions sur 15 jours](screenshot.png)
+An applet for the Cinnamon desktop (Linux Mint), in English and French. No account, no API key.
 
-Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouvrir les prévisions complètes.
+![Atlas Meteo window for Paris: current conditions, rain in the next hour, next 24 hours and 15-day forecast](screenshot.png)
 
----
+The panel shows the weather icon and the temperature. Click it to open the full forecast.
 
-## Fonctions
+## Features
 
-- **Panneau** : icône météo et température, et `☂ 14h25` quand la pluie arrive dans l'heure (`☔` s'il pleut déjà).
-- **Conditions actuelles** : température, ressenti, vent et rafales, humidité, pression, indice UV, visibilité, lever et coucher du soleil.
-- **Pluie dans l'heure** : courbe d'intensité et bandeau de 12 cases de 5 minutes (modèles Météo-France AROME et AROME-PI), avec un résumé du type « Pluie faible à partir de 23h15 » et une notification si vous le souhaitez.
-  - Anti fausses alertes : une trace isolée est ignorée, et la pluie doit être confirmée par AROME HD (1,3 km) à ±15 minutes. Sinon l'applet indique « bruine / averse possible ».
-  - À l'étranger : modèles DWD ICON-D2 (Europe centrale) et NOAA HRRR (États-Unis, sud du Canada). Là où aucun modèle ne calcule au quart d'heure, l'applet affiche « Non disponible ».
-- **Prochaines 24 heures** : icônes, courbe de température et précipitations, heure par heure.
-- **15 jours** : icônes jour et nuit, cumul de pluie, minimales et maximales avec une barre de températures, vent (alerte dès 60 km/h de rafales). Un clic sur un jour affiche son détail heure par heure.
-- **Indice de confiance** de 1 à 5 pour chaque jour : l'accord entre les 51 scénarios du modèle d'ensemble ECMWF, sur les températures et la pluie. Le détail d'un jour montre les fourchettes de températures et la part de scénarios pluvieux.
-- **Carte de France** : régions colorées selon la température, et 22 villes avec leur météo en direct, plus celle du lieu choisi. Les étiquettes ne se chevauchent pas. Un clic n'importe où sur la carte donne les prévisions de la commune.
-- **Globe terrestre animé** : à l'ouverture de la carte, la Terre arrive, tourne et zoome jusqu'à votre pays. Un lieu choisi dans la recherche ou les favoris y est rejoint en vol, avec son pays en surbrillance et la nuit en temps réel. À l'arrivée dans un autre pays, ses grandes villes affichent leur météo du moment. Un clic passe l'animation, et un réglage la désactive.
-- **Recherche** par nom de ville ou code postal, et **favoris** (☆ à côté du nom du lieu).
-- **Menu des favoris** : le bouton « Favoris (n) ▾ » montre la météo actuelle de chaque favori. Un clic affiche le lieu, ✕ le retire.
-- **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Paramètres.
+- **Panel**: icon and temperature, `☂ 14:25` when rain is coming within the hour (`☔` when it is raining), `⚠` for an orange or red warning.
+- **Current conditions**: temperature, feels like, wind and gusts, humidity, pressure, UV index, visibility, sunrise and sunset.
+- **Rain in the next hour**, in 15-minute steps: France and its neighbours (Météo-France AROME), Central Europe (DWD ICON-D2), United States and southern Canada (NOAA HRRR). Elsewhere it says “Not available” rather than guessing.
+- **Official warnings** from national weather services (Europe and the United States), with their full text and a notification from the orange level.
+- **15 days**: day and night icons, rain, temperature bars, wind, and hour-by-hour details for each day.
+- **Confidence index** from 1 to 5: how well the 51 scenarios of the ECMWF ensemble agree.
+- **Animated globe**: it flies to the place you choose, shows the night in real time and the current weather of the main cities.
+- **Map of France**: click anywhere to get the forecast for that town.
+- **Search and favourites**, with the current weather of each favourite.
+- **Units**: °C or °F; km/h, mph, m/s, knots or Beaufort; hPa, inHg or mmHg; mm or inches; 24-hour or AM/PM. They follow your region by default.
+- **Reliable**: refreshes as soon as the network is back, and falls back to MET Norway if Open-Meteo does not respond.
 
-## Prérequis
+## Requirements
 
-- **Linux Mint** avec le bureau **Cinnamon**, ou toute distribution qui utilise Cinnamon. Testé sur Linux Mint 22.3 avec Cinnamon 6.6.
-- Une connexion Internet. Rien d'autre à installer.
+- The **Cinnamon** desktop. Tested on Linux Mint 22.3 with Cinnamon 6.6.
+- An Internet connection.
 
 ## Installation
-
-L'applet est le dossier `atlas-meteo@fran` du dépôt [cinnamon-applets](https://github.com/francoisbillard/cinnamon-applets). Copiez-le dans votre dossier d'applets :
 
 ```bash
 git clone https://github.com/francoisbillard/cinnamon-applets.git
@@ -43,83 +39,41 @@ mkdir -p ~/.local/share/cinnamon/applets
 cp -r cinnamon-applets/atlas-meteo@fran ~/.local/share/cinnamon/applets/
 ```
 
-Sans git, en une seule commande :
+Then right-click the panel, choose **Applets**, select **Atlas Meteo** and click **+**.
+If it is not in the list, restart Cinnamon: <kbd>Alt</kbd>+<kbd>F2</kbd>, then `r` and <kbd>Enter</kbd>.
+
+To update, pull the repository, copy the folder again and restart Cinnamon. Your settings and favourites are kept.
+
+## Settings
+
+On first launch, the place is guessed from your time zone, without any geolocation request. Search for your city to change it.
+Everything else is in *right-click → Configure*: units, language, keyboard shortcut, panel display, notifications, warnings, globe animation and update intervals.
+
+## Data sources
+
+All free, without an API key:
+
+- **Forecast, rain in the next hour, confidence index, place search**: [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
+- **Backup forecast**: [MET Norway](https://api.met.no) (CC BY 4.0).
+- **Warnings**: [MeteoAlarm](https://meteoalarm.org) (EUMETNET, CC BY 4.0), DWD via [Bright Sky](https://brightsky.dev), [National Weather Service](https://www.weather.gov). Warning areas (`alertzones.json`) are simplified: very close to a boundary, the neighbouring area's warning may be shown.
+- **French towns**: [geo.api.gouv.fr](https://geo.api.gouv.fr).
+- **Maps**: [Natural Earth](https://www.naturalearthdata.com) (public domain) and [france-geojson](https://github.com/gregoiredavid/france-geojson) (IGN), prepared by `tools/build_meteo_assets.py`.
+
+The coordinates of the places shown and the text of your searches are sent to these services, nothing else.
+Forecasts and warnings are for information only: in case of danger, follow the instructions of the authorities.
+
+## Translations
+
+Copy `po/atlas-meteo@fran.pot` to `po/<language>.po`, translate it, then run `tools/update_po.py` from the repository.
+The applet reads the `.po` files directly. The settings window needs the compiled file:
 
 ```bash
-mkdir -p ~/.local/share/cinnamon/applets && \
-curl -L https://github.com/francoisbillard/cinnamon-applets/archive/refs/heads/main.tar.gz \
-  | tar xz --strip-components=1 -C ~/.local/share/cinnamon/applets 'cinnamon-applets-main/atlas-meteo@fran'
+mkdir -p ~/.local/share/locale/fr/LC_MESSAGES
+msgfmt -o ~/.local/share/locale/fr/LC_MESSAGES/atlas-meteo@fran.mo atlas-meteo@fran/po/fr.po
 ```
 
-Ajoutez-la ensuite au panneau : clic droit sur le panneau, **Applets**, choisissez **Atlas Meteo** et cliquez sur **+**.
-Si elle n'apparaît pas dans la liste, redémarrez Cinnamon : <kbd>Alt</kbd>+<kbd>F2</kbd>, puis `r` et <kbd>Entrée</kbd>.
+## Credits and licence
 
-### Mise à jour
+Created by **François Billard**. ✦ **Made with Claude**: developed with the help of Claude (Anthropic), designed, tested and approved by the author.
 
-```bash
-cd cinnamon-applets && git pull
-rm -rf ~/.local/share/cinnamon/applets/atlas-meteo@fran
-cp -r atlas-meteo@fran ~/.local/share/cinnamon/applets/
-gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon \
-  --method org.Cinnamon.ReloadXlet 'atlas-meteo@fran' 'APPLET'
-```
-
-Vos réglages et vos favoris sont conservés.
-
-### Désinstallation
-
-Retirez l'applet du panneau, puis supprimez son dossier :
-
-```bash
-rm -rf ~/.local/share/cinnamon/applets/atlas-meteo@fran
-```
-
-## Paramètres
-
-Au premier lancement, le lieu de départ est la ville de référence de votre fuseau horaire (Paris en France), sans aucune requête de géolocalisation. Il suffit ensuite de chercher votre ville.
-
-Le plus simple est de choisir le lieu depuis la recherche ou la carte de l'applet. Les autres réglages sont dans *clic droit → Configurer* :
-
-| Paramètre | Rôle |
-|---|---|
-| Nom affiché, sous-titre, latitude, longitude | Le lieu des prévisions (d'après le fuseau horaire au départ) |
-| Animer le globe terrestre | Jouer l'animation à l'ouverture de la carte et au changement de lieu |
-| Température dans le panneau | Afficher ou masquer la température à côté de l'icône |
-| Arrivée de la pluie dans le panneau | Afficher `☂ 14h25` quand la pluie arrive dans l'heure |
-| Notification de pluie | Prévenir quand la pluie arrive dans l'heure |
-| Actualisation des prévisions | De 5 à 180 minutes (20 par défaut) |
-| Actualisation de la pluie dans l'heure | De 5 à 30 minutes (5 par défaut) |
-
-## Sources des données
-
-Toutes gratuites et sans clé d'API :
-
-- **Prévisions** et **pluie dans l'heure** : [Open-Meteo](https://open-meteo.com) (modèles Météo-France AROME, AROME HD et ARPEGE, ECMWF, DWD…).
-- **Indice de confiance** : API d'ensemble d'Open-Meteo, modèle ECMWF IFS (51 scénarios).
-- **Recherche et géocodage** : Open-Meteo Geocoding et [geo.api.gouv.fr](https://geo.api.gouv.fr) (communes, codes postaux, clic sur la carte).
-- **Contours des régions** : [gregoiredavid/france-geojson](https://github.com/gregoiredavid/france-geojson), simplifiés par `tools/build_meteo_assets.py` (à la racine du dépôt), qui dessine aussi les 14 icônes météo.
-- **Contours du globe et villes du monde** (`worldmap.json`, `worldcities.json`) : [Natural Earth](https://www.naturalearthdata.com), domaine public, préparés par le même script.
-
-## Développement
-
-Pour travailler directement dans le dépôt, remplacez la copie par un lien, puis rechargez l'applet après chaque modification :
-
-```bash
-ln -sfn "$PWD/atlas-meteo@fran" ~/.local/share/cinnamon/applets/atlas-meteo@fran
-gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon \
-  --method org.Cinnamon.ReloadXlet 'atlas-meteo@fran' 'APPLET'
-```
-
-Les erreurs sont écrites dans `~/.xsession-errors`.
-
-## Crédits
-
-- Créé par **François Billard**.
-- ✦ **Made with Claude.** Cette applet a été développée avec l'aide de Claude (Anthropic). L'auteur l'a conçue, testée et validée.
-- Données météo : Open-Meteo (CC BY 4.0), à partir des modèles de Météo-France, de l'ECMWF et du DWD.
-
-## Licence
-
-Code sous licence MIT — voir [LICENSE](LICENSE).
-
-Les contours des régions (`francemap.json`) proviennent d'IGN Admin Express via france-geojson, sous Licence Ouverte 2.0 / Etalab. Les données météo (Open-Meteo) et la recherche de lieux (GeoNames) sont sous CC BY 4.0 et sont créditées dans le menu « À propos ».
+Code under the MIT licence, see [LICENSE](LICENSE). Data under the licences listed above.

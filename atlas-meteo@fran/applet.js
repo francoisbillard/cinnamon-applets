@@ -25,7 +25,7 @@ const I18n = require("./i18n.js");
 const { _, N_ } = I18n;
 
 const UUID = "atlas-meteo@fran";
-const UA = "Cinnamon-Atlas-Meteo/1.1";
+const UA = "Cinnamon-Atlas-Meteo/1.2";
 
 /* ======================================================================== */
 /*  Référentiels                                                             */
@@ -1680,7 +1680,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let mid = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER, style: "min-width: 138px;" });
         mid.add_child(label(U.t(c.temperature_2m) + "°", "m15-now-temp"));
         let desc = label(info.desc, "m15-now-desc");
-        if (info.desc.length > 16) desc.style = "font-size: 13px;";     // « Partiellement nuageux » en entier
+        if (info.desc.length > 16) desc.style = "font-size: 12px;";     // « Partiellement nuageux » en entier
+        desc.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         mid.add_child(desc);
         mid.add_child(label((ok(c.apparent_temperature) ? _("Feels like {t}", { t: U.t(c.apparent_temperature) + "°" }) + " · " : "") +
             U.t(d.temperature_2m_min[0]) + "° / " + U.t(d.temperature_2m_max[0]) + "°", "m15-now-feel"));
@@ -1978,10 +1979,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             list.add_child(this._buildDayRow(i, gmin, gmax));
         }
         card.add_child(list);
-        let leg = label("▮ " + _("Confidence index (1 to 5): agreement between the 51 scenarios of the ECMWF ensemble (grey: n/a).") + "\n" +
-            _("Click a day for its hour-by-hour details."), "m15-legend");
+        let leg = label("▮ " + _("Confidence index (1 to 5): agreement between the 51 scenarios of the ECMWF ensemble (grey: n/a)."), "m15-legend");
         leg.clutter_text.line_wrap = true;
         card.add_child(leg);
+        card.add_child(label(_("Click a day for its hour-by-hour details."), "m15-legend"));
         return card;
     }
 
