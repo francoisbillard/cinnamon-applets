@@ -15,7 +15,8 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 AUTHOR = "francoisbillard"                      # compte GitHub
-TOP = re.compile(r"(README|CHANGELOG)[\w.]*\.md$|screenshot[\w.]*\.png$")      # page du catalogue ; le reste va dans l'applet
+TOP = re.compile(r"(README|CHANGELOG)[\w.]*\.md$|screenshot[\w.-]*\.(png|gif)$")      # page du catalogue ; le reste va dans l'applet
+CATALOGUE = "https://github.com/linuxmint/cinnamon-spices-applets/%s/master/%s/"
 INSTALL = {
     "README.md": "Open **System Settings → Applets → Download**, search for **{name}** and install it, then add it to the panel from the **Manage** tab.\n",
     "README.fr.md": "Ouvrez **Paramètres système → Applets → Télécharger**, cherchez **{name}** et installez-la, puis ajoutez-la au panneau depuis l'onglet **Gérer**.\n",
@@ -23,9 +24,13 @@ INSTALL = {
 
 
 def readme(text, name, uuid, applet):
-    """Le catalogue interdit de faire installer depuis ailleurs ; les fichiers de l'applet changent de dossier."""
+    """Le catalogue interdit de faire installer depuis ailleurs, et son site n'affiche que les images à l'adresse complète."""
+    raw, page = (CATALOGUE % (kind, uuid.replace("@", "%40")) for kind in ("raw", "blob"))
     text = re.sub(r"(?ms)^(## Installation)\n.*?(?=^## )", lambda m: m[1] + "\n\n" + INSTALL[name].format(name=applet) + "\n", text)
-    return re.sub(r'(\]\(|src=")(icons/|LICENSE)', lambda m: m[1] + "files/" + uuid + "/" + m[2], text)
+    text = re.sub(r'(\]\(|src=")(icons/)', lambda m: m[1] + raw + "files/" + uuid + "/" + m[2], text)
+    text = re.sub(r"(\]\()(screenshot)", lambda m: m[1] + raw + m[2], text)
+    text = text.replace("](LICENSE)", "](" + page + "files/" + uuid + "/LICENSE)")
+    return re.sub(r"\]\((README[\w.]*\.md)\)", lambda m: "](" + page + m[1] + ")", text)
 
 
 def main():

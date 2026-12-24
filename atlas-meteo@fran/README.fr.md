@@ -8,7 +8,9 @@
 
 Une applet pour Linux Mint Cinnamon, en français, allemand, anglais, espagnol, italien et portugais. Elle utilise les modèles de Météo-France (AROME) via Open-Meteo, sans compte ni clé d'API.
 
-![Popup d'Atlas Meteo pour Paris : conditions actuelles, pluie dans l'heure, prochaines 24 heures et prévisions sur 15 jours](screenshot.fr.png)
+![Fenêtre d'Atlas Meteo pour New York : alerte officielle, conditions actuelles, pluie dans l'heure, prochaines 24 heures et prévisions sur 15 jours](screenshot.fr.png)
+
+![Le globe vole de Paris à Tokyo, puis affiche la météo des villes japonaises](screenshot-flight.gif)
 
 Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouvrir les prévisions complètes.
 
@@ -33,6 +35,28 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **Toujours à jour** : actualisation dès le retour du réseau ou à la sortie de veille, et prévisions de secours de MET Norway si Open-Meteo ne répond pas.
 - **Petits écrans** : la page défile quand elle dépasse la hauteur de l'écran.
 - **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Paramètres.
+
+## Captures d'écran
+
+**Dans le panneau : alerte orange, température et pluie attendue**
+
+![Dans le panneau : alerte orange, température et pluie attendue](screenshot-panel.fr.png)
+
+**Alertes officielles pour New York, avec leur texte complet**
+
+![Alertes officielles pour New York, avec leur texte complet](screenshot-warnings.fr.png)
+
+**Le globe en vol, avec la nuit en temps réel**
+
+![Le globe en vol, avec la nuit en temps réel](screenshot-globe.fr.png)
+
+**Météo du moment dans les grandes villes d'un pays**
+
+![Météo du moment dans les grandes villes d'un pays](screenshot-country.fr.png)
+
+**Carte de France cliquable**
+
+![Carte de France cliquable](screenshot-france.fr.png)
 
 ## Prérequis
 

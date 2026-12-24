@@ -8,7 +8,9 @@
 
 An applet for the Cinnamon desktop (Linux Mint), in English, French, German, Italian, Portuguese and Spanish. No account, no API key.
 
-![Atlas Meteo window for Paris: current conditions, rain in the next hour, next 24 hours and 15-day forecast](screenshot.png)
+![Atlas Meteo window for New York: official warning, current conditions, rain in the next hour, next 24 hours and 15-day forecast](screenshot.png)
+
+![The globe flies from Paris to Tokyo, then shows the weather of the Japanese cities](screenshot-flight.gif)
 
 The panel shows the weather icon and the temperature. Click it to open the full forecast.
 
@@ -25,6 +27,28 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 - **Search and favourites**, with the current weather of each favourite.
 - **Units**: °C or °F; km/h, mph, m/s, knots or Beaufort; hPa, inHg or mmHg; mm or inches; 24-hour or AM/PM. They follow your region by default.
 - **Reliable**: refreshes as soon as the network is back, and falls back to MET Norway if Open-Meteo does not respond.
+
+## Screenshots
+
+**In the panel: orange warning, temperature, and rain expected at 6:30**
+
+![In the panel: orange warning, temperature, and rain expected at 6:30](screenshot-panel.png)
+
+**Official warnings for New York, with their full text**
+
+![Official warnings for New York, with their full text](screenshot-warnings.png)
+
+**The globe in flight, with the night in real time**
+
+![The globe in flight, with the night in real time](screenshot-globe.png)
+
+**Current weather of the main cities of a country**
+
+![Current weather of the main cities of a country](screenshot-country.png)
+
+**Clickable map of France**
+
+![Clickable map of France](screenshot-france.png)
 
 ## Requirements
 
