@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:31+0100\n"
+"POT-Creation-Date: 2026-12-24 13:37+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -410,6 +410,11 @@ msgstr "Neve forte"
 
 msgid "Heavy snow showers"
 msgstr "Forti rovesci di neve"
+
+msgid "Hover over a weather icon or the confidence bars to see what they mean."
+msgstr ""
+"Passa il mouse su un'icona meteo o sulle barre di affidabilità per vedere "
+"cosa significano."
 
 msgid "Humidity"
 msgstr "Umidità"
@@ -938,6 +943,9 @@ msgstr "Oggi"
 
 msgid "Tomorrow"
 msgstr "Domani"
+
+msgid "Tooltips"
+msgstr "Suggerimenti"
 
 msgid "Tue"
 msgstr "mar"

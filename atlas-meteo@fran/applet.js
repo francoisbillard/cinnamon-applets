@@ -1309,6 +1309,44 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _iconPath(name) { return this._dir + "/icons/" + name + ".svg"; }
     _gicon(name) { return new Gio.FileIcon({ file: Gio.File.new_for_path(this._iconPath(name)) }); }
+    // Info-bulle discrète au survol, dans la fenêtre de l'applet : elle suit sa vie et ne gêne pas les clics
+    _addTip(actor, text) {
+        actor.reactive = true;
+        actor.connect("enter-event", () => {
+            this._hideTip();
+            this._tipFor = actor;
+            this._tipTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 350, () => { this._tipTimer = 0; this._showTip(actor, text); return GLib.SOURCE_REMOVE; });
+            return Clutter.EVENT_PROPAGATE;
+        });
+        let hide = () => { if (this._tipFor === actor) this._hideTip(); return Clutter.EVENT_PROPAGATE; };
+        for (let s of ["leave-event", "button-press-event", "scroll-event"]) actor.connect(s, hide);
+        actor.connect("destroy", () => { if (this._tipFor === actor) this._hideTip(); });
+        return actor;
+    }
+
+    _showTip(actor, text) {
+        let tip = this._tip, s = global.ui_scale;
+        tip.text = text;
+        tip.show();
+        this._stack.set_child_above_sibling(tip, null);
+        tip.ensure_style();
+        tip.clutter_text.queue_relayout();
+        let [, w] = tip.get_preferred_width(-1), [, h] = tip.get_preferred_height(w);
+        let [sx, sy] = this._stack.get_transformed_position(), [ax, ay] = actor.get_transformed_position();
+        let [aw, ah] = actor.get_transformed_size();
+        let y = ay - sy - h - 6 * s;                                    // au-dessus de l'icône, sinon en dessous
+        if (y < 4 * s) y = ay - sy + ah + 6 * s;
+        tip.translation_x = Math.round(clamp(ax - sx + aw / 2 - w / 2, 6 * s, Math.max(6 * s, this._stack.width - w - 6 * s)));
+        tip.translation_y = Math.round(y);
+    }
+
+    _hideTip() {
+        if (this._tipTimer) GLib.source_remove(this._tipTimer);
+        this._tipTimer = 0;
+        this._tipFor = null;
+        if (this._tip) this._tip.hide();
+    }
+
     _icon(name, style, size) {
         let p = { gicon: this._gicon(name), style_class: style || "" };
         if (size) p.icon_size = size;
@@ -1362,6 +1400,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._removed = true;
         if (!this._ready) { this.settings.finalize(); return; }
         this._session.abort();
+        this._hideTip();
         for (let id of [this._resetIdle, this._focusIdle, this._sizeIdle]) if (id) GLib.source_remove(id);
         this._resetIdle = this._focusIdle = this._sizeIdle = 0;
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
@@ -1380,7 +1419,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _onMenuToggled(open) {
-        if (!open) { this._sizeDrag = 0; this._stopGlobe(); this._favOpen = false; this._moreOpen = false; this._themeOpen = false; this._switching = false; return; }
+        if (!open) { this._hideTip(); this._sizeDrag = 0; this._stopGlobe(); this._favOpen = false; this._moreOpen = false; this._themeOpen = false; this._switching = false; return; }
         if (!this._fcTime || Date.now() - this._fcTime > 10 * 60 * 1000) this._refreshForecast();
         if (this._firstOpen) this._page = "map";        // première ouverture : globe et recherche
         this._firstOpen = false;
@@ -1526,6 +1565,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._favPanel.translation_y = 60;
         this._stack.add_child(this._favPanel);
 
+        this._tip = new St.Label({ style_class: "m15-tip", visible: false, x_align: Clutter.ActorAlign.START, y_align: Clutter.ActorAlign.START, x_expand: true, y_expand: true });
+        this._stack.add_child(this._tip);
+
         this._body = new St.BoxLayout({ vertical: true });
         // sur un petit écran, la page défile entre l'en-tête et le pied (voir _fitScreen)
         this._scroll = new St.ScrollView({ hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.NEVER });
@@ -1577,6 +1619,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _render() {
         try {
+            this._hideTip();
             this._renderHeader();
             this._renderFavPanel();
             this._renderMoreMenu();
@@ -1902,7 +1945,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let col = new St.BoxLayout({ vertical: true, style: "spacing: 3px; padding: 4px 0; width: " + w + "px;" });
             let add = c => { c.x_align = Clutter.ActorAlign.CENTER; col.add_child(c); };
             add(label(i === 0 ? _("Today") : _(JOURS[date.getUTCDay()]) + " " + date.getUTCDate(), "m15-strip-day" + (wk && i ? " m15-day-weekend" : "")));
-            add(this._icon(wmoInfo(this._dayCode(i), 1).icon, "", 28));
+            let day = wmoInfo(this._dayCode(i), 1);
+            add(this._addTip(this._icon(day.icon, "", 28), day.desc));
             add(label(U.t(d.temperature_2m_max[i]) + "°", "m15-strip-max"));
             add(label(U.t(d.temperature_2m_min[i]) + "°", "m15-strip-min"));
             let mm = d.precipitation_sum[i];
@@ -1945,7 +1989,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let card = this._card(null);
         let row = new St.BoxLayout({ style_class: "m15-now" });
 
-        row.add_child(this._icon(info.icon, "", 86));
+        row.add_child(this._addTip(this._icon(info.icon, "", 86), info.desc));
         let mid = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER, style: "min-width: 138px;" });
         mid.add_child(label(U.t(c.temperature_2m) + "°", "m15-now-temp"));
         let desc = label(info.desc, "m15-now-desc");
@@ -2131,13 +2175,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         if (conf) {
             let line = new St.BoxLayout({ vertical: true, style: "spacing: 1px;" });
             let c = this._confidenceColor(conf.index);
-            let badge = label(_("Confidence {n}/5", { n: conf.index }) + " · " +
-                ["", _("very low"), _("low"), _("fair"), _("good"), _("very good")][conf.index], "m15-conf-badge");
+            let [head, txt] = this._confidenceText(conf);
+            let badge = label(head, "m15-conf-badge");
             badge.style = "color: rgb(" + c.map(v => Math.round(v * (theme.light ? 125 : 255))).join(",") + ");";
             line.add_child(badge);
-            let fr = v => U.t(v) + "°";
-            let txt = _("Across scenarios: high {a} to {b}, low {c} to {d} · rain in {p}% of cases", {
-                a: fr(conf.tmax[0]), b: fr(conf.tmax[1]), c: fr(conf.tmin[0]), d: fr(conf.tmin[1]), p: Math.round(conf.pRain * 100) });
             let det = label(txt, "m15-conf-detail");
             det.clutter_text.line_wrap = true;
             if (this._level() === 3) line.add_child(det);
@@ -2157,7 +2198,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let info = isNow && fc.current
                 ? wmoInfo(fc.current.weather_code, fc.current.is_day)
                 : wmoInfo(fc.hourly.weather_code[i], fc.hourly.is_day[i]);
-            let ic = this._icon(info.icon, "m15-hour-icon");
+            let ic = this._addTip(this._icon(info.icon, "m15-hour-icon"), info.desc);
             ic.x_align = Clutter.ActorAlign.CENTER;
             col.add_child(ic);
             top.add_child(col);
@@ -2330,12 +2371,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         row.add_child(nameBox);
 
         let info = wmoInfo(this._dayCode(i), 1);
-        let ic = this._icon(info.icon, "m15-day-icon");
+        let ic = this._addTip(this._icon(info.icon, "m15-day-icon"), _("Day") + " · " + info.desc);
         ic.y_align = Clutter.ActorAlign.CENTER;
         row.add_child(ic);
         let nc = this._nightCode(i);
         let nic = nc === null ? new St.Widget({ style_class: "m15-night-icon" })
-            : this._icon(wmoInfo(nc, 0).icon, "m15-night-icon");
+            : this._addTip(this._icon(wmoInfo(nc, 0).icon, "m15-night-icon"), _("Night") + " · " + wmoInfo(nc, 0).desc);
         nic.y_align = Clutter.ActorAlign.CENTER;
         nic.opacity = 205;
         row.add_child(nic);
@@ -2427,7 +2468,15 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             } catch (e) { logErr("" + e + "\n" + e.stack); }
             cr.$dispose();
         });
-        return area;
+        return this._addTip(area, conf ? this._confidenceText(conf).join("\n") : _("Confidence index") + " · " + _("Not available"));
+    }
+
+    // [« Confiance 4/5 · bonne », détail des scénarios]
+    _confidenceText(conf) {
+        let t = v => U.t(v) + "°";
+        return [_("Confidence {n}/5", { n: conf.index }) + " · " + ["", _("very low"), _("low"), _("fair"), _("good"), _("very good")][conf.index],
+            _("Across scenarios: high {a} to {b}, low {c} to {d} · rain in {p}% of cases", {
+                a: t(conf.tmax[0]), b: t(conf.tmax[1]), c: t(conf.tmin[0]), d: t(conf.tmin[1]), p: Math.round(conf.pRain * 100) })];
     }
 
     /* ------------------------------------------------- menu ⋮, à propos, doc */
@@ -3122,6 +3171,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         box.add_child(nl);
         let btn = new St.Button({ child: box, style_class: "m15-badge", track_hover: true });
         if (active) btn.add_style_class_name("m15-badge-active");
+        if (cur) this._addTip(btn, wmoInfo(cur.weather_code, cur.is_day).desc);
         return btn;
     }
 
@@ -3446,7 +3496,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
             let inner = new St.BoxLayout({ style: "spacing: 10px;", x_expand: true });
             let wx = this._favWx[f.lat + "," + f.lon];
-            if (wx) inner.add_child(this._icon(wmoInfo(wx.weather_code, wx.is_day).icon, "m15-chip-icon"));
+            if (wx) inner.add_child(this._addTip(this._icon(wmoInfo(wx.weather_code, wx.is_day).icon, "m15-chip-icon"), wmoInfo(wx.weather_code, wx.is_day).desc));
             else inner.add_child(new St.Icon({ icon_name: "starred-symbolic", style_class: "m15-item-star", y_align: Clutter.ActorAlign.CENTER }));
             let names = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER, x_expand: true });
             let n = label(f.name, "m15-chip-name");

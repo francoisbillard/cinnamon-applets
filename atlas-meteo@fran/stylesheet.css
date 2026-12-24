@@ -300,6 +300,16 @@
 .m15-day-hdr-day { width: 26px; }
 .m15-day-hdr-night { width: 26px; }
 
+/* ----- Info-bulles ----- */
+.m15-tip {
+    background-color: rgba(12,17,27,0.95);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 11px;
+    color: #e8eef7;
+}
+
 /* ----- Choix du thème ----- */
 .m15-theme-btn { border-radius: 8px; padding: 2px 4px; color: #6c7f99; }
 .m15-theme-btn:hover { background-color: rgba(255,183,41,0.28); color: #dbe6f5; }

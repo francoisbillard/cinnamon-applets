@@ -27,6 +27,7 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 - **Three window sizes**: compact, medium or full, with the small slider at the bottom right of the forecast.
 - **Search and favourites**, with the current weather of each favourite.
 - **Eight colour themes**: Night, Graphite, Black, Aurora, Dusk, Lavender, Daylight and Paper, with the palette icon next to the slider.
+- **Tooltips** on the weather icons and the confidence bars.
 - **Release notes**: click the version number.
 - **Units**: °C or °F; km/h, mph, m/s, knots or Beaufort; hPa, inHg or mmHg; mm or inches; 24-hour or AM/PM. They follow your region by default.
 - **Reliable**: refreshes as soon as the network is back, and falls back to MET Norway if Open-Meteo does not respond.

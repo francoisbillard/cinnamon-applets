@@ -36,6 +36,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **Trois tailles de fenêtre** : compacte, moyenne ou complète, avec le petit curseur en bas à droite des prévisions (clic, glisser ou molette).
 - **Petits écrans** : la page défile quand elle dépasse la hauteur de l'écran.
 - **Huit thèmes de couleurs** : Nuit, Graphite, Noir, Aurore, Crépuscule, Lavande, Plein jour et Papier, avec l'icône palette à côté du curseur.
+- **Info-bulles** sur les icônes météo et les barres de confiance.
 - **Notes de version** : un clic sur le numéro de version montre ce qui a changé.
 - **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Paramètres.
 

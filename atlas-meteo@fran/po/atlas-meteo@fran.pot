@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:31+0100\n"
+"POT-Creation-Date: 2026-12-24 13:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -374,6 +374,9 @@ msgid "Heavy snow"
 msgstr ""
 
 msgid "Heavy snow showers"
+msgstr ""
+
+msgid "Hover over a weather icon or the confidence bars to see what they mean."
 msgstr ""
 
 msgid "Humidity"
@@ -842,6 +845,9 @@ msgid "Today"
 msgstr ""
 
 msgid "Tomorrow"
+msgstr ""
+
+msgid "Tooltips"
 msgstr ""
 
 msgid "Tue"
