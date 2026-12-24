@@ -22,7 +22,8 @@ function getText(session, url) {
             session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null, (s, res) => {
                 try {
                     let bytes = s.send_and_read_finish(res);
-                    finish(msg.get_status(), "", () => bytes.get_data());
+                    // status_code et non get_status(), qui échoue sur les codes absents de Soup.Status (429)
+                    finish(msg.status_code, "", () => bytes.get_data());
                 } catch (e) { reject(e); }
             });
         } else {
