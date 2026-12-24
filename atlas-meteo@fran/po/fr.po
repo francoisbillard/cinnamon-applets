@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 11:13+0100\n"
+"POT-Creation-Date: 2026-12-24 11:34+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -191,6 +191,9 @@ msgstr "Conception"
 msgid "Details"
 msgstr "Détails"
 
+msgid "Deutsch"
+msgstr "Deutsch"
+
 msgid "Displayed name"
 msgstr "Nom affiché"
 
@@ -202,6 +205,9 @@ msgstr "E"
 
 msgid "English"
 msgstr "English"
+
+msgid "Español"
+msgstr "Español"
 
 msgid ""
 "Europe: MeteoAlarm (EUMETNET), which brings together the national services, "
@@ -315,6 +321,9 @@ msgstr "Fortes averses de neige"
 
 msgid "Humidity"
 msgstr "Humidité"
+
+msgid "Italiano"
+msgstr "Italiano"
 
 msgid "Jan"
 msgstr "janv."
@@ -565,6 +574,9 @@ msgstr ""
 
 msgid "Places and favourites"
 msgstr "Lieux et favoris"
+
+msgid "Português"
+msgstr "Português"
 
 msgid "Pressure"
 msgstr "Pression"
@@ -943,4 +955,3 @@ msgid ""
 msgstr ""
 "▮▮▮▮▮ indice de confiance (vert = fiable, orange/rouge = incertain, gris = "
 "non disponible)."
-

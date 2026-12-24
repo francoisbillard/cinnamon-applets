@@ -6,7 +6,7 @@
 
 **La météo de la France et du monde dans votre panneau Cinnamon : 15 jours de prévisions, la pluie dans l'heure, un globe animé et une carte interactive.**
 
-Une applet pour Linux Mint Cinnamon, en français et en anglais. Elle utilise les modèles de Météo-France (AROME) via Open-Meteo, sans compte ni clé d'API.
+Une applet pour Linux Mint Cinnamon, en français, allemand, anglais, espagnol, italien et portugais. Elle utilise les modèles de Météo-France (AROME) via Open-Meteo, sans compte ni clé d'API.
 
 ![Popup d'Atlas Meteo pour Paris : conditions actuelles, pluie dans l'heure, prochaines 24 heures et prévisions sur 15 jours](screenshot.fr.png)
 
@@ -125,6 +125,8 @@ gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon \
 Les erreurs sont écrites dans `~/.xsession-errors`.
 
 ### Traductions
+
+L'allemand, l'espagnol, l'italien et le portugais (orthographe brésilienne) ont été rédigés avec Claude et n'ont pas encore été relus par des natifs : les corrections sont bienvenues.
 
 Les textes du code sont en anglais et les traductions dans `po/`. Pour ajouter une langue, copiez `po/atlas-meteo@fran.pot` en `po/<langue>.po`, traduisez-le, puis lancez `tools/update_po.py`. La fenêtre de paramètres suit la langue du système et a besoin du fichier compilé :
 

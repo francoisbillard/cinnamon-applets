@@ -6,7 +6,7 @@
 
 **Weather for the whole world in your Cinnamon panel: a 15-day forecast, rain in the next hour, official warnings, an animated globe and a clickable map of France.**
 
-An applet for the Cinnamon desktop (Linux Mint), in English and French. No account, no API key.
+An applet for the Cinnamon desktop (Linux Mint), in English, French, German, Italian, Portuguese and Spanish. No account, no API key.
 
 ![Atlas Meteo window for Paris: current conditions, rain in the next hour, next 24 hours and 15-day forecast](screenshot.png)
 
@@ -63,6 +63,8 @@ The coordinates of the places shown and the text of your searches are sent to th
 Forecasts and warnings are for information only: in case of danger, follow the instructions of the authorities.
 
 ## Translations
+
+English and French are maintained by the author. German, Italian, Portuguese (Brazilian spelling) and Spanish were written with Claude and have not been proofread by native speakers yet: corrections are welcome.
 
 Copy `po/atlas-meteo@fran.pot` to `po/<language>.po`, translate it, then run `tools/update_po.py` from the repository.
 The applet reads the `.po` files directly. The settings window needs the compiled file:

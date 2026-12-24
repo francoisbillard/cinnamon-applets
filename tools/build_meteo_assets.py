@@ -248,6 +248,26 @@ def build_icons():
     print("icônes :", len(ICONS), "dans", d)
 
 
+def build_names(countries, places, langs=("de", "es", "it", "pt")):
+    """names/<langue>.json : noms de pays (par code) et de villes (par rang dans worldcities.json) qui diffèrent de l'anglais.
+
+    À lancer après build_world et build_cities. Le français est déjà dans worldmap.json et worldcities.json."""
+    props = [f["properties"] for f in json.load(open(places, encoding="utf-8"))["features"]]
+    props.sort(key=lambda p: (-(p["ADM0CAP"] or 0), -p["POP_MAX"]))          # même ordre que build_cities
+    lands = [f["properties"] for f in json.load(open(countries, encoding="utf-8"))["features"]]
+    os.makedirs(os.path.join(APPLET, "names"), exist_ok=True)
+    for lang in langs:
+        key = "NAME_" + lang.upper()
+        out = {
+            "countries": {p["ADM0_A3"]: p[key] for p in lands if p[key] and p[key] != p["NAME_EN"]},
+            "cities": {str(i): p[key] for i, p in enumerate(props) if p[key] and p[key] != (p["NAME_EN"] or p["NAME_FR"] or p["NAME"])},
+        }
+        dst = os.path.join(APPLET, "names", lang + ".json")
+        with open(dst, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+        print("noms :", dst, os.path.getsize(dst), "octets")
+
+
 def build_alert_zones(geocodes, aliases):
     """Zones d'alerte européennes (EMMA_ID) : [code, [codes équivalents], [contours lon,lat…]].
 
@@ -345,6 +365,7 @@ if __name__ == "__main__":
         build_world(sys.argv[2], sys.argv[3])
     if len(sys.argv) > 4:
         build_cities(sys.argv[4])
+        build_names(sys.argv[2], sys.argv[4])
     if len(sys.argv) > 6:
         build_alert_zones(sys.argv[5], sys.argv[6])
     build_icons()

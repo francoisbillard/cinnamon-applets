@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 11:29+0100\n"
+"POT-Creation-Date: 2026-12-24 11:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -179,6 +179,9 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
+msgid "Deutsch"
+msgstr ""
+
 msgid "Displayed name"
 msgstr ""
 
@@ -189,6 +192,9 @@ msgid "E"
 msgstr ""
 
 msgid "English"
+msgstr ""
+
+msgid "Español"
 msgstr ""
 
 msgid ""
@@ -292,6 +298,9 @@ msgid "Heavy snow showers"
 msgstr ""
 
 msgid "Humidity"
+msgstr ""
+
+msgid "Italiano"
 msgstr ""
 
 msgid "Jan"
@@ -511,6 +520,9 @@ msgid "Place guessed from your time zone. Search for your city below."
 msgstr ""
 
 msgid "Places and favourites"
+msgstr ""
+
+msgid "Português"
 msgstr ""
 
 msgid "Pressure"

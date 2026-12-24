@@ -105,7 +105,24 @@ const BOUNDS = { lonMin: -5.3, lonMax: 9.7, latMin: 41.2, latMax: 51.2 };
 /* ======================================================================== */
 
 // Pays du globe : « name » en français, « en » s'il diffère en anglais
-function localName(c) { return I18n.language() === "fr" ? c.name : c.en || c.name; }
+function localName(c) {
+    return I18n.language() === "fr" ? c.name : placeNames().countries[c.code] || c.en || c.name;
+}
+
+// Noms de pays et de villes propres à une langue (names/<langue>.json), lus une seule fois
+let _names = { lang: "", data: null };
+function placeNames() {
+    let lang = I18n.language();
+    if (_names.lang !== lang) {
+        _names = { lang, data: { countries: {}, cities: {} } };
+        let file = appletDir + "/names/" + lang + ".json";
+        try {
+            if (GLib.file_test(file, GLib.FileTest.EXISTS))
+                _names.data = JSON.parse(new TextDecoder().decode(GLib.file_get_contents(file)[1]));
+        } catch (e) { global.logError(UUID + ": " + file + " " + e); }
+    }
+    return _names.data;
+}
 
 function wmoInfo(code, isDay) {
     let e = WMO[code] || ["—", "cloudy"];
@@ -128,6 +145,7 @@ function cleanCurrent(c) {
     return c;
 }
 
+let appletDir = "";                       // dossier de l'applet, fixé au démarrage
 let U = new Units({}, "FR", true);      // unités d'affichage, voir _applyUnits
 
 // Région des unités de mesure du système : LC_MEASUREMENT=fr_FR.UTF-8 → « FR »
@@ -654,6 +672,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._mapIntro = false;   // jouer l'arrivée du globe au prochain affichage de la carte
 
         this.settings = new Settings.AppletSettings(this, UUID, instanceId);
+        appletDir = this._dir;
         this.settings.bind("language", "language", () => this._applyLanguage(true));
         this._applyLanguage(false);
         for (let k of ["location-name", "location-sub", "latitude", "longitude", "favorites", "location-state"])
@@ -1597,10 +1616,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _fitScreen() {
-        let max = this._pageHeight(), [, nat] = this._body.get_preferred_height(-1);
+        let max = this._pageHeight(), [, w] = this._body.get_preferred_width(-1);
+        let [, nat] = this._body.get_preferred_height(w);       // à la largeur réelle : les textes sur plusieurs lignes comptent
         let small = nat / global.ui_scale > max;
         this._scroll.vscrollbar_policy = small ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
-        this._scroll.style = small ? "max-height: " + max + "px;" : null;
+        this._scroll.style = small ? "height: " + max + "px;" : null;
         this._body.style = small ? "padding-right: 14px;" : null;
     }
 
@@ -1668,6 +1688,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         mid.add_child(label(U.t(c.temperature_2m) + "°", "m15-now-temp"));
         let desc = label(info.desc, "m15-now-desc");
         if (info.desc.length > 16) desc.style = "font-size: 12px;";     // « Partiellement nuageux » en entier
+        if (info.desc.length > 22) {                                    // « Starker gefrierender Regen » : sur deux lignes
+            desc.style = "font-size: 12px; width: 146px;";
+            desc.clutter_text.line_wrap = true;
+        }
         desc.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         mid.add_child(desc);
         mid.add_child(label((ok(c.apparent_temperature) ? _("Feels like {t}", { t: U.t(c.apparent_temperature) + "°" }) + " · " : "") +
@@ -1956,7 +1980,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let list = new St.BoxLayout({ vertical: true, style_class: "m15-days" });
         let hdr = new St.BoxLayout({ style_class: "m15-day-row m15-day-hdr" });
         hdr.add_child(label("", "m15-day-name"));
-        hdr.add_child(label(_("Day"), "m15-day-hdr-day"));
+        let day = label(_("Day"), "m15-day-hdr-day");
+        day.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;          // « Giorno » en entier
+        if (day.text.length > 5) day.style = "font-size: 8px;";
+        hdr.add_child(day);
         let night = label(_("Night"), "m15-day-hdr-night");
         night.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         hdr.add_child(night);
@@ -2174,6 +2201,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     _para(text, style) {
         let l = label(text, style || "m15-doc-text");
         l.clutter_text.line_wrap = true;
+        l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;    // un long paragraphe n'est jamais coupé par « … »
         return l;
     }
 
@@ -2194,19 +2222,21 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let wrap = new St.BoxLayout({ vertical: true, style: "width: 1050px; spacing: 14px;" });
         let card = new St.BoxLayout({ style_class: "m15-card", style: "spacing: 22px; padding: 22px 26px;" });
         card.add_child(this._icon("logo", "", 120));
-        let info = new St.BoxLayout({ vertical: true, style: "spacing: 6px;", x_expand: true, y_align: Clutter.ActorAlign.CENTER });
+        let info = new St.BoxLayout({ vertical: true, style: "spacing: 6px; width: 850px;", y_align: Clutter.ActorAlign.CENTER });
         info.add_child(label(this._meta.name || "Atlas Meteo", "m15-about-title"));
         info.add_child(label(_("Version {v} · Cinnamon applet", { v: this._meta.version || "1.0" }) + " · " + UUID, "m15-about-version"));
-        // deux lignes courtes : le retour à la ligne automatique n'est pas fiable dans une rangée horizontale
         info.add_child(label(_("15-day forecast, rain in the next hour in 15-minute steps, confidence index, animated globe and map of France."), "m15-doc-text m15-about-desc"));
         info.add_child(label(_("No API key or account: only the coordinates of the places shown and the text of your searches are sent to the data services."), "m15-doc-text m15-about-desc"));
-        for (let l of info.get_children()) this._fitLabel(l);
+        for (let l of info.get_children()) {
+            l.clutter_text.line_wrap = true;
+            l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+        }
         card.add_child(info);
         wrap.add_child(card);
 
         let cols = new St.BoxLayout({ style_class: "m15-columns" });
-        let c1 = new St.BoxLayout({ vertical: true, style_class: "m15-col", x_expand: true });
-        let c2 = new St.BoxLayout({ vertical: true, style_class: "m15-col", x_expand: true });
+        let c1 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
+        let c2 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
         c1.add_child(this._docBlock(_("Data credits"), [
             _("Weather data: Open-Meteo.com, licensed under CC BY 4.0."),
             _("Backup forecast: MET Norway (CC BY 4.0)."),
@@ -2226,8 +2256,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _renderDocPage() {
         let cols = new St.BoxLayout({ style_class: "m15-columns", style: "width: 1050px;" });
-        let c1 = new St.BoxLayout({ vertical: true, style_class: "m15-col", x_expand: true });
-        let c2 = new St.BoxLayout({ vertical: true, style_class: "m15-col", x_expand: true });
+        let c1 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
+        let c2 = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 518px;" });
         cols.add_child(c1);
         cols.add_child(c2);
         this._body.add_child(cols);
@@ -2812,8 +2842,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         for (let c of g.world) names[c.code] = localName(c);
         g.view = { lon: d.lon, lat: d.lat, R: d.R };
         let pick = (own, max) => {
-            for (let [fr, lat, lon, cc, en] of this._worldCities) {
-                let name = I18n.language() === "fr" ? fr : en || fr;
+            for (let i = 0; i < this._worldCities.length; i++) {
+                let [fr, lat, lon, cc, en] = this._worldCities[i];
+                let name = I18n.language() === "fr" ? fr : placeNames().cities[i] || en || fr;
                 if (out.length >= max) return;
                 if ((cc === code) !== own) continue;
                 let [x, y, z] = g.project(lon, lat);

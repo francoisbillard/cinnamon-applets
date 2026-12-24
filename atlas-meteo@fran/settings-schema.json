@@ -116,8 +116,12 @@
         "description": "Language",
         "options": {
             "Automatic": "auto",
+            "Deutsch": "de",
             "English": "en",
-            "Français": "fr"
+            "Español": "es",
+            "Français": "fr",
+            "Italiano": "it",
+            "Português": "pt"
         }
     },
     "unit-temp": {
