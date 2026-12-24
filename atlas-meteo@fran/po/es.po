@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:21+0100\n"
+"POT-Creation-Date: 2026-12-24 17:17+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -489,9 +489,6 @@ msgstr "Mapa y lugares"
 msgid "Map and search"
 msgstr "Mapa y búsqueda"
 
-msgid "Map of France"
-msgstr "Mapa de Francia"
-
 msgid "Mar"
 msgstr "mar"
 
@@ -747,6 +744,9 @@ msgstr "Intervalo de actualización de la lluvia en la próxima hora"
 msgid "Rain in the next hour: not available"
 msgstr "Lluvia en la próxima hora: no disponible"
 
+msgid "Ready for Linux Mint 27 and Cinnamon 6.8."
+msgstr "Lista para Linux Mint 27 y Cinnamon 6.8."
+
 msgid "Red warning"
 msgstr "Aviso rojo"
 
@@ -832,6 +832,9 @@ msgstr "Mostrar la temperatura en el panel"
 msgid "Show the weather in words in the panel (“Overcast”)"
 msgstr "Mostrar el tiempo en palabras en el panel («Cubierto»)"
 
+msgid "Show the whole country"
+msgstr "Ver todo el país"
+
 msgid "Show upcoming rain in the panel (☂ 14:25)"
 msgstr "Mostrar la llegada de la lluvia en el panel (☂ 14:25)"
 
@@ -904,6 +907,9 @@ msgstr ""
 "El botón de abajo abre en su navegador un formulario ya rellenado en GitHub. "
 "La applet no envía nada por sí misma: describa el problema, revise el texto "
 "y envíelo. Se necesita una cuenta de GitHub."
+
+msgid "The button on the map now shows the whole country, wherever you are."
+msgstr "El botón del mapa muestra ahora todo el país, esté donde esté."
 
 msgid "The globe moves straight to the chosen city and zooms in on it."
 msgstr "El globo va directamente a la ciudad elegida y la amplía."
@@ -1201,6 +1207,9 @@ msgid ""
 msgstr ""
 "▮▮▮▮▮ índice de confianza (verde = fiable, naranja/rojo = incierto, gris = "
 "no disponible)."
+
+#~ msgid "Map of France"
+#~ msgstr "Mapa de Francia"
 
 #~ msgid "FAVOURITES"
 #~ msgstr "FAVORITOS"

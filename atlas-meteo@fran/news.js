@@ -12,6 +12,8 @@ const NEWS = [
         ["new", gettext("Click anywhere on the globe to see the forecast there, in any country.")],
         ["improved", gettext("The globe moves straight to the chosen city and zooms in on it.")],
         ["improved", gettext("No more umbrella in the panel when it is already raining: the weather icon shows it.")],
+        ["improved", gettext("The button on the map now shows the whole country, wherever you are.")],
+        ["improved", gettext("Ready for Linux Mint 27 and Cinnamon 6.8.")],
         ["fixed", gettext("Texts no longer overlap when the page scrolls on a small screen.")],
         ["fixed", gettext("On first launch, the country of the suggested city is now shown.")],
         ["fixed", gettext("Several copies of the applet can now use different units, themes or languages.")],
@@ -56,4 +58,4 @@ const NEWS = [
 
 const TYPES = { new: gettext("New"), improved: gettext("Improved"), fixed: gettext("Fixed") };
 
-module.exports = { NEWS, TYPES };
+var exports_ = { NEWS, TYPES };

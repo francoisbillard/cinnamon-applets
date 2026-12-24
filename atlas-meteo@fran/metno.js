@@ -119,4 +119,3 @@ function convert(json, lat, lon, offset, now) {
 }
 
 var exports_ = { url, convert, wmo, sunTimes };
-if (typeof module !== "undefined") module.exports = exports_;

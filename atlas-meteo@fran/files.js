@@ -34,4 +34,4 @@ function json(path) {
     return parsed.get(path);
 }
 
-module.exports = { load, text, json };
+var exports_ = { load, text, json };

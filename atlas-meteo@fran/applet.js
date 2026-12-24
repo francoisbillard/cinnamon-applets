@@ -17,15 +17,19 @@ const Pango = imports.gi.Pango;
 const PangoCairo = imports.gi.PangoCairo;
 const Cairo = imports.cairo;
 
-const { fetchAlerts } = require("./alerts.js");
-const { Units } = require("./units.js");
-const MetNo = require("./metno.js");
-const Http = require("./http.js");
-const I18n = require("./i18n.js");
-const Report = require("./report.js");
-const Files = require("./files.js");
-const { THEMES } = require("./themes.js");
-const { NEWS, TYPES: NEWS_TYPES } = require("./news.js");
+// The applet's own files. require() is deprecated since Cinnamon 6.8, and its replacement does not exist before.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const { fetchAlerts } = local("alerts");
+const { Units } = local("units");
+const MetNo = local("metno");
+const Http = local("http");
+const I18n = local("i18n");
+const Report = local("report");
+const Files = local("files");
+const { THEMES } = local("themes");
+const { NEWS, TYPES: NEWS_TYPES } = local("news");
 const { _, gettext } = I18n;
 
 const UUID = "atlas-meteo@fran";
@@ -2844,7 +2848,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._mapArea = area;
         this._mapFrame = layer;
         this._viewBtn = new St.Button({ label: "", style_class: "m15-view-btn", track_hover: true, visible: false });
-        this._viewBtn.connect("clicked", () => this._flyTo(this._atFrance ? this._cityView() : this._franceView()));
+        this._viewBtn.connect("clicked", () => this._flyTo(this._globeDest.wide ? this._cityView() : this._placeView()));
         this._viewBtn.set_position(12, 12);
         frame.add_child(this._viewBtn);
         left.add_child(frame);
@@ -2973,7 +2977,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     _placeView() {
         let t = this._globe.target(this.longitude, this.latitude), c = this._globe.world[t.country];
         let b = BOUNDS, metro = this.longitude > b.lonMin && this.longitude < b.lonMax && this.latitude > b.latMin && this.latitude < b.latMax;
-        return c && c.code === "FRA" && metro ? this._franceView() : t;
+        return Object.assign(c && c.code === "FRA" && metro ? this._franceView() : t, { wide: true });
     }
 
     _setLayer(op) {       // opacity of the map of France above the globe
@@ -3064,9 +3068,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._setLayer(d.france ? 1 : 0);
         this._globeArea.visible = !d.france;
         this._globeArea.queue_repaint();
-        let abroad = !this._placeView().france;
-        this._viewBtn.label = d.france ? _("Back to {place}", { place: this.location_name }) : _("Map of France");
-        this._viewBtn.visible = !d.france || abroad;
+        this._viewBtn.label = d.wide ? _("Back to {place}", { place: this.location_name }) : _("Show the whole country");
+        this._viewBtn.visible = d.wide ? !!this._zoomed : d.country >= 0;
         this._renderGlobeBadges();
         this._updateMapHint();
     }
@@ -3277,11 +3280,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._leads = [];
         this._badgeFc = this._fc;
         // reserved areas: temperature scale, "Back to…" button
-        let taken = [[8, MAP_H - 40, 164, 34]];
+        let taken = [[8, MAP_H - 40, 164, 34], [8, 8, 220, 36]];
         let [px, py] = this._proj.fwd(this.longitude, this.latitude);
         let here = px > 0 && px < MAP_W && py > 0 && py < MAP_H;
         let abroad = this._globeArea && !this._placeView().france;
-        if (abroad) { here = false; taken.push([8, 8, 220, 36]); }
+        if (abroad) here = false;
         let isHere = c => Math.abs(c.lat - this.latitude) < 0.02 && Math.abs(c.lon - this.longitude) < 0.02;
 
         // the chosen place goes first, then the cities
@@ -3322,7 +3325,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let d = this._globeDest;
         if (!this._globeArea || this._flight || this._atFrance || !d) return;
         let [px, py] = this._globe.project(this.longitude, this.latitude);
-        let taken = [[8, 8, 130, 36], [px - 7, py - 7, 14, 14]];
+        let taken = [[8, 8, 220, 36], [px - 7, py - 7, 14, 14]];
         let add = (name, cur, x, y, active, go) => {
             let btn = this._makeBadge(name, cur, active);
             btn.connect("clicked", go);

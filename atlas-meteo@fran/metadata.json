@@ -2,7 +2,7 @@
     "uuid": "atlas-meteo@fran",
     "name": "Atlas Meteo",
     "description": "Worldwide 15-day forecast, rain in the next hour, official weather warnings, animated globe and clickable maps of every country. No API key needed.",
-    "version": "1.9.4",
+    "version": "1.9.5",
     "cinnamon-version": [
         "6.0"
     ],

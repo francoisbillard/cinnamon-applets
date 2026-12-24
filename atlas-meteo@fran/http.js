@@ -37,4 +37,3 @@ function getText(session, url) {
 }
 
 var exports_ = { newSession, getText };
-if (typeof module !== "undefined") module.exports = exports_;

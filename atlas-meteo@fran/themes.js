@@ -25,4 +25,4 @@ const THEMES = {
         ink: [0.16, 0.13, 0.10], muted: [0.34, 0.30, 0.24], rain: [0.03, 0.31, 0.55] },
 };
 
-module.exports = { THEMES };
+var exports_ = { THEMES };

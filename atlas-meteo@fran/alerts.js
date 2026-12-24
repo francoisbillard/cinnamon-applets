@@ -223,4 +223,3 @@ async function fetchAlerts(ctx) {
 }
 
 var exports_ = { fetchAlerts, zoneCodes, EUROPE };      // "var": also reachable outside Cinnamon (tests)
-if (typeof module !== "undefined") module.exports = exports_;

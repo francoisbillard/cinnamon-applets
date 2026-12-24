@@ -72,4 +72,3 @@ class Units {
 }
 
 var exports_ = { Units };
-if (typeof module !== "undefined") module.exports = exports_;

@@ -5,7 +5,10 @@
  */
 
 const GLib = imports.gi.GLib;
-const Files = require("./files.js");
+// The applet's own files. require() is deprecated since Cinnamon 6.8, and its replacement does not exist before.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const Files = (Me ? Me.files : require("./files.js")).exports_;
 
 const ISSUES = "https://github.com/francoisbillard/cinnamon-applets/issues";      // the catalogue package uses the catalogue's own address (tools/package_spice.py)
 const REPORTED = ISSUES + "?q=" + encodeURIComponent("is:issue atlas-meteo@fran");
@@ -67,4 +70,4 @@ function issueUrl(text) {
     return ISSUES + "/new?title=" + encodeURIComponent("atlas-meteo@fran: ") + "&body=" + encodeURIComponent(body);
 }
 
-module.exports = { REPORTED, SYSTEM_FILES, remember, forget, clean, details, issueUrl };
+var exports_ = { REPORTED, SYSTEM_FILES, remember, forget, clean, details, issueUrl };

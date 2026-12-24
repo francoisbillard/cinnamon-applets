@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:22+0100\n"
+"POT-Creation-Date: 2026-12-24 17:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -452,9 +452,6 @@ msgstr ""
 msgid "Map and search"
 msgstr ""
 
-msgid "Map of France"
-msgstr ""
-
 msgid "Mar"
 msgstr ""
 
@@ -678,6 +675,9 @@ msgstr ""
 msgid "Rain in the next hour: not available"
 msgstr ""
 
+msgid "Ready for Linux Mint 27 and Cinnamon 6.8."
+msgstr ""
+
 msgid "Red warning"
 msgstr ""
 
@@ -754,6 +754,9 @@ msgstr ""
 msgid "Show the weather in words in the panel (“Overcast”)"
 msgstr ""
 
+msgid "Show the whole country"
+msgstr ""
+
 msgid "Show upcoming rain in the panel (☂ 14:25)"
 msgstr ""
 
@@ -814,6 +817,9 @@ msgid ""
 "The button below opens a pre-filled form on GitHub in your browser. The "
 "applet sends nothing itself: describe the problem, check the text, then "
 "submit it. A GitHub account is needed."
+msgstr ""
+
+msgid "The button on the map now shows the whole country, wherever you are."
 msgstr ""
 
 msgid "The globe moves straight to the chosen city and zooms in on it."

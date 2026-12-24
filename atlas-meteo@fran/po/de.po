@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:21+0100\n"
+"POT-Creation-Date: 2026-12-24 17:17+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -494,9 +494,6 @@ msgstr "Karte & Orte"
 msgid "Map and search"
 msgstr "Karte und Suche"
 
-msgid "Map of France"
-msgstr "Frankreichkarte"
-
 msgid "Mar"
 msgstr "Mär"
 
@@ -669,7 +666,8 @@ msgid "Official website ↗"
 msgstr "Offizielle Website ↗"
 
 msgid "On first launch, the country of the suggested city is now shown."
-msgstr "Beim ersten Start wird jetzt das Land der vorgeschlagenen Stadt angezeigt."
+msgstr ""
+"Beim ersten Start wird jetzt das Land der vorgeschlagenen Stadt angezeigt."
 
 msgid "Open on GitHub"
 msgstr "Auf GitHub öffnen"
@@ -751,6 +749,9 @@ msgstr "Aktualisierungsintervall für Regen in der nächsten Stunde"
 
 msgid "Rain in the next hour: not available"
 msgstr "Regen in der nächsten Stunde: nicht verfügbar"
+
+msgid "Ready for Linux Mint 27 and Cinnamon 6.8."
+msgstr "Bereit für Linux Mint 27 und Cinnamon 6.8."
 
 msgid "Red warning"
 msgstr "Rote Warnung"
@@ -839,6 +840,9 @@ msgstr "Temperatur in der Leiste anzeigen"
 msgid "Show the weather in words in the panel (“Overcast”)"
 msgstr "Wetter in Worten in der Leiste anzeigen („Bedeckt“)"
 
+msgid "Show the whole country"
+msgstr "Ganzes Land anzeigen"
+
 msgid "Show upcoming rain in the panel (☂ 14:25)"
 msgstr "Kommenden Regen in der Leiste anzeigen (☂ 14:25)"
 
@@ -911,6 +915,9 @@ msgstr ""
 "Die Schaltfläche unten öffnet im Browser ein vorausgefülltes Formular auf "
 "GitHub. Das Applet selbst sendet nichts: Beschreiben Sie das Problem, prüfen "
 "Sie den Text und senden Sie ihn dann ab. Ein GitHub-Konto ist erforderlich."
+
+msgid "The button on the map now shows the whole country, wherever you are."
+msgstr "Die Schaltfläche auf der Karte zeigt jetzt das ganze Land, egal wo Sie sind."
 
 msgid "The globe moves straight to the chosen city and zooms in on it."
 msgstr "Der Globus bewegt sich direkt zur gewählten Stadt und zoomt auf sie."
@@ -1210,6 +1217,9 @@ msgid ""
 msgstr ""
 "▮▮▮▮▮ Vertrauensindex (grün = zuverlässig, orange/rot = unsicher, grau = "
 "nicht verfügbar)."
+
+#~ msgid "Map of France"
+#~ msgstr "Frankreichkarte"
 
 #~ msgid "FAVOURITES"
 #~ msgstr "FAVORITEN"

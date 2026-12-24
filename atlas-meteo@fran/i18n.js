@@ -53,4 +53,3 @@ const gettext = s => s;
 const language = () => lang;
 
 var exports_ = { find, use, parsePo, _, gettext, language };
-if (typeof module !== "undefined") module.exports = exports_;
