@@ -1,13 +1,13 @@
 /*
- * Atlas Meteo — lecture des fichiers sans bloquer Cinnamon.
- * load() lit en arrière-plan et garde le texte en mémoire ; json() et text() s'en servent ensuite.
+ * Atlas Meteo — reads files without blocking Cinnamon.
+ * load() reads in the background and keeps the text in memory; json() and text() then use it.
  */
 
 const Gio = imports.gi.Gio;
 
 const texts = new Map(), parsed = new Map();
 
-// Texte du fichier, ou null s'il n'existe pas ou n'est pas lisible
+// Text of the file, or null if it does not exist or cannot be read
 function load(path) {
     if (texts.has(path)) return Promise.resolve(texts.get(path));
     if (parsed.has(path)) return Promise.resolve("");
@@ -23,7 +23,7 @@ function load(path) {
 
 function text(path) { return texts.get(path) || ""; }
 
-// Contenu JSON d'un fichier déjà chargé, ou null ; analysé à la première demande
+// JSON content of a file already loaded, or null; parsed on first use
 function json(path) {
     if (!parsed.has(path)) {
         let t = texts.get(path);

@@ -1,6 +1,6 @@
 /*
- * Atlas Meteo — traduction. Les textes du code sont en anglais ; po/<langue>.po fournit les autres langues.
- * Les fichiers .po sont lus directement : la langue se choisit dans les paramètres, indépendamment du système.
+ * Atlas Meteo — translation. The texts in the code are in English; po/<language>.po provides the other languages.
+ * The .po files are read directly: the language is chosen in the settings, independently of the system.
  */
 
 const GLib = imports.gi.GLib;
@@ -21,7 +21,7 @@ function parsePo(text) {
     return out;
 }
 
-// Cherche la langue voulue. pref : « auto » (langue du système) ou un code ; read(chemin) → Promise<texte ou null>
+// Looks for the requested language. pref: "auto" (system language) or a code; read(path) → Promise<text or null>
 async function find(dir, pref, read) {
     let wanted = pref && pref !== "auto" ? [pref] : GLib.get_language_names();
     for (let name of wanted) {
@@ -43,12 +43,12 @@ function use(found) {
     lang = found.lang;
 }
 
-// _("… {x} …", { x: valeur })
+// _("… {x} …", { x: value })
 function _(text, args) {
     let s = dict[text] || text;
     return args ? s.replace(/\{(\w+)\}/g, (m, k) => args[k] === undefined ? m : args[k]) : s;
 }
-// Marque un texte traduit plus tard, à l'affichage. Ce nom est reconnu par l'outil de traduction du catalogue (xgettext).
+// Marks a text that is translated later, when displayed. The catalogue's translation tool (xgettext) recognises this name.
 const gettext = s => s;
 const language = () => lang;
 

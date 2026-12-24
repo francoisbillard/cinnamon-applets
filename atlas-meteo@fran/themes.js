@@ -1,9 +1,9 @@
 /*
- * Atlas Meteo — thèmes de couleurs. Les règles sont à la fin de stylesheet.css (« .m15-t-<id> »).
- * top, bottom, accent : pastille du menu. ink, muted, rain : couleurs des courbes dessinées avec Cairo.
+ * Atlas Meteo — colour themes. The rules are at the end of stylesheet.css (".m15-t-<id>").
+ * top, bottom, accent: swatch in the menu. ink, muted, rain: colours of the curves drawn with Cairo.
  */
 
-// Marque un texte traduit plus tard, à l'affichage. Ce nom est reconnu par l'outil de traduction du catalogue (xgettext).
+// Marks a text that is translated later, when displayed. The catalogue's translation tool (xgettext) recognises this name.
 const gettext = s => s;
 
 const THEMES = {

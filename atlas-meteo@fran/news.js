@@ -1,10 +1,10 @@
 /*
- * Atlas Meteo — notes de version, de la plus récente à la plus ancienne.
- * À compléter à chaque nouvelle version : la première doit être celle de metadata.json.
- * Chaque ligne commence par son type : "new" (nouveau), "improved" (amélioré) ou "fixed" (corrigé).
+ * Atlas Meteo — release notes, from the newest to the oldest.
+ * To be completed with each new version: the first one must match metadata.json.
+ * Each line starts with its type: "new", "improved" or "fixed".
  */
 
-// Marque un texte traduit plus tard, à l'affichage. Ce nom est reconnu par l'outil de traduction du catalogue (xgettext).
+// Marks a text that is translated later, when displayed. The catalogue's translation tool (xgettext) recognises this name.
 const gettext = s => s;
 
 const NEWS = [

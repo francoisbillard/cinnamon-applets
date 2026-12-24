@@ -1,6 +1,6 @@
 /*
- * Atlas Meteo — prévisions de secours (MET Norway, CC BY 4.0) quand Open-Meteo ne répond pas.
- * convert() produit la même structure qu'Open-Meteo ; ce que MET Norway ne fournit pas reste à null (« Non disponible »).
+ * Atlas Meteo — backup forecast (MET Norway, CC BY 4.0) when Open-Meteo does not respond.
+ * convert() returns the same structure as Open-Meteo; whatever MET Norway does not provide stays null ("Not available").
  */
 
 const URL_BASE = "https://api.met.no/weatherapi/locationforecast/2.0/compact?";
@@ -8,7 +8,7 @@ const RAD = Math.PI / 180;
 
 function url(lat, lon) { return URL_BASE + "lat=" + lat.toFixed(4) + "&lon=" + lon.toFixed(4); }
 
-// symbole MET Norway → code météo WMO
+// MET Norway symbol → WMO weather code
 function wmo(symbol) {
     let s = (symbol || "").replace(/_(day|night|polartwilight)$/, "");
     if (!s) return null;
@@ -25,14 +25,14 @@ function wmo(symbol) {
     return 3;
 }
 
-// Lever et coucher (s UTC) du jour contenant midi solaire proche de noonUTC ; null si le soleil ne se lève ou ne se couche pas
+// Sunrise and sunset (s UTC) of the day whose solar noon is close to noonUTC; null if the sun does not rise or set
 function sunTimes(noonUTC, lat, lon) {
     let d = noonUTC / 86400 - 10957.5;
     let g = (357.529 + 0.98560028 * d) * RAD, q = 280.459 + 0.98564736 * d;
     let l = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD, e = 23.439 * RAD;
     let ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)) / RAD, dec = Math.asin(Math.sin(e) * Math.sin(l));
-    let eqt = (((q - ra) % 360) + 540) % 360 - 180;                  // équation du temps, en degrés
-    let day = Math.floor((noonUTC + lon * 240) / 86400);             // jour solaire local
+    let eqt = (((q - ra) % 360) + 540) % 360 - 180;                  // equation of time, in degrees
+    let day = Math.floor((noonUTC + lon * 240) / 86400);             // local solar day
     let transit = day * 86400 + 43200 - (lon + eqt) * 240;
     let c = (Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * Math.sin(dec)) / (Math.cos(lat * RAD) * Math.cos(dec));
     if (c > 1) return { up: false };
@@ -43,7 +43,7 @@ function sunTimes(noonUTC, lat, lon) {
 
 const iso = (sec, n) => new Date(sec * 1000).toISOString().slice(0, n);
 
-// offset : décalage horaire du lieu, en secondes
+// offset: UTC offset of the place, in seconds
 function convert(json, lat, lon, offset, now) {
     let series = json.properties.timeseries.map(s => ({ t: Date.parse(s.time) / 1000, d: s.data }));
     let coords = json.geometry && json.geometry.coordinates;
@@ -54,7 +54,7 @@ function convert(json, lat, lon, offset, now) {
     };
     let isDay = t => { let s = sun(t); return s.up !== undefined ? +s.up : +(t >= s.rise && t < s.set); };
 
-    // pas d'une heure ; au-delà de ~2 jours les données sont à 6 h : interpolation, cumul réparti
+    // one-hour steps; beyond ~2 days the data comes every 6 h: interpolate, and spread the totals
     let rows = [];
     for (let i = 0; i < series.length; i++) {
         let a = series[i], b = series[i + 1], x = a.d.instant.details;
@@ -73,7 +73,7 @@ function convert(json, lat, lon, offset, now) {
             });
         }
     }
-    if (!rows.length) throw new Error("réponse MET Norway vide");
+    if (!rows.length) throw new Error("empty MET Norway response");
 
     let days = {};
     for (let r of rows) {
@@ -81,7 +81,7 @@ function convert(json, lat, lon, offset, now) {
         (days[k] = days[k] || []).push(r);
     }
     let today = iso(now + offset, 10);
-    // premier jour gardé tel quel (déjà entamé) ; les suivants seulement s'ils sont complets
+    // first day kept as is (already under way); the following ones only if they are complete
     let keys = Object.keys(days).sort().filter(k => k === today || (k > today && days[k].length >= 23));
     let daily = { time: keys };
     let put = (name, fn) => { daily[name] = keys.map(k => fn(days[k], k)); };

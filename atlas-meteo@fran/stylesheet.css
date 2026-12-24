@@ -1,4 +1,4 @@
-/* ---------- Atlas Meteo : thème sombre "glass" indépendant du thème du bureau ---------- */
+/* ---------- Atlas Meteo: dark "glass" theme, independent of the desktop theme ---------- */
 
 .m15-root {
     background-gradient-direction: vertical;
@@ -11,7 +11,7 @@
     spacing: 12px;
 }
 
-/* ----- En-tête ----- */
+/* ----- Header ----- */
 .m15-header { spacing: 10px; }
 .m15-brand { padding-right: 14px; margin-right: 4px; border-right: 1px solid rgba(255,255,255,0.15); }
 .m15-brand-name { font-size: 14px; font-weight: bold; color: #4fc3f7; padding-top: 4px; }
@@ -37,7 +37,7 @@
 .m15-star-icon { icon-size: 18px; }
 .m15-star-on { color: #ffd54f; }
 
-/* ----- Cartes ----- */
+/* ----- Cards ----- */
 .m15-columns { spacing: 14px; }
 .m15-col { spacing: 12px; }
 .m15-card {
@@ -54,7 +54,7 @@
 }
 .m15-card-title-accent { color: #4fc3f7; }
 
-/* ----- Alertes officielles ----- */
+/* ----- Official warnings ----- */
 .m15-alert-banner { background-color: rgba(255,255,255,0.07); border: 1px solid; border-radius: 10px; padding: 7px 12px; }
 .m15-alert-banner:hover { background-color: rgba(255,255,255,0.13); }
 .m15-alert-chip { border-radius: 8px; }
@@ -62,7 +62,7 @@
 .m15-alert-when { font-size: 12px; color: #c3d0e2; }
 .m15-alert-more { font-size: 12px; color: #4fc3f7; }
 
-/* ----- Conditions actuelles ----- */
+/* ----- Current conditions ----- */
 .m15-now { spacing: 14px; }
 .m15-now-temp { font-size: 50px; font-weight: 300; color: #ffffff; }
 .m15-now-desc { font-size: 15px; font-weight: bold; color: #ffffff; }
@@ -73,7 +73,7 @@
 .m15-detail-k { font-size: 10.5px; color: #7f93ae; }
 .m15-detail-v { font-size: 13px; font-weight: bold; color: #e8eef7; }
 
-/* ----- Pluie dans l'heure ----- */
+/* ----- Rain in the next hour ----- */
 .m15-rain-summary { font-size: 14px; font-weight: bold; color: #ffffff; }
 .m15-rain-dry { color: #9be7a8; }
 .m15-rain-wet { color: #6fd0ff; }
@@ -81,13 +81,13 @@
 .m15-rain-note { font-size: 12px; color: #8fa3bf; }
 .m15-rain-source { font-size: 10px; color: #6c7f99; }
 
-/* ----- Heure par heure ----- */
+/* ----- Hour by hour ----- */
 .m15-hour-col { width: 37px; spacing: 2px; }
 .m15-hour-time { font-size: 11px; color: #9fb2cc; text-align: center; }
 .m15-hour-now { color: #4fc3f7; font-weight: bold; }
 .m15-hour-icon { icon-size: 26px; }
 
-/* ----- 15 jours ----- */
+/* ----- 15 days ----- */
 .m15-days { spacing: 1px; }
 .m15-day-btn {
     border-radius: 8px;
@@ -109,7 +109,7 @@
 .m15-day-wind-strong { color: #ffb74d; font-weight: bold; }
 .m15-legend { font-size: 10.5px; color: #6c7f99; }
 
-/* ----- Carte / lieux ----- */
+/* ----- Map / places ----- */
 .m15-map-frame {
     background-color: rgba(0,0,0,0.25);
     border: 1px solid rgba(255,255,255,0.07);
@@ -189,7 +189,7 @@
 .m15-item-sub { font-size: 11px; color: #7f93ae; }
 .m15-empty { font-size: 11.5px; color: #6c7f99; padding: 4px 10px; }
 
-/* ----- Divers ----- */
+/* ----- Miscellaneous ----- */
 .m15-strip-day { font-size: 11px; color: #c3d0e2; }
 .m15-strip-max { font-size: 13px; font-weight: bold; color: #ffffff; }
 .m15-strip-min { font-size: 11.5px; color: #8fa3bf; }
@@ -198,7 +198,7 @@
 .m15-message { font-size: 14px; color: #9fb2cc; padding: 40px; text-align: center; }
 .m15-error { color: #ff8a8a; }
 
-/* ----- Sélecteur rapide des favoris ----- */
+/* ----- Quick favourites selector ----- */
 .m15-hbtn-on { background-color: rgba(255,213,79,0.20); border-color: rgba(255,213,79,0.55); }
 .m15-favpanel {
     background-color: rgba(255,255,255,0.055);
@@ -223,11 +223,11 @@
 .m15-chip-del { border-radius: 6px; padding: 2px 6px; color: #7f93ae; font-size: 11px; }
 .m15-chip-del:hover { background-color: rgba(255,107,107,0.28); color: #ff8a8a; }
 
-/* ----- Indice de confiance ----- */
+/* ----- Confidence index ----- */
 .m15-conf-badge { font-size: 11.5px; font-weight: bold; }
 .m15-conf-detail { font-size: 11px; color: #9fb2cc; }
 
-/* ----- Menu discret, à propos, documentation ----- */
+/* ----- Discreet menu, about, documentation ----- */
 .m15-more-btn { border-radius: 9px; padding: 7px 5px; color: #6c7f99; }
 .m15-more-btn:hover { background-color: rgba(255,255,255,0.08); color: #dbe6f5; }
 .m15-more-on { background-color: rgba(255,255,255,0.10); color: #dbe6f5; }
@@ -278,12 +278,12 @@
 .m15-link { color: #4fc3f7; font-size: 12px; padding: 2px 0; }
 .m15-link:hover { color: #9be0ff; text-decoration: underline; }
 
-/* ----- Indicateurs de chargement ----- */
+/* ----- Loading indicators ----- */
 .m15-searching { spacing: 10px; padding: 8px 10px; }
 .m15-searching-label { font-size: 12px; color: #9fb2cc; font-style: italic; }
 .m15-map-spinner { background-color: rgba(9,16,30,0.75); border-radius: 21px; padding: 6px; border: 1px solid rgba(79,195,247,0.6); }
 
-/* ----- Menu déroulant des favoris ----- */
+/* ----- Favourites drop-down menu ----- */
 .m15-favmenu { min-width: 300px; spacing: 2px; }
 .m15-favmenu-row { border-radius: 8px; spacing: 2px; padding-right: 4px; }
 .m15-favmenu-active { background-color: rgba(255,107,107,0.14); }
@@ -291,14 +291,14 @@
 .m15-favmenu-item:hover { background-color: rgba(79,195,247,0.20); }
 .m15-favmenu-sep { height: 1px; background-color: rgba(255,255,255,0.10); margin: 4px 6px; }
 
-/* ----- Icônes jour / nuit des prévisions 15 jours ----- */
+/* ----- Day / night icons of the 15-day forecast ----- */
 .m15-night-icon { icon-size: 20px; width: 22px; }
 .m15-day-hdr { padding: 0 8px; }
 .m15-day-hdr-day, .m15-day-hdr-night { font-size: 9.5px; color: #7f93ae; text-align: center; }
 .m15-day-hdr-day { width: 26px; }
 .m15-day-hdr-night { width: 26px; }
 
-/* ----- Info-bulles ----- */
+/* ----- Tooltips ----- */
 .m15-tip {
     background-color: rgba(12,17,27,0.95);
     border: 1px solid rgba(255,255,255,0.16);
@@ -308,14 +308,14 @@
     color: #e8eef7;
 }
 
-/* ----- Choix du thème ----- */
+/* ----- Theme selector ----- */
 .m15-theme-btn { border-radius: 8px; padding: 2px 4px; color: #6c7f99; }
 .m15-theme-btn:hover { background-color: rgba(255,183,41,0.28); color: #dbe6f5; }
 .m15-theme-icon { icon-size: 19px; }
 .m15-thememenu { min-width: 170px; }
 .m15-theme-check { icon-size: 14px; color: #8fa3bf; }
 
-/* ---------- Thèmes de couleurs (themes.js) : « Nuit » est celui des règles ci-dessus ---------- */
+/* ---------- Colour themes (themes.js): "Night" is the one defined by the rules above ---------- */
 
 .m15-t-graphite .m15-root { background-gradient-start: #2f3237; background-gradient-end: #1a1c1f; }
 .m15-t-graphite .m15-moremenu { background-color: #2a2d32; }

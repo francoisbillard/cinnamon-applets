@@ -1,13 +1,13 @@
 /*
- * Atlas Meteo — alertes météo officielles, sans clé :
- *  - Europe : flux Atom MeteoAlarm (EUMETNET, CC BY 4.0), zones décrites dans alertzones.json ou par polygone
- *  - Allemagne : DWD via Bright Sky ; États-Unis : National Weather Service
+ * Atlas Meteo — official weather warnings, no key needed:
+ *  - Europe: MeteoAlarm Atom feeds (EUMETNET, CC BY 4.0), areas described in alertzones.json or by polygon
+ *  - Germany: DWD via Bright Sky; United States: National Weather Service
  *
- * Une alerte : { id, level (2 jaune, 3 orange, 4 rouge), type, title, area, start, end, text, advice, sender, url }
+ * A warning: { id, level (2 yellow, 3 orange, 4 red), type, title, area, start, end, text, advice, sender, url }
  */
 
 const FEEDS = "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-";
-// pays (ISO A3) → [flux, préfixes des codes de zone]
+// country (ISO A3) → [feed, area code prefixes]
 const EUROPE = {
     AND: ["andorra"], AUT: ["austria", "AT"], BEL: ["belgium", "BE"], BIH: ["bosnia-herzegovina", "BA"],
     BGR: ["bulgaria", "BG"], HRV: ["croatia", "HR"], CYP: ["cyprus", "CY"], CZE: ["czechia", "CZ"],
@@ -21,7 +21,7 @@ const EUROPE = {
 };
 const US = ["USA", "PRI", "VIR", "GUM", "ASM", "MNP"];
 
-// numéro « awareness_type » de MeteoAlarm → type d'alerte
+// MeteoAlarm "awareness_type" number → warning type
 const TYPES = {
     1: "wind", 2: "snow", 3: "storm", 4: "fog", 5: "heat", 6: "cold", 7: "coast", 8: "fire",
     9: "avalanche", 10: "rain", 11: "flood", 12: "flood", 13: "flood",
@@ -47,7 +47,7 @@ function decode(s) {
         .replace(/&amp;/g, "&").trim();
 }
 
-// Contenu de la première balise (préfixe d'espace de noms facultatif)
+// Content of the first matching tag (optional namespace prefix)
 function tag(xml, name) {
     let m = xml.match(new RegExp("<(?:cap:)?" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</(?:cap:)?" + name + ">"));
     return m ? decode(m[1]) : "";
@@ -57,13 +57,13 @@ function blocks(xml, name) {
     return xml.split(new RegExp("<(?:cap:)?" + name + "[\\s>]")).slice(1).map(b => b.split(new RegExp("</(?:cap:)?" + name + ">"))[0]);
 }
 
-function values(xml) {        // [[valueName, value], …] des <geocode> ou <parameter>
+function values(xml) {        // [[valueName, value], …] of the <geocode> or <parameter> elements
     let out = [], re = /<(?:cap:)?valueName>([^<]*)<\/(?:cap:)?valueName>\s*<(?:cap:)?value>([^<]*)<\/(?:cap:)?value>/g, m;
     while ((m = re.exec(xml))) out.push([decode(m[1]), decode(m[2])]);
     return out;
 }
 
-// contour à plat ; ix/iy : position de x et y dans chaque couple
+// flat outline; ix/iy: position of x and y in each pair
 function inRing(f, x, y, ix, iy) {
     let hit = false;
     for (let i = 0, j = f.length - 2; i < f.length; j = i, i += 2)
@@ -72,7 +72,7 @@ function inRing(f, x, y, ix, iy) {
     return hit;
 }
 
-function ringDistance(f, x, y) {      // en degrés de latitude
+function ringDistance(f, x, y) {      // in degrees of latitude
     let k = Math.cos(y * Math.PI / 180), best = Infinity;
     for (let i = 0, j = f.length - 2; i < f.length; j = i, i += 2) {
         let ax = (f[j] - x) * k, ay = f[j + 1] - y, dx = (f[i] - f[j]) * k, dy = f[i + 1] - f[j + 1];
@@ -82,7 +82,7 @@ function ringDistance(f, x, y) {      // en degrés de latitude
     return best;
 }
 
-// Codes des zones contenant le point ; à défaut (côte simplifiée) la zone la plus proche à moins de 15 km
+// Codes of the areas containing the point; failing that (simplified coastline), the nearest area within 15 km
 function zoneCodes(zones, prefixes, lon, lat) {
     let own = zones.filter(z => prefixes.includes(z[0].slice(0, 2)));
     let hit = own.filter(z => z[2].some(r => inRing(r, lon, lat, 0, 1)));
@@ -108,7 +108,7 @@ function severityLevel(s) {
     return { minor: 2, moderate: 2, severe: 3, extreme: 4 }[(s || "").toLowerCase()] || 2;
 }
 
-// <info> dans la langue voulue, sinon en anglais, sinon la première
+// <info> in the requested language, else in English, else the first one
 function pickInfo(infos, lang) {
     let by = l => infos.find(i => tag(i, "language").toLowerCase().startsWith(l));
     return by(lang) || by("en") || infos[0];
@@ -119,7 +119,7 @@ function capAlert(entry, cap, codes, lang) {
     let area = tag(entry, "areaDesc");
     let infos = blocks(cap, "info");
     let param = (i, n) => { let v = values(i).find(q => q[0] === n); return v ? v[1] : ""; };
-    // un message regroupe parfois plusieurs périodes et zones : garder celles de cette entrée
+    // a message sometimes covers several periods and areas: keep those of this entry
     let same = infos.filter(i => (time(tag(i, "onset")) || time(tag(i, "effective"))) === onset &&
         (tag(i, "expires") === "" || time(tag(i, "expires")) === time(tag(entry, "expires"))));
     if (same.length) infos = same;
@@ -160,14 +160,14 @@ async function europe(ctx, feed, prefixes) {
         seen[key] = true;
         hits.push(e);
     }
-    // territoire hors des zones décrites (outre-mer…) : on ne sait pas, plutôt que « aucune alerte »
+    // territory outside the described areas (overseas…): unknown, rather than "no warning"
     if (!hits.length && prefixes.length && !codes.size) return null;
     hits.sort((a, b) => entryLevel(b) - entryLevel(a) || time(tag(a, "onset")) - time(tag(b, "onset")));
     let caps = {};
     return Promise.all(hits.slice(0, 8).map(async e => {
         let m = e.match(/type="application\/cap\+xml"[^>]*href="([^"]+)"/), href = m ? decode(m[1]) : "";
         let cap = "";
-        // le détail est facultatif : sans lui, l'alerte reste affichée avec les données du flux
+        // details are optional: without them, the warning is still shown with the data of the feed
         if (/^https:\/\/feeds\.meteoalarm\.org\//.test(href))
             cap = await (caps[href] = caps[href] || ctx.text(href).catch(() => ""));
         let a = capAlert(e, cap, codes, ctx.lang);
@@ -202,8 +202,8 @@ async function unitedStates(ctx) {
     }));
 }
 
-/* ctx : { country (ISO A3), lon, lat, lang ("fr"), text(url) → Promise<string>, zones() → alertzones.json }
- * Renvoie null si aucune source officielle ne couvre le pays, sinon la liste triée (la plus grave d'abord). */
+/* ctx: { country (ISO A3), lon, lat, lang ("fr"), text(url) → Promise<string>, zones() → alertzones.json }
+ * Returns null if no official source covers the country, otherwise the sorted list (most severe first). */
 async function fetchAlerts(ctx) {
     let list;
     if (ctx.country === "DEU") list = await germany(ctx);
@@ -213,7 +213,7 @@ async function fetchAlerts(ctx) {
     if (!list) return null;
     let now = Date.now() / 1000, out = [];
     list = list.filter(a => a.level >= 2 && (!a.end || a.end > now)).sort((a, b) => (a.start || 0) - (b.start || 0));
-    for (let a of list) {          // périodes qui se suivent (un jour après l'autre) : une seule alerte
+    for (let a of list) {          // consecutive periods (one day after another): a single warning
         let prev = out.find(o => o.level === a.level && o.type === a.type && o.title === a.title && o.text === a.text &&
             o.end && a.start && a.start <= o.end + 60);
         if (prev) prev.end = Math.max(prev.end, a.end || 0);
@@ -222,5 +222,5 @@ async function fetchAlerts(ctx) {
     return out.sort((a, b) => b.level - a.level || (a.start || 0) - (b.start || 0));
 }
 
-var exports_ = { fetchAlerts, zoneCodes, EUROPE };      // « var » : accessible aussi hors de Cinnamon (tests)
+var exports_ = { fetchAlerts, zoneCodes, EUROPE };      // "var": also reachable outside Cinnamon (tests)
 if (typeof module !== "undefined") module.exports = exports_;
