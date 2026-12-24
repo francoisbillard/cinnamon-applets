@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 15:58+0100\n"
+"POT-Creation-Date: 2026-12-24 16:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -272,9 +272,6 @@ msgid "Extreme cold"
 msgstr ""
 
 msgid "Extreme heat"
-msgstr ""
-
-msgid "FAVOURITES"
 msgstr ""
 
 msgid "Fahrenheit (°F)"
@@ -546,9 +543,6 @@ msgstr ""
 msgid ""
 "No favourites yet.\n"
 "Click ☆ next to the place name to add it."
-msgstr ""
-
-msgid "No favourites yet. Click ☆ next to the name to add the place shown."
 msgstr ""
 
 msgid "No rain expected in the next hour"

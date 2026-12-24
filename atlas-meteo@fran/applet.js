@@ -2840,16 +2840,6 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (this._searchResults && this._searchResults.length) this._chooseResult(this._searchResults[0]);
         });
 
-        side.add_child(label(_("FAVOURITES"), "m15-card-title"));
-        let favs = new St.BoxLayout({ vertical: true, style_class: "m15-list" });
-        let list = this._favList();
-        if (!list.length) {
-            let e = label(_("No favourites yet. Click ☆ next to the name to add the place shown."), "m15-empty");
-            e.clutter_text.line_wrap = true;
-            favs.add_child(e);
-        }
-        for (let f of list) favs.add_child(this._placeItem(f, true));
-        side.add_child(favs);
         cols.add_child(side);
 
         this._renderMapBadges();
@@ -3471,28 +3461,22 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._searchResults = results;
         this._results.destroy_all_children();
         if (!results.length) this._results.add_child(label(_("No results for “{q}”", { q }), "m15-empty"));
-        for (let r of results) this._results.add_child(this._placeItem(r, false));
+        for (let r of results) this._results.add_child(this._placeItem(r));
         this._fitScreen();
     }
 
     _chooseResult(r) { this._setLocation(r.name, r.sub, r.lat, r.lon, true); }
 
-    _placeItem(p, isFav) {
+    _placeItem(p) {
         let row = new St.BoxLayout({ style_class: "m15-item-row", style: "spacing: 8px;", x_expand: true, x_align: Clutter.ActorAlign.START });
-        row.add_child(new St.Icon({ icon_name: isFav ? "starred-symbolic" : "mark-location-symbolic", style_class: isFav ? "m15-item-star" : "m15-item-icon", y_align: Clutter.ActorAlign.CENTER }));
+        row.add_child(new St.Icon({ icon_name: "mark-location-symbolic", style_class: "m15-item-icon", y_align: Clutter.ActorAlign.CENTER }));
         let t = new St.BoxLayout({ vertical: true, x_expand: true });
         t.add_child(label(p.name, "m15-item-name"));
         if (p.sub) t.add_child(label(p.sub, "m15-item-sub"));
         row.add_child(t);
         let btn = new St.Button({ child: row, style_class: "m15-item", track_hover: true, x_expand: true, x_fill: true });
         btn.connect("clicked", () => this._chooseResult(p));
-        if (!isFav) return btn;
-        let wrap = new St.BoxLayout({ style: "spacing: 4px;" });
-        wrap.add_child(btn);
-        let del = new St.Button({ label: "✕", style_class: "m15-item-del", track_hover: true, y_align: Clutter.ActorAlign.CENTER });
-        del.connect("clicked", () => this._removeFavorite(p));
-        wrap.add_child(del);
-        return wrap;
+        return btn;
     }
 
     /* --------------------------------------------------------------- favoris */
@@ -3507,8 +3491,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _removeFavorite(p) {
         this.favorites = this._favList().filter(f => !this._sameFav(f, p));
-        if (this._page === "map") this._render();
-        else { this._renderHeader(); this._renderFavPanel(); }
+        this._renderHeader();
+        this._renderFavPanel();
     }
 
     _toggleFavPanel(force) {
@@ -3612,7 +3596,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         else
             list = list.concat([{ name: this.location_name, sub: this.location_sub, lat: this.latitude, lon: this.longitude }]);
         this.favorites = list;
-        this._render();
+        this._renderHeader();
+        this._renderFavPanel();
     }
 }
 
