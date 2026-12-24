@@ -20,6 +20,7 @@ const Cairo = imports.cairo;
 
 const { fetchAlerts } = require("./alerts.js");
 const { Units } = require("./units.js");
+const MetNo = require("./metno.js");
 
 const UUID = "atlas-meteo@fran";
 const UA = "Cinnamon-Atlas-Meteo/1.1";
@@ -277,18 +278,32 @@ const TZ_FR = {
 
 // Ville de référence d'un fuseau horaire, lue dans zone.tab (« +4852+00220 » ou « +353916+1394441 »).
 // Tout est local : aucune requête, et un VPN n'y change rien.
-function locationFromTimezone(tz) {
-    let [, bytes] = GLib.file_get_contents("/usr/share/zoneinfo/zone.tab");
+function timezones() {        // [{ tz, lat, lon }]
+    let [, bytes] = GLib.file_get_contents("/usr/share/zoneinfo/zone.tab"), out = [];
+    let deg = (s, d, mn, sec) => (s === "-" ? -1 : 1) * (+d + mn / 60 + (sec || 0) / 3600);
     for (let line of new TextDecoder().decode(bytes).split("\n")) {
         let f = line.split("\t");
-        if (line[0] === "#" || f[2] !== tz) continue;
-        let m = /^([+-])(\d{2})(\d{2})(\d{2})?([+-])(\d{3})(\d{2})(\d{2})?$/.exec(f[1]);
-        if (!m) return null;
-        let deg = (s, d, mn, sec) => (s === "-" ? -1 : 1) * (+d + mn / 60 + (sec || 0) / 3600);
-        let city = tz.split("/").pop();
-        return { name: TZ_FR[city] || city.replace(/_/g, " "), lat: deg(m[1], m[2], m[3], m[4]), lon: deg(m[5], m[6], m[7], m[8]) };
+        let m = line[0] !== "#" && /^([+-])(\d{2})(\d{2})(\d{2})?([+-])(\d{3})(\d{2})(\d{2})?$/.exec(f[1] || "");
+        if (m) out.push({ tz: f[2].trim(), lat: deg(m[1], m[2], m[3], m[4]), lon: deg(m[5], m[6], m[7], m[8]) });
     }
-    return null;
+    return out;
+}
+
+function locationFromTimezone(tz) {
+    let z = timezones().find(q => q.tz === tz);
+    if (!z) return null;
+    let city = tz.split("/").pop();
+    return { name: TZ_FR[city] || city.replace(/_/g, " "), lat: z.lat, lon: z.lon };
+}
+
+// Décalage horaire (s) d'un lieu, d'après la ville de référence de fuseau la plus proche
+function guessOffset(lat, lon) {
+    let p = unitVec(lon, lat), best = null, d = -2;
+    for (let z of timezones()) {
+        let q = dot(p, unitVec(z.lon, z.lat));
+        if (q > d) { d = q; best = z; }
+    }
+    return GLib.DateTime.new_now(GLib.TimeZone.new(best.tz)).get_utc_offset() / 1000000;
 }
 
 /* ------------------------------------------------------------------ globe */
@@ -835,6 +850,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 data.hourly.weather_code = data.hourly.weather_code.map((c, k) =>
                     cleanCode(c, data.hourly.precipitation[k], data.hourly.cloud_cover ? data.hourly.cloud_cover[k] : null));
             this._fc = data;
+            this._fcKey = key;
+            this._offset = data.utc_offset_seconds;
             this._switching = false;
             this._fcTime = Date.now();
             this._error = null;
@@ -843,8 +860,21 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (key !== this._locKey()) return;
             global.logError(UUID + ": prévisions " + e);
             this._outcome("fc", false, () => this._refreshForecast());
-            this._error = "Impossible de récupérer les prévisions (" + e.message + ").";
-            if (this._switching) { this._fc = null; this._switching = false; }
+            let mine = this._fc && this._fcKey === key;
+            if (!mine || Date.now() - this._fcTime > 45 * 60000) {
+                let backup = await this._backupForecast(key);
+                if (key !== this._locKey()) return;
+                // la source principale a pu répondre entre-temps
+                if (backup && !(this._fcKey === key && this._fc && Date.now() - this._fcTime < 60000)) {
+                    this._fc = backup;
+                    this._fcTime = Date.now();
+                    this._fcKey = key;
+                }
+                mine = this._fc && this._fcKey === key;
+            }
+            this._error = mine ? null : "Impossible de récupérer les prévisions (" + e.message + ").";
+            if (!mine) this._fc = null;
+            this._switching = false;
         }
         this._updatePanel();
         this._renderIfOpen();
@@ -916,6 +946,18 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
        - températures : écart-type des max et min entre scénarios
        - pluie : accord des scénarios sur « pluie ≥ 1 mm » ou non
        Indice 1 (très incertain) à 5 (très fiable), comme l'échelle de Météo-France. */
+    // Prévisions de secours ; null si elles échouent aussi
+    async _backupForecast(key) {
+        let lat = this.latitude, lon = this.longitude;
+        try {
+            let off = this._fcKey === key && this._offset !== undefined ? this._offset : guessOffset(lat, lon);
+            return MetNo.convert(await this._getJSON(MetNo.url(lat, lon)), lat, lon, off, Date.now() / 1000);
+        } catch (e) {
+            global.logError(UUID + ": secours MET Norway " + e);
+            return null;
+        }
+    }
+
     async _refreshEnsemble() {
         let key = this._locKey();
         try {
@@ -1530,10 +1572,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._mapBtn._label.text = back ? "Prévisions" : "Carte & lieux";
         this._fitLabel(this._mapBtn._label);
 
-        let f = "Données Open-Meteo.com (modèles Météo-France, ECMWF, DWD…)";
+        let f = this._fc && this._fc.source === "metno"
+            ? "Secours : MET Norway, Open-Meteo ne répond pas (aujourd'hui = reste de la journée)"
+            : "Données Open-Meteo.com (modèles Météo-France, ECMWF, DWD…)";
         if (this._fcTime) {
             let d = new Date(this._fcTime);
-            f += " · Mis à jour à " + d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0");
+            f += " · Mis à jour à " + fmtHour(d.getHours() * 3600 + d.getMinutes() * 60, true);
         }
         this._footer.text = f;
     }
@@ -1611,6 +1655,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     _buildCurrentCard() {
         let fc = this._fc, c = fc.current, d = fc.daily, h = fc.hourly;
         let info = wmoInfo(c.weather_code, c.is_day);
+        let ok = v => v !== null && v !== undefined && !isNaN(v);
         let card = this._card(null);
         let row = new St.BoxLayout({ style_class: "m15-now" });
 
@@ -1620,7 +1665,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let desc = label(info.desc, "m15-now-desc");
         if (info.desc.length > 16) desc.style = "font-size: 13px;";     // « Partiellement nuageux » en entier
         mid.add_child(desc);
-        mid.add_child(label("Ressenti " + U.t(c.apparent_temperature) + "° · " +
+        mid.add_child(label((ok(c.apparent_temperature) ? "Ressenti " + U.t(c.apparent_temperature) + "° · " : "") +
             U.t(d.temperature_2m_min[0]) + "° / " + U.t(d.temperature_2m_max[0]) + "°", "m15-now-feel"));
         row.add_child(mid);
 
@@ -1628,7 +1673,6 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let wd = windDir(c.wind_direction_10m);
         let uv = h.uv_index ? h.uv_index[hi] : null;
         let vis = h.visibility ? h.visibility[hi] : null;
-        let ok = v => v !== null && v !== undefined && !isNaN(v);
         let or = (v, text) => ok(v) ? text : "Non disponible";
         let details = [
             ["Vent", !ok(c.wind_speed_10m) ? "Non disponible" : wd.arrow + " " + U.wu(c.wind_speed_10m) + " " + wd.name],
@@ -1637,8 +1681,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             ["Pression", !ok(c.pressure_msl) ? "Non disponible" : U.p(c.pressure_msl)],
             ["Indice UV", or(uv, round(uv) + " (max " + round(d.uv_index_max[0]) + ")")],
             ["Visibilité", !ok(vis) ? "Non disponible" : U.visibility(vis)],
-            ["Lever", fmtHour(parseLocal(d.sunrise[0]), true)],
-            ["Coucher", fmtHour(parseLocal(d.sunset[0]), true)],
+            // nuit ou jour polaire : pas d'heure (Open-Meteo renvoie alors deux fois 0 h)
+            ["Lever", d.sunrise[0] && d.sunrise[0] !== d.sunset[0] ? fmtHour(parseLocal(d.sunrise[0]), true) : "—"],
+            ["Coucher", d.sunset[0] && d.sunrise[0] !== d.sunset[0] ? fmtHour(parseLocal(d.sunset[0]), true) : "—"],
         ];
         let grid = new St.BoxLayout({ vertical: true, style_class: "m15-details", x_expand: true, y_align: Clutter.ActorAlign.CENTER });
         for (let i = 0; i < details.length; i += 2) {
@@ -2156,6 +2201,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let c2 = new St.BoxLayout({ vertical: true, style_class: "m15-col", x_expand: true });
         c1.add_child(this._docBlock("Crédits des données", [
             "Données météo : Open-Meteo.com, sous licence CC BY 4.0.",
+            "Prévisions de secours : MET Norway (CC BY 4.0).",
             "Modèles numériques : Météo-France (AROME, ARPEGE), ECMWF (IFS et ensemble ENS), DWD (ICON), NOAA (GFS).",
             "Alertes : EUMETNET – MeteoAlarm (CC BY 4.0), DWD via Bright Sky, National Weather Service.",
             "Géographie : contours des régions IGN Admin Express via france-geojson, API Découpage administratif (geo.api.gouv.fr) : Licence Ouverte 2.0 / Etalab. Pays et villes du monde : Natural Earth (domaine public). Recherche de lieux : GeoNames (CC BY 4.0).",
@@ -2182,7 +2228,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         c1.add_child(this._docBlock("Prévisions 15 jours et heure par heure", [
             "API Forecast d'Open-Meteo, mode « meilleur modèle » : il combine automatiquement les modèles les plus précis pour le lieu. En France : AROME (maille 1,3 km, ~2 jours) et ARPEGE de Météo-France à courte échéance, puis ICON (DWD), IFS (ECMWF) et GFS (NOAA) au-delà.",
             "Les icônes Jour et Nuit sont calculées à partir des prévisions heure par heure, car le code journalier fourni par la source retient le pire temps des 24 h, nuit comprise.",
-            "Actualisation toutes les " + this.refresh_minutes + " min (réglable).",
+            "Actualisation toutes les " + this.refresh_minutes + " min (réglable). Si Open-Meteo ne répond pas, l'applet affiche les prévisions de secours de MET Norway (9 jours environ), signalées en bas de la fenêtre, et réessaie toute seule.",
         ]));
         c1.add_child(this._docBlock("Pluie dans l'heure", [
             "Modèles Météo-France AROME / AROME-PI (prévision immédiate) via Open-Meteo, complétés hors de France par ICON-D2 (DWD, Europe centrale) et HRRR (NOAA, États-Unis et sud du Canada), au pas de 15 minutes sur l'heure qui vient (bandeau de 12 cases de 5 min interpolées). Chaque valeur est le cumul du quart d'heure, converti en intensité (mm/h). Seuils : faible < 2,5 mm/h, modérée < 7,6 mm/h, forte au-delà. Pour limiter les fausses alertes, une trace isolée (0,1 mm sur un seul quart d'heure) n'est pas comptée, et, là où AROME HD (1,3 km) est disponible, la pluie n'est annoncée que s'il en prévoit aussi à ±15 min ; sinon le résumé indique « bruine / averse possible » et les cases du bandeau restent pâles. Ce sont des prévisions de modèle, pas une extrapolation radar comme RainToday : moins précises à très court terme.",
