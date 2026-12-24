@@ -1375,10 +1375,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let txt = this.show_temp ? U.t(c.temperature_2m) + "°" : "";
         if (this.show_condition) txt += (txt ? " " : "") + info.desc;
         let nc = this._nc;
-        if (this.show_rain_hint && nc && nc.slots.length) {
-            if (nc.raining) txt += (txt ? " " : "") + "☔";
-            else if (nc.startAt && nc.startAt < nc.now + 3600) txt += (txt ? " " : "") + "☂ " + fmtHour(nc.startAt, true);
-        }
+        // seulement la pluie qui arrive : s'il pleut déjà, l'icône le montre
+        if (this.show_rain_hint && nc && nc.slots.length && !nc.raining && nc.startAt && nc.startAt < nc.now + 3600)
+            txt += (txt ? " " : "") + "☂ " + fmtHour(nc.startAt, true);
         let alerts = this._activeAlerts();
         if (alerts.length && alerts[0].level >= 3) txt = "⚠" + (txt ? " " + txt : "");
         this.set_applet_label(this._isVertical() ? "" : txt);
@@ -2734,7 +2733,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
         c2.add_child(label(_("HOW TO READ THE APPLET"), "m15-card-title"));
         c2.add_child(this._docBlock(_("Panel"), [
-            _("Current icon and temperature. “☂ 14:25”: rain expected at that time within the coming hour; “☔”: it is raining. A notification can warn you that rain is coming (adjustable)."),
+            _("Current icon and temperature. “☂ 14:25”: rain expected at that time within the coming hour. A notification can warn you that rain is coming (adjustable)."),
         ]));
         c2.add_child(this._docBlock(_("Window size"), [
             _("The small slider at the bottom right of the forecast sets the window size: compact, medium or full."),

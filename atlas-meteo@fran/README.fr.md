@@ -18,7 +18,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 
 ## Fonctions
 
-- **Panneau** : icône météo et température, et `☂ 14h25` quand la pluie arrive dans l'heure (`☔` s'il pleut déjà).
+- **Panneau** : icône météo et température, et `☂ 14h25` quand la pluie arrive dans l'heure.
 - **Conditions actuelles** : température, ressenti, vent et rafales, humidité, pression, indice UV, visibilité, lever et coucher du soleil.
 - **Pluie dans l'heure** : courbe d'intensité et bandeau de 12 cases de 5 minutes (modèles Météo-France AROME et AROME-PI), avec un résumé du type « Pluie faible à partir de 23h15 » et une notification si vous le souhaitez.
   - Anti fausses alertes : une trace isolée est ignorée, et la pluie doit être confirmée par AROME HD (1,3 km) à ±15 minutes. Sinon l'applet indique « bruine / averse possible ».
@@ -43,9 +43,9 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 
 ## Captures d'écran
 
-**Dans le panneau : alerte orange, température, et parapluie car il pleut**
+**Dans le panneau : pluie, alerte orange et température**
 
-![Dans le panneau : alerte orange, température, et parapluie car il pleut](screenshot-panel.fr.png)
+![Dans le panneau : pluie, alerte orange et température](screenshot-panel.fr.png)
 
 **Alertes officielles pour New York, avec leur texte complet**
 

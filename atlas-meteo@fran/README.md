@@ -16,7 +16,7 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 
 ## Features
 
-- **Panel**: icon and temperature, `☂ 14:25` when rain is coming within the hour (`☔` when it is raining), `⚠` for an orange or red warning.
+- **Panel**: icon and temperature, `☂ 14:25` when rain is coming within the hour, `⚠` for an orange or red warning.
 - **Current conditions**: temperature, feels like, wind and gusts, humidity, pressure, UV index, visibility, sunrise and sunset.
 - **Rain in the next hour**, in 15-minute steps: France and its neighbours (Météo-France AROME), Central Europe (DWD ICON-D2), United States and southern Canada (NOAA HRRR). Elsewhere it says “Not available” rather than guessing.
 - **Official warnings** from national weather services (Europe and the United States), with their full text and a notification from the orange level.
@@ -34,9 +34,9 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 
 ## Screenshots
 
-**In the panel: orange warning, temperature, and umbrella because it is raining**
+**In the panel: rain, orange warning and temperature**
 
-![In the panel: orange warning, temperature, and umbrella because it is raining](screenshot-panel.png)
+![In the panel: rain, orange warning and temperature](screenshot-panel.png)
 
 **Official warnings for New York, with their full text**
 
