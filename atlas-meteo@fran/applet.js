@@ -1113,7 +1113,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             col.add_child(card);
         }
         let scroll = new St.ScrollView({ hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.AUTOMATIC,
-            style: "max-height: 560px;", x_expand: true });
+            style: "max-height: " + clamp(this._pageHeight() - 80, 240, 560) + "px;", x_expand: true });
         scroll.add_actor(col);
         if (list.length) wrap.add_child(scroll);
         wrap.add_child(label("Les alertes proviennent des services météo nationaux et peuvent arriver avec retard : en cas de danger, suivez les consignes des autorités.", "m15-rain-note"));
@@ -1428,7 +1428,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._stack.add_child(this._favPanel);
 
         this._body = new St.BoxLayout({ vertical: true });
-        this._root.add_child(this._body);
+        // sur un petit écran, la page défile entre l'en-tête et le pied (voir _fitScreen)
+        this._scroll = new St.ScrollView({ hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.NEVER });
+        this._scroll.add_actor(this._body);
+        this._root.add_child(this._scroll);
 
         this._footer = label("", "m15-footer");
         this._root.add_child(this._footer);
@@ -1494,6 +1497,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             else if (this._page === "doc") this._renderDocPage();
             else if (this._page === "alerts") this._renderAlertsPage();
             else this._renderForecastPage();
+            this._fitScreen();
         } catch (e) {
             global.logError(UUID + ": rendu " + e + "\n" + e.stack);
         }
@@ -1535,6 +1539,22 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     /* ------------------------------------------------------------ page prévisions */
+
+    // Hauteur disponible pour une page, en pixels CSS
+    _pageHeight() {
+        let m = Main.layoutManager.findMonitorForActor(this.actor), panels = 0;
+        for (let p of Main.panelManager.getPanelsInMonitor(m.index))
+            if (p.panelPosition <= 1) panels += p.height;           // panneaux du haut et du bas
+        return Math.floor((m.height - panels) / global.ui_scale) - 125;
+    }
+
+    _fitScreen() {
+        let max = this._pageHeight(), [, nat] = this._body.get_preferred_height(-1);
+        let small = nat / global.ui_scale > max;
+        this._scroll.vscrollbar_policy = small ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
+        this._scroll.style = small ? "max-height: " + max + "px;" : null;
+        this._body.style = small ? "padding-right: 14px;" : null;
+    }
 
     _renderForecastPage() {
         let fc = this._fc;
