@@ -10,3 +10,5 @@ __pycache__/
 *copie en conflit*
 # notes de travail privées (pour Claude), jamais publiées
 CLAUDE.md
+# paquets pour le catalogue Cinnamon
+dist/

@@ -21,24 +21,26 @@ function parsePo(text) {
     return out;
 }
 
-// pref : « auto » (langue du système) ou un code de langue ; renvoie le code retenu
-function setLanguage(dir, pref) {
+// Cherche la langue voulue. pref : « auto » (langue du système) ou un code ; read(chemin) → Promise<texte ou null>
+async function find(dir, pref, read) {
     let wanted = pref && pref !== "auto" ? [pref] : GLib.get_language_names();
-    dict = {}; lang = "en";
     for (let name of wanted) {
         name = name.split(".")[0].split("@")[0];
         if (name === "C" || name.split("_")[0] === "en") break;
         for (let n of [name, name.split("_")[0]]) {
-            let file = dir + "/po/" + n + ".po";
-            if (!GLib.file_test(file, GLib.FileTest.EXISTS)) continue;
+            let text = await read(dir + "/po/" + n + ".po");
+            if (!text) continue;
             try {
-                dict = parsePo(new TextDecoder().decode(GLib.file_get_contents(file)[1]));
-                lang = n.split("_")[0];
-                return lang;
-            } catch (e) { global.logError("atlas-meteo@fran: " + file + " " + e); }
+                return { lang: n.split("_")[0], dict: parsePo(text) };
+            } catch (e) { global.logError("atlas-meteo@fran: " + n + ".po " + e); }
         }
     }
-    return lang;
+    return { lang: "en", dict: {} };
+}
+
+function use(found) {
+    dict = found.dict;
+    lang = found.lang;
 }
 
 // _("… {x} …", { x: valeur })
@@ -49,5 +51,5 @@ function _(text, args) {
 const N_ = s => s;          // marque un texte à traduire plus tard
 const language = () => lang;
 
-var exports_ = { setLanguage, parsePo, _, N_, language };
+var exports_ = { find, use, parsePo, _, N_, language };
 if (typeof module !== "undefined") module.exports = exports_;

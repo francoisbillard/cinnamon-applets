@@ -5,6 +5,7 @@
  */
 
 const GLib = imports.gi.GLib;
+const Files = require("./files.js");
 
 const ISSUES = "https://github.com/francoisbillard/cinnamon-applets/issues";
 const MAX = 8;                  // dernières erreurs gardées en mémoire
@@ -38,11 +39,10 @@ function clean(text, privateTexts) {
         .replace(/`/g, "'");
 }
 
+const SYSTEM_FILES = ["/etc/os-release", "/proc/cpuinfo"];       // à charger avant details()
 function firstMatch(file, rx) {
-    try {
-        let m = rx.exec(new TextDecoder().decode(GLib.file_get_contents(file)[1]));
-        return m ? m[1].trim() : "?";
-    } catch (e) { return "?"; }
+    let m = rx.exec(Files.text(file));
+    return m ? m[1].trim() : "?";
 }
 
 // Texte technique joint au signalement, en anglais. info : [libellé, valeur][]
@@ -63,7 +63,7 @@ function details(info, privateTexts, now) {
 function issueUrl(text) {
     let body = "**What happens?**\n\n\n\n**How to reproduce it**\n\n1. \n2. \n\n**What did you expect?**\n\n\n\n" +
         "**Technical information**\n\n```\n" + text + "\n```\n";
-    return ISSUES + "/new?title=" + encodeURIComponent("[Atlas Meteo] ") + "&body=" + encodeURIComponent(body);
+    return ISSUES + "/new?title=" + encodeURIComponent("atlas-meteo@fran: ") + "&body=" + encodeURIComponent(body);
 }
 
-module.exports = { ISSUES, remember, forget, clean, details, issueUrl };
+module.exports = { ISSUES, SYSTEM_FILES, remember, forget, clean, details, issueUrl };

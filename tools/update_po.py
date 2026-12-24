@@ -7,6 +7,7 @@
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,17 @@ def settings_strings():
     return list(dict.fromkeys(out))
 
 
+def complete_header(po):
+    """En-têtes exigés par « msgfmt -c », que lance le vérificateur du catalogue Cinnamon."""
+    s = open(po, encoding="utf-8").read()
+    head, rest = s.split("\n\n", 1)
+    date = re.search(r'"POT-Creation-Date: (.*?)\\n"', head).group(1)
+    for field, value in (("PO-Revision-Date", date), ("Last-Translator", "François Billard"), ("Language-Team", "none")):
+        if field + ":" not in head:
+            head = head.replace('"Language:', '"%s: %s\\n"\n"Language:' % (field, value))
+    open(po, "w", encoding="utf-8").write(head + "\n\n" + rest)
+
+
 def main():
     os.chdir(APPLET)
     pos = [p for p in sorted(glob.glob("po/*.po")) if "conflicted" not in p]
@@ -38,6 +50,7 @@ def main():
                             "--sort-output", "--package-name=" + UUID, "--output=" + pot, *sorted(glob.glob("*.js")), extra.name], check=True)
         for po in pos:
             subprocess.run(["msgmerge", "--quiet", "--update", "--backup=none", "--no-fuzzy-matching", po, pot], check=True)
+            complete_header(po)
     for po in pos:
         print(po, end=" : ", flush=True)
         subprocess.run(["msgfmt", "--check-format", "--statistics", "--output-file=/dev/null", po], check=True)

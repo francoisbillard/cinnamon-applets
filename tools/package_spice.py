@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Prépare une applet au format du catalogue Cinnamon (linuxmint/cinnamon-spices-applets). N'envoie rien.
+
+    tools/package_spice.py atlas-meteo@fran [dossier]        dossier : « dist » par défaut, ou un clone du catalogue
+
+Résultat : <dossier>/<uuid>/{info.json, README.md, screenshot.png, files/<uuid>/…}. Seuls les fichiers suivis par Git
+sont copiés, dans leur état actuel. Vérifier ensuite avec leur script : ./validate-spice <uuid>
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+AUTHOR = "francoisbillard"                      # compte GitHub
+TOP = re.compile(r"(README|CHANGELOG)[\w.]*\.md$|screenshot[\w.]*\.png$")      # page du catalogue ; le reste va dans l'applet
+INSTALL = {
+    "README.md": "Open **System Settings → Applets → Download**, search for **{name}** and install it, then add it to the panel from the **Manage** tab.\n",
+    "README.fr.md": "Ouvrez **Paramètres système → Applets → Télécharger**, cherchez **{name}** et installez-la, puis ajoutez-la au panneau depuis l'onglet **Gérer**.\n",
+}
+
+
+def readme(text, name, uuid, applet):
+    """Le catalogue interdit de faire installer depuis ailleurs ; les fichiers de l'applet changent de dossier."""
+    text = re.sub(r"(?ms)^(## Installation)\n.*?(?=^## )", lambda m: m[1] + "\n\n" + INSTALL[name].format(name=applet) + "\n", text)
+    return re.sub(r'(\]\(|src=")(icons/|LICENSE)', lambda m: m[1] + "files/" + uuid + "/" + m[2], text)
+
+
+def main():
+    if len(sys.argv) not in (2, 3):
+        sys.exit(__doc__)
+    uuid = sys.argv[1].rstrip("/")
+    dest = os.path.join(os.path.abspath(sys.argv[2] if len(sys.argv) == 3 else os.path.join(ROOT, "dist")), uuid)
+    os.chdir(ROOT)
+    files = subprocess.run(["git", "ls-files", "-z", uuid], check=True, capture_output=True, text=True).stdout.split("\0")[:-1]
+    if not files:
+        sys.exit("applet inconnue : " + uuid)
+    if os.path.isdir(dest):
+        if not os.path.exists(os.path.join(dest, "info.json")):
+            sys.exit("dossier existant qui ne ressemble pas à une applet du catalogue : " + dest)
+        shutil.rmtree(dest)
+    applet = json.load(open(os.path.join(uuid, "metadata.json"), encoding="utf-8"))["name"]
+    for f in files:
+        rel = os.path.relpath(f, uuid)
+        out = os.path.join(dest, rel) if TOP.match(rel) else os.path.join(dest, "files", uuid, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        if rel in INSTALL:
+            open(out, "w", encoding="utf-8").write(readme(open(f, encoding="utf-8").read(), rel, uuid, applet))
+        else:
+            shutil.copyfile(f, out)
+    with open(os.path.join(dest, "info.json"), "w", encoding="utf-8") as f:
+        json.dump({"author": AUTHOR}, f, indent=4)
+        f.write("\n")
+    print("prêt :", dest)
+
+
+if __name__ == "__main__":
+    main()

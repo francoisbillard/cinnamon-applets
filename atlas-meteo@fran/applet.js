@@ -23,6 +23,7 @@ const MetNo = require("./metno.js");
 const Http = require("./http.js");
 const I18n = require("./i18n.js");
 const Report = require("./report.js");
+const Files = require("./files.js");
 const { _, N_ } = I18n;
 
 const UUID = "atlas-meteo@fran";
@@ -105,7 +106,6 @@ const BOUNDS = { lonMin: -5.3, lonMax: 9.7, latMin: 41.2, latMax: 51.2 };
 /*  Utilitaires                                                              */
 /* ======================================================================== */
 
-// Pays du globe : « name » en français, « en » s'il diffère en anglais
 // Journal de Cinnamon, et mémoire des dernières erreurs (sans donnée de lieu) pour « Signaler un problème »
 const instances = new Set();
 function logErr(text) {
@@ -115,24 +115,15 @@ function logErr(text) {
     Report.remember(Report.clean(text, hide), Date.now());
 }
 
+// Pays du globe : « name » en français, « en » s'il diffère en anglais
 function localName(c) {
     return I18n.language() === "fr" ? c.name : placeNames().countries[c.code] || c.en || c.name;
 }
 
-// Noms de pays et de villes propres à une langue (names/<langue>.json), lus une seule fois
-let _names = { lang: "", data: null };
-function placeNames() {
-    let lang = I18n.language();
-    if (_names.lang !== lang) {
-        _names = { lang, data: { countries: {}, cities: {} } };
-        let file = appletDir + "/names/" + lang + ".json";
-        try {
-            if (GLib.file_test(file, GLib.FileTest.EXISTS))
-                _names.data = JSON.parse(new TextDecoder().decode(GLib.file_get_contents(file)[1]));
-        } catch (e) { logErr(file + " " + e); }
-    }
-    return _names.data;
-}
+// Noms de pays et de villes propres à une langue ; chargés avec elle (_applyLanguage)
+const namesFile = lang => appletDir + "/names/" + lang + ".json";
+const NO_NAMES = { countries: {}, cities: {} };
+function placeNames() { return Files.json(namesFile(I18n.language())) || NO_NAMES; }
 
 function wmoInfo(code, isDay) {
     let e = WMO[code] || ["—", "cloudy"];
@@ -310,10 +301,11 @@ const TZ_FR = {
 
 // Ville de référence d'un fuseau horaire, lue dans zone.tab (« +4852+00220 » ou « +353916+1394441 »).
 // Tout est local : aucune requête, et un VPN n'y change rien.
+const ZONE_TAB = "/usr/share/zoneinfo/zone.tab";
 function timezones() {        // [{ tz, lat, lon }]
-    let [, bytes] = GLib.file_get_contents("/usr/share/zoneinfo/zone.tab"), out = [];
+    let out = [];
     let deg = (s, d, mn, sec) => (s === "-" ? -1 : 1) * (+d + mn / 60 + (sec || 0) / 3600);
-    for (let line of new TextDecoder().decode(bytes).split("\n")) {
+    for (let line of Files.text(ZONE_TAB).split("\n")) {
         let f = line.split("\t");
         let m = line[0] !== "#" && /^([+-])(\d{2})(\d{2})(\d{2})?([+-])(\d{3})(\d{2})(\d{2})?$/.exec(f[1] || "");
         if (m) out.push({ tz: f[2].trim(), lat: deg(m[1], m[2], m[3], m[4]), lon: deg(m[5], m[6], m[7], m[8]) });
@@ -335,6 +327,7 @@ function guessOffset(lat, lon) {
         let q = dot(p, unitVec(z.lon, z.lat));
         if (q > d) { d = q; best = z; }
     }
+    if (!best) return Math.round(lon / 15) * 3600;
     return GLib.DateTime.new_now(GLib.TimeZone.new(best.tz)).get_utc_offset() / 1000000;
 }
 
@@ -684,8 +677,19 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.settings = new Settings.AppletSettings(this, UUID, instanceId);
         appletDir = this._dir;
         instances.add(this);
-        this.settings.bind("language", "language", () => this._applyLanguage(true));
-        this._applyLanguage(false);
+        this._langSeq = 0;
+        this._ready = this._removed = false;
+        this.set_applet_icon_path(this._iconPath("partly-day"));
+        this.set_applet_tooltip("Atlas Meteo");
+        this._boot(orientation).catch(e => logErr("démarrage " + e + "\n" + e.stack));
+    }
+
+    // Suite du démarrage, une fois les fichiers lus en arrière-plan
+    async _boot(orientation) {
+        this.settings.bind("language", "language", () => { if (this._ready) this._applyLanguage(true); });
+        let data = ["francemap", "worldmap", "worldcities", "alertzones"].map(n => this._dir + "/" + n + ".json");
+        await Promise.all([this._applyLanguage(false), ...data.concat(ZONE_TAB, Report.SYSTEM_FILES).map(f => Files.load(f))]);
+        if (this._removed) return;
         for (let k of ["location-name", "location-sub", "latitude", "longitude", "favorites", "location-state"])
             this.settings.bind(k, k.replace(/-/g, "_"));
         for (let k of ["show-temp", "show-rain-hint", "show-condition", "symbolic-icon"])
@@ -709,20 +713,15 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
         // réglages réinitialisés depuis la fenêtre de configuration : comme une première installation
         this.settings.connect("changed::location-state", () => {
-            if (this.location_state === "new") GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._onReset(); return GLib.SOURCE_REMOVE; });
+            if (this.location_state !== "new" || this._resetIdle) return;
+            this._resetIdle = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._resetIdle = 0; this._onReset(); return GLib.SOURCE_REMOVE; });
         });
         this._initLocation();
         this._firstOpen = this.location_state === "guessed";
 
         this._session = Http.newSession(UA, 20);
 
-        try {
-            let [, bytes] = GLib.file_get_contents(this._dir + "/francemap.json");
-            this._regions = JSON.parse(new TextDecoder().decode(bytes));
-        } catch (e) {
-            logErr("carte introuvable " + e);
-            this._regions = [];
-        }
+        this._regions = Files.json(this._dir + "/francemap.json") || [];
 
         this.menuManager = new PopupMenu.PopupMenuManager(this);
         this.menu = new Applet.AppletPopupMenu(this, orientation);
@@ -736,18 +735,21 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.menu.box.add_child(this._stack);
         this.menu.box.style = "padding: 0;";
 
-        this.set_applet_icon_path(this._iconPath("partly-day"));
         this.set_applet_label(this.show_temp ? "…" : "");
-        this.set_applet_tooltip("Atlas Meteo");
 
         this._buildUI();
+        this._ready = true;
         this._watchNetwork();
         this._refreshAll();
         this._schedule();
     }
 
-    _applyLanguage(refresh) {
-        I18n.setLanguage(this._dir, this.language);
+    async _applyLanguage(refresh) {
+        let seq = ++this._langSeq;
+        let found = await I18n.find(this._dir, this.language, Files.load);
+        await Files.load(namesFile(found.lang));
+        if (seq !== this._langSeq || this._removed) return;
+        I18n.use(found);
         if (!refresh) return;
         this._applyUnits(true);
         this._refreshAlerts();         // textes officiels dans la nouvelle langue
@@ -1044,14 +1046,6 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     /* ---------------------------------------------------------------- alertes officielles */
 
-    _alertZones() {
-        if (!this._zones) {
-            let [, bytes] = GLib.file_get_contents(this._dir + "/alertzones.json");
-            this._zones = JSON.parse(new TextDecoder().decode(bytes));
-        }
-        return this._zones;
-    }
-
     // this._alerts : undefined = en cours, null = pas de source pour ce pays, "error", sinon liste
     async _refreshAlerts() {
         let key = this._locKey();
@@ -1061,7 +1055,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let g = this._loadGlobe(), r = g && g.find(this.longitude, this.latitude);
             let list = await fetchAlerts({
                 country: r ? g.world[r.country].code : "", lon: this.longitude, lat: this.latitude, lang: I18n.language(),
-                text: url => this._getText(url), zones: () => this._alertZones(),
+                text: url => this._getText(url), zones: () => Files.json(this._dir + "/alertzones.json"),
             });
             if (key !== this._locKey()) return;
             this._alerts = list;
@@ -1317,6 +1311,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _updatePanel() {
+        if (this._removed) return;
         let fc = this._fc;
         if (!fc || !fc.current) {
             this.set_applet_label(this.show_temp && !this._isVertical() ? "–" : "");
@@ -1345,15 +1340,21 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     on_orientation_changed(orientation) {
         this._orientation = orientation;
-        this._updatePanel();
+        if (this._ready) this._updatePanel();
     }
 
     on_applet_clicked() {
+        if (!this._ready) return;
         this.menu.toggle();
     }
 
     on_applet_removed_from_panel() {
         instances.delete(this);
+        this._removed = true;
+        if (!this._ready) { this.settings.finalize(); return; }
+        this._session.abort();
+        for (let id of [this._resetIdle, this._focusIdle]) if (id) GLib.source_remove(id);
+        this._resetIdle = this._focusIdle = 0;
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
         this._stopNetwork();
@@ -2239,6 +2240,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let info = new St.BoxLayout({ vertical: true, style: "spacing: 6px; width: 850px;", y_align: Clutter.ActorAlign.CENTER });
         info.add_child(label(this._meta.name || "Atlas Meteo", "m15-about-title"));
         info.add_child(label(_("Version {v} · Cinnamon applet", { v: this._meta.version || "1.0" }) + " · " + UUID, "m15-about-version"));
+        info.add_child(label(_("By {name}", { name: "François Billard" }) + " · Made with Claude", "m15-about-author"));
         info.add_child(label(_("15-day forecast, rain in the next hour in 15-minute steps, confidence index, animated globe and map of France."), "m15-doc-text m15-about-desc"));
         info.add_child(label(_("No API key or account: only the coordinates of the places shown and the text of your searches are sent to the data services."), "m15-doc-text m15-about-desc"));
         for (let l of info.get_children()) {
@@ -2452,7 +2454,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._mapIntro = false;
         // Jamais de focus sur un champ non affiché : détruit ensuite, il laisserait à la scène une référence morte,
         // et Cinnamon planterait à l'ouverture suivante du menu.
-        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+        if (this._focusIdle) GLib.source_remove(this._focusIdle);
+        this._focusIdle = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            this._focusIdle = 0;
             if (this.menu.isOpen && this._entry === entry && entry.mapped) global.stage.set_key_focus(entry);
             return GLib.SOURCE_REMOVE;
         });
@@ -2478,8 +2482,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     _loadGlobe() {
         if (this._globe) return this._globe;
         try {
-            let [, bytes] = GLib.file_get_contents(this._dir + "/worldmap.json");
-            this._globe = new Globe(JSON.parse(new TextDecoder().decode(bytes)), this._regions, MAP_W, MAP_H);
+            this._globe = new Globe(Files.json(this._dir + "/worldmap.json"), this._regions, MAP_W, MAP_H);
         } catch (e) { logErr("globe " + e); }
         return this._globe;
     }
@@ -2903,10 +2906,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     // Villes à montrer dans le cadrage d : celles du pays d'abord (capitale, puis population), espacées,
     // complétées par quelques voisines.
     _citiesInView(d) {
-        if (!this._worldCities) {
-            let [, bytes] = GLib.file_get_contents(this._dir + "/worldcities.json");
-            this._worldCities = JSON.parse(new TextDecoder().decode(bytes));
-        }
+        if (!this._worldCities) this._worldCities = Files.json(this._dir + "/worldcities.json") || [];
         let g = this._globe, saved = g.view, out = [];
         let code = d.country >= 0 ? g.world[d.country].code : null, names = {};
         for (let c of g.world) names[c.code] = localName(c);
