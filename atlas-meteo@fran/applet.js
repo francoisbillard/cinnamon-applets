@@ -24,6 +24,7 @@ const Http = require("./http.js");
 const I18n = require("./i18n.js");
 const Report = require("./report.js");
 const Files = require("./files.js");
+const { THEMES } = require("./themes.js");
 const { NEWS, TYPES: NEWS_TYPES } = require("./news.js");
 const { _, N_ } = I18n;
 
@@ -653,6 +654,8 @@ function label(text, style) { return new St.Label({ text: text, style_class: sty
 /*  Applet                                                                   */
 /* ======================================================================== */
 
+let theme = THEMES.night;       // thème de couleurs actif
+
 const VIEW_WIDTHS = [0, 360, 488];      // largeur des vues compacte et moyenne
 
 class AtlasMeteoApplet extends Applet.TextIconApplet {
@@ -703,6 +706,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.settings.bind("show-alerts", "show_alerts", () => { this._refreshAlerts(); this._updatePanel(); this._renderIfOpen(); });
         this.settings.bind("globe-animation", "globe_animation");
         this.settings.bind("view-level", "view_level", () => this._renderIfOpen());
+        this.settings.bind("color-theme", "color_theme", () => this._applyTheme());
         this.settings.bind("hotkey", "hotkey", () => this._bindHotkey());
         this._bindHotkey();
         for (let k of ["unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"])
@@ -1376,7 +1380,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _onMenuToggled(open) {
-        if (!open) { this._sizeDrag = 0; this._stopGlobe(); this._favOpen = false; this._moreOpen = false; this._switching = false; return; }
+        if (!open) { this._sizeDrag = 0; this._stopGlobe(); this._favOpen = false; this._moreOpen = false; this._themeOpen = false; this._switching = false; return; }
         if (!this._fcTime || Date.now() - this._fcTime > 10 * 60 * 1000) this._refreshForecast();
         if (this._firstOpen) this._page = "map";        // première ouverture : globe et recherche
         this._firstOpen = false;
@@ -1494,6 +1498,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         });
         this._moreBtn.connect("clicked", () => {
             this._moreOpen = !this._moreOpen;
+            this._themeOpen = false;
+            this._renderThemeMenu();
             if (this._moreOpen && this._favOpen) this._toggleFavPanel(false);
             this._renderMoreMenu();
         });
@@ -1574,6 +1580,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._renderHeader();
             this._renderFavPanel();
             this._renderMoreMenu();
+            this._renderThemeMenu();
             if (this._switching && this._page === "forecast") {
                 this._body.opacity = 110;           // changement de lieu en cours
                 this._body.reactive = false;
@@ -1612,7 +1619,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._logo.visible = this._locIcon.visible = level === 3;
         this._starBtn.visible = this._refreshBtn.visible = level > 1;
         this._favBtn._label.visible = this._mapBtn._label.visible = level === 3;
-        this._sizeBox.visible = this._page === "forecast";
+        this._sizeName.visible = this._sizeArea.visible = this._page === "forecast";
         this._showSize();
         for (let l of this._brandLabels) this._fitLabel(l);
         this._locName.text = this.location_name || "";
@@ -1653,6 +1660,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             f += " · " + _("Updated at {time}", { time: fmtHour(d.getHours() * 3600 + d.getMinutes() * 60, true) });
         }
         this._footer.text = f;
+        this._fitLabel(this._footer);
     }
 
     /* ------------------------------------------------------------ page prévisions */
@@ -1731,7 +1739,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         if (n === this._level()) return;
         this.view_level = n;
         if (n === 1) this._selectedDay = 0;        // pas de détail heure par heure dans cette vue
-        this._favOpen = this._moreOpen = false;
+        this._favOpen = this._moreOpen = this._themeOpen = false;
         this._render();
     }
 
@@ -1782,6 +1790,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         });
         this._sizeArea = area;
         this._sizeBox.add_child(name);
+        this._sizeBox.add_child(this._buildThemeButton());
         this._sizeBox.add_child(area);
         foot.add_child(this._sizeBox);
     }
@@ -1791,6 +1800,63 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._sizeArea.queue_repaint();
     }
 
+    /* --------------------------------------------------- thème de couleurs */
+
+    // Icône palette à côté du curseur, et son menu déroulant
+    _buildThemeButton() {
+        let icon = new St.Icon({ gicon: new Gio.FileIcon({ file: Gio.File.new_for_path(this._dir + "/icons/palette-symbolic.svg") }), style_class: "m15-theme-icon" });
+        let btn = new St.Button({ child: icon, style_class: "m15-theme-btn", track_hover: true, y_align: Clutter.ActorAlign.CENTER });
+        btn.connect("clicked", () => {
+            let open = !this._themeOpen;
+            if (this._favOpen) this._toggleFavPanel(false);
+            if (this._moreOpen) { this._moreOpen = false; this._renderMoreMenu(); }
+            this._themeOpen = open;
+            this._renderThemeMenu();
+        });
+        this._themeMenu = new St.BoxLayout({
+            vertical: true, style_class: "m15-moremenu m15-thememenu", visible: false,
+            x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.END, x_expand: true, y_expand: true,
+        });
+        this._themeMenu.translation_x = -16;
+        this._themeMenu.translation_y = -36;
+        this._stack.add_child(this._themeMenu);
+        this._themeOpen = false;
+        this._applyTheme();
+        return btn;
+    }
+
+    _renderThemeMenu() {
+        let m = this._themeMenu;
+        m.destroy_all_children();
+        m.visible = this._themeOpen;
+        if (!m.visible) return;
+        this._stack.set_child_above_sibling(m, null);
+        for (let id in THEMES) {
+            let t = THEMES[id], box = new St.BoxLayout({ style: "spacing: 10px;", x_expand: true });
+            box.add_child(new St.Widget({ y_align: Clutter.ActorAlign.CENTER, style: "width: 16px; height: 16px; border-radius: 10px; border: 2px solid " + t.accent +
+                "; background-gradient-direction: vertical; background-gradient-start: " + t.top + "; background-gradient-end: " + t.bottom + ";" }));
+            let l = label(_(t.name), "m15-moremenu-label");
+            l.y_align = Clutter.ActorAlign.CENTER;
+            box.add_child(l);
+            box.add_child(new St.Widget({ x_expand: true }));
+            if (t === theme) box.add_child(new St.Icon({ icon_name: "object-select-symbolic", style_class: "m15-theme-check", y_align: Clutter.ActorAlign.CENTER }));
+            let b = new St.Button({ child: box, style_class: "m15-moremenu-item", track_hover: true, x_expand: true, x_fill: true });
+            b.connect("clicked", () => { this._themeOpen = false; this.color_theme = id; this._applyTheme(); });
+            m.add_child(b);
+            this._fitLabel(l);
+        }
+    }
+
+    _applyTheme() {
+        let id = THEMES[this.color_theme] ? this.color_theme : "night";
+        theme = THEMES[id];
+        if (!this._stack) return;
+        this._stack.style_class = "m15-t-" + id;
+        if (!this._ready || !this.menu.isOpen) return;
+        if (this._page === "forecast") this._render();      // les courbes sont à redessiner
+        this._renderThemeMenu();
+    }
+
     _paintSizeSlider(area, hover) {
         let cr = area.get_context();
         try {
@@ -1798,7 +1864,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let sel = (this._sizeDrag || this._level()) - 1;
             cr.setLineCap(Cairo.LineCap.ROUND);
             cr.setLineWidth(4 * s);
-            cr.setSourceRGBA(1, 1, 1, 0.16);
+            cr.setSourceRGBA(...theme.ink, 0.16);
             cr.moveTo(at(0), y); cr.lineTo(at(2), y); cr.stroke();
             if (sel) {                                      // partie remplie, du bleu au jaune soleil
                 let g = new Cairo.LinearGradient(at(0), 0, at(sel), 0);
@@ -1808,7 +1874,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 cr.moveTo(at(0), y); cr.lineTo(at(sel), y); cr.stroke();
             }
             for (let i = sel + 1; i < 3; i++) {
-                cr.setSourceRGBA(0.76, 0.82, 0.9, 0.9);
+                cr.setSourceRGBA(...theme.ink, 0.6);
                 cr.arc(at(i), y, 2.5 * s, 0, 2 * Math.PI); cr.fill();
             }
             // bouton : un soleil avec son halo
@@ -1970,13 +2036,13 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             cr.setLineWidth(1);
             for (let [v, name] of levels) {
                 let y = Math.round(yOf(v)) + 0.5;
-                cr.setSourceRGBA(1, 1, 1, 0.10);
+                cr.setSourceRGBA(...theme.ink, 0.10);
                 cr.setDash([3, 4], 0);
                 cr.moveTo(L, y); cr.lineTo(R, y); cr.stroke();
                 cr.setDash([], 0);
-                drawText(cr, name, R + 6, y - 7, "Sans 8", [0.56, 0.64, 0.75, 1]);
+                drawText(cr, name, R + 6, y - 7, "Sans 8", [...theme.muted, 1]);
             }
-            cr.setSourceRGBA(1, 1, 1, 0.25);
+            cr.setSourceRGBA(...theme.ink, 0.25);
             cr.moveTo(L, B + 0.5); cr.lineTo(R, B + 0.5); cr.stroke();
 
             if (nc && nc.slots.length) {
@@ -1987,9 +2053,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 for (let k = 0; k <= 4; k++) {
                     let x = L + (R - L) * k / 4;
                     let txt = k === 0 ? _("Now") : fmtHour(t0 + k * 900, true);
-                    drawText(cr, txt, x, BAND + BAND_H + 3, "Sans 8", [0.56, 0.64, 0.75, 1], k === 0 ? "left" : k === 4 ? "right" : "center");
+                    drawText(cr, txt, x, BAND + BAND_H + 3, "Sans 8", [...theme.muted, 1], k === 0 ? "left" : k === 4 ? "right" : "center");
                     if (k > 0 && k < 4) {
-                        cr.setSourceRGBA(1, 1, 1, 0.06);
+                        cr.setSourceRGBA(...theme.ink, 0.06);
                         cr.moveTo(Math.round(x) + 0.5, T); cr.lineTo(Math.round(x) + 0.5, B); cr.stroke();
                     }
                 }
@@ -2020,7 +2086,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 }
 
                 // bandeau façon « pluie dans l'heure » : 12 cases de 5 minutes
-                const COLORS = [[1, 1, 1, 0.08], [0.55, 0.82, 1, 1], [0.2, 0.5, 0.95, 1], [0.35, 0.2, 0.75, 1]];
+                const COLORS = [[...theme.ink, 0.08], [0.55, 0.82, 1, 1], [0.2, 0.5, 0.95, 1], [0.35, 0.2, 0.75, 1]];
                 let cw = (R - L) / 12;
                 for (let k = 0; k < 12; k++) {
                     let tk = t0 + (k * 5 + 2.5) * 60;
@@ -2032,7 +2098,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                     cr.fill();
                 }
             } else {
-                drawText(cr, _("Waiting for data…"), (L + R) / 2, (T + B) / 2 - 8, "Sans 9", [0.56, 0.64, 0.75, 1], "center");
+                drawText(cr, _("Waiting for data…"), (L + R) / 2, (T + B) / 2 - 8, "Sans 9", [...theme.muted, 1], "center");
             }
         } catch (e) {
             logErr("graphe pluie " + e);
@@ -2067,7 +2133,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let c = this._confidenceColor(conf.index);
             let badge = label(_("Confidence {n}/5", { n: conf.index }) + " · " +
                 ["", _("very low"), _("low"), _("fair"), _("good"), _("very good")][conf.index], "m15-conf-badge");
-            badge.style = "color: rgb(" + c.map(v => Math.round(v * 255)).join(",") + ");";
+            badge.style = "color: rgb(" + c.map(v => Math.round(v * (theme.light ? 125 : 255))).join(",") + ");";
             line.add_child(badge);
             let fr = v => U.t(v) + "°";
             let txt = _("Across scenarios: high {a} to {b}, low {c} to {d} · rain in {p}% of cases", {
@@ -2133,7 +2199,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 }
                 let txt = prob >= 10 ? prob + "%" : "";
                 if (mm >= 0.5) txt = U.r(mm);
-                if (txt) drawText(cr, txt, x, PB + 1, "Sans 7.5", [0.44, 0.82, 1, prob >= 10 || mm >= 0.5 ? 1 : 0.6], "center");
+                if (txt) drawText(cr, txt, x, PB + 1, "Sans 7.5", [...theme.rain, prob >= 10 || mm >= 0.5 ? 1 : 0.6], "center");
             });
 
             // aire sous la courbe de température
@@ -2162,7 +2228,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 cr.setSourceRGBA(c[0], c[1], c[2], 1);
                 cr.arc(p[0], p[1], 2.6, 0, 2 * Math.PI);
                 cr.fill();
-                drawText(cr, U.t(temps[k]) + "°", p[0], p[1] - 17, "Sans Bold 8.5", [1, 1, 1, 0.95], "center");
+                drawText(cr, U.t(temps[k]) + "°", p[0], p[1] - 17, "Sans Bold 8.5", [...theme.ink, 0.95], "center");
             });
         } catch (e) {
             logErr("graphe horaire " + e);
@@ -2291,7 +2357,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let cr = a.get_context();
             try {
                 let [W, H] = a.get_surface_size();
-                cr.setSourceRGBA(1, 1, 1, 0.08);
+                cr.setSourceRGBA(...theme.ink, 0.08);
                 roundedRect(cr, 0, 2, W, H - 4, 3);
                 cr.fill();
                 if (tmin !== null && tmax !== null && gmax > gmin) {
@@ -2353,8 +2419,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 let c = conf ? this._confidenceColor(conf.index) : null;
                 for (let k = 0; k < 5; k++) {
                     let h = 4 + k * 2.4, x = k * 6, y = H - h;
-                    if (c && k < conf.index) cr.setSourceRGBA(c[0], c[1], c[2], 1);
-                    else cr.setSourceRGBA(1, 1, 1, 0.12);
+                    if (c && k < conf.index) cr.setSourceRGBA(...c.map(v => v * (theme.light ? 0.72 : 1)), 1);
+                    else cr.setSourceRGBA(...theme.ink, 0.12);
                     roundedRect(cr, x, y, 4, h, 1.2);
                     cr.fill();
                 }
@@ -3329,6 +3395,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _toggleFavPanel(force) {
         this._favOpen = force === undefined ? !this._favOpen : force;
+        this._themeOpen = false;
+        this._renderThemeMenu();
         if (this._favOpen && this._moreOpen) { this._moreOpen = false; this._renderMoreMenu(); }
         this._renderHeader();
         this._renderFavPanel();

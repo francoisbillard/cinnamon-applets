@@ -35,6 +35,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **Toujours à jour** : actualisation dès le retour du réseau ou à la sortie de veille, et prévisions de secours de MET Norway si Open-Meteo ne répond pas.
 - **Trois tailles de fenêtre** : compacte, moyenne ou complète, avec le petit curseur en bas à droite des prévisions (clic, glisser ou molette).
 - **Petits écrans** : la page défile quand elle dépasse la hauteur de l'écran.
+- **Huit thèmes de couleurs** : Nuit, Graphite, Noir, Aurore, Crépuscule, Lavande, Plein jour et Papier, avec l'icône palette à côté du curseur.
 - **Notes de version** : un clic sur le numéro de version montre ce qui a changé.
 - **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Paramètres.
 
@@ -117,6 +118,7 @@ Le plus simple est de choisir le lieu depuis la recherche ou la carte de l'apple
 | Nom affiché, sous-titre, latitude, longitude | Le lieu des prévisions (d'après le fuseau horaire au départ) |
 | Animer le globe terrestre | Jouer l'animation à l'ouverture de la carte et au changement de lieu |
 | Taille de la fenêtre | Compacte, moyenne ou complète (aussi réglable avec le curseur de la fenêtre) |
+| Thème de couleurs | Huit thèmes, dont deux clairs |
 | Raccourci clavier | Ouvrir la fenêtre au clavier (aucun par défaut) |
 | Température dans le panneau | Afficher ou masquer la température à côté de l'icône |
 | Temps en toutes lettres, icône monochrome | Deux options d'affichage du panneau |

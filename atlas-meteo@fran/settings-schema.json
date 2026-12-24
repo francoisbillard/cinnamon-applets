@@ -15,7 +15,7 @@
         "sec-panel": {
             "type": "section",
             "title": "Panel and notifications",
-            "keys": ["view-level", "hotkey", "show-temp", "show-condition", "symbolic-icon", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
+            "keys": ["view-level", "color-theme", "hotkey", "show-temp", "show-condition", "symbolic-icon", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
         },
         "sec-units": {
             "type": "section",
@@ -70,6 +70,12 @@
         "default": 3,
         "description": "Window size",
         "options": { "Compact": 1, "Medium": 2, "Full": 3 }
+    },
+    "color-theme": {
+        "type": "combobox",
+        "default": "night",
+        "description": "Colour theme",
+        "options": { "Night": "night", "Graphite": "graphite", "Black": "black", "Aurora": "aurora", "Dusk": "dusk", "Lavender": "lavender", "Daylight": "daylight", "Paper": "paper" }
     },
     "hotkey": {
         "type": "keybinding",

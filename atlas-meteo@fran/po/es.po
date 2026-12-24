@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:16+0100\n"
+"POT-Creation-Date: 2026-12-24 13:31+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -83,6 +83,9 @@ msgstr "Atlas Meteo"
 msgid "Aug"
 msgstr "ago"
 
+msgid "Aurora"
+msgstr "Aurora"
+
 msgid "Automatic"
 msgstr "Automático"
 
@@ -109,6 +112,9 @@ msgstr "Beaufort"
 
 msgid "Better display on small screens and on Cinnamon 6.0."
 msgstr "Mejor visualización en pantallas pequeñas y en Cinnamon 6.0."
+
+msgid "Black"
+msgstr "Negro"
 
 msgid "Brighter size slider, easier to spot and to grab."
 msgstr "Control de tamaño más luminoso, más fácil de ver y de agarrar."
@@ -166,6 +172,12 @@ msgstr "Haga clic para ver la previsión de este punto"
 
 msgid "Click the globe to skip the animation."
 msgstr "Haga clic en el globo para saltar la animación."
+
+msgid "Colour theme"
+msgstr "Tema de color"
+
+msgid "Colour themes"
+msgstr "Temas de color"
 
 msgid "Compact"
 msgstr "Compacta"
@@ -229,6 +241,9 @@ msgstr "Datos: Open-Meteo.com (modelos Météo-France, ECMWF, DWD…)"
 msgid "Day"
 msgstr "Día"
 
+msgid "Daylight"
+msgstr "Luz de día"
+
 msgid "Dec"
 msgstr "dic"
 
@@ -247,8 +262,18 @@ msgstr "Nombre mostrado"
 msgid "Drizzle"
 msgstr "Llovizna"
 
+msgid "Dusk"
+msgstr "Crepúsculo"
+
 msgid "E"
 msgstr "E"
+
+msgid ""
+"Eight colour themes, including two light ones: click the palette next to the "
+"size slider."
+msgstr ""
+"Ocho temas de color, dos de ellos claros: haga clic en la paleta junto al "
+"control de tamaño."
 
 msgid "English"
 msgstr "English"
@@ -353,6 +378,9 @@ msgid ""
 "German, Spanish, Italian and Portuguese, in addition to English and French."
 msgstr "Alemán, español, italiano y portugués, además del inglés y el francés."
 
+msgid "Graphite"
+msgstr "Grafito"
+
 msgid "Gusts"
 msgstr "Rachas"
 
@@ -415,6 +443,9 @@ msgstr "Última versión"
 
 msgid "Latitude"
 msgstr "Latitud"
+
+msgid "Lavender"
+msgstr "Lavanda"
 
 msgid "Light drizzle"
 msgstr "Llovizna ligera"
@@ -652,6 +683,9 @@ msgstr "Panel"
 
 msgid "Panel and notifications"
 msgstr "Panel y notificaciones"
+
+msgid "Paper"
+msgstr "Papel"
 
 msgid "Partly cloudy"
 msgstr "Parcialmente nuboso"

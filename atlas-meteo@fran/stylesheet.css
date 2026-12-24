@@ -299,3 +299,141 @@
 .m15-day-hdr-day, .m15-day-hdr-night { font-size: 9.5px; color: #7f93ae; text-align: center; }
 .m15-day-hdr-day { width: 26px; }
 .m15-day-hdr-night { width: 26px; }
+
+/* ----- Choix du thème ----- */
+.m15-theme-btn { border-radius: 7px; padding: 2px 4px; color: #6c7f99; }
+.m15-theme-btn:hover { background-color: rgba(255,255,255,0.10); color: #dbe6f5; }
+.m15-theme-icon { icon-size: 14px; }
+.m15-thememenu { min-width: 170px; }
+.m15-theme-check { icon-size: 14px; color: #8fa3bf; }
+
+/* ---------- Thèmes de couleurs (themes.js) : « Nuit » est celui des règles ci-dessus ---------- */
+
+.m15-t-graphite .m15-root { background-gradient-start: #2f3237; background-gradient-end: #1a1c1f; }
+.m15-t-graphite .m15-moremenu { background-color: #2a2d32; }
+.m15-t-graphite .m15-loc-sub, .m15-t-graphite .m15-card-title, .m15-t-graphite .m15-now-feel, .m15-t-graphite .m15-detail-k, .m15-t-graphite .m15-rain-note, .m15-t-graphite .m15-rain-none, .m15-t-graphite .m15-rain-source, .m15-t-graphite .m15-hour-time, .m15-t-graphite .m15-day-date, .m15-t-graphite .m15-day-wind, .m15-t-graphite .m15-day-min, .m15-t-graphite .m15-legend, .m15-t-graphite .m15-map-hint, .m15-t-graphite .m15-item-sub, .m15-t-graphite .m15-item-icon, .m15-t-graphite .m15-empty, .m15-t-graphite .m15-strip-min, .m15-t-graphite .m15-footer, .m15-t-graphite .m15-message, .m15-t-graphite .m15-chip-sub, .m15-t-graphite .m15-chip-del, .m15-t-graphite .m15-item-del, .m15-t-graphite .m15-conf-detail, .m15-t-graphite .m15-more-btn, .m15-t-graphite .m15-moremenu-icon, .m15-t-graphite .m15-brand-version, .m15-t-graphite .m15-star-btn, .m15-t-graphite .m15-day-hdr-day, .m15-t-graphite .m15-day-hdr-night, .m15-t-graphite .m15-about-version, .m15-t-graphite .m15-news-date, .m15-t-graphite .m15-searching-label, .m15-t-graphite .m15-day-precip-none, .m15-t-graphite .m15-theme-btn, .m15-t-graphite .m15-theme-check { color: #a4a9b1; }
+.m15-t-graphite .m15-brand-name, .m15-t-graphite .m15-card-title-accent, .m15-t-graphite .m15-alert-more, .m15-t-graphite .m15-hour-now, .m15-t-graphite .m15-news-btn, .m15-t-graphite .m15-link-label, .m15-t-graphite .m15-link { color: #8ab4f8; }
+.m15-t-graphite .m15-day-selected { background-color: rgba(138,180,248,0.18); }
+.m15-t-graphite .m15-day-selected:hover, .m15-t-graphite .m15-moremenu-item:hover, .m15-t-graphite .m15-favmenu-item:hover, .m15-t-graphite .m15-news-btn:hover { background-color: rgba(138,180,248,0.24); }
+.m15-t-graphite .m15-hbtn:active, .m15-t-graphite .m15-place-btn { background-color: rgba(138,180,248,0.28); border-color: rgba(138,180,248,0.5); }
+.m15-t-graphite .m15-place-btn:hover { background-color: rgba(138,180,248,0.45); }
+.m15-t-graphite .m15-entry { caret-color: #8ab4f8; selection-background-color: #8ab4f8; }
+.m15-t-graphite .m15-entry:focus { border-color: #8ab4f8; }
+.m15-t-graphite .m15-news-hero { background-gradient-start: rgba(138,180,248,0.2); border-color: rgba(138,180,248,0.35); }
+.m15-t-graphite .m15-more-btn:hover, .m15-t-graphite .m15-more-on, .m15-t-graphite .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-black .m15-root { background-gradient-start: #0e0e10; background-gradient-end: #000000; }
+.m15-t-black .m15-moremenu { background-color: #18181b; }
+.m15-t-black .m15-loc-sub, .m15-t-black .m15-card-title, .m15-t-black .m15-now-feel, .m15-t-black .m15-detail-k, .m15-t-black .m15-rain-note, .m15-t-black .m15-rain-none, .m15-t-black .m15-rain-source, .m15-t-black .m15-hour-time, .m15-t-black .m15-day-date, .m15-t-black .m15-day-wind, .m15-t-black .m15-day-min, .m15-t-black .m15-legend, .m15-t-black .m15-map-hint, .m15-t-black .m15-item-sub, .m15-t-black .m15-item-icon, .m15-t-black .m15-empty, .m15-t-black .m15-strip-min, .m15-t-black .m15-footer, .m15-t-black .m15-message, .m15-t-black .m15-chip-sub, .m15-t-black .m15-chip-del, .m15-t-black .m15-item-del, .m15-t-black .m15-conf-detail, .m15-t-black .m15-more-btn, .m15-t-black .m15-moremenu-icon, .m15-t-black .m15-brand-version, .m15-t-black .m15-star-btn, .m15-t-black .m15-day-hdr-day, .m15-t-black .m15-day-hdr-night, .m15-t-black .m15-about-version, .m15-t-black .m15-news-date, .m15-t-black .m15-searching-label, .m15-t-black .m15-day-precip-none, .m15-t-black .m15-theme-btn, .m15-t-black .m15-theme-check { color: #96969e; }
+.m15-t-black .m15-brand-name, .m15-t-black .m15-card-title-accent, .m15-t-black .m15-alert-more, .m15-t-black .m15-hour-now, .m15-t-black .m15-news-btn, .m15-t-black .m15-link-label, .m15-t-black .m15-link { color: #d6d6da; }
+.m15-t-black .m15-day-selected { background-color: rgba(214,214,218,0.18); }
+.m15-t-black .m15-day-selected:hover, .m15-t-black .m15-moremenu-item:hover, .m15-t-black .m15-favmenu-item:hover, .m15-t-black .m15-news-btn:hover { background-color: rgba(214,214,218,0.24); }
+.m15-t-black .m15-hbtn:active, .m15-t-black .m15-place-btn { background-color: rgba(214,214,218,0.28); border-color: rgba(214,214,218,0.5); }
+.m15-t-black .m15-place-btn:hover { background-color: rgba(214,214,218,0.45); }
+.m15-t-black .m15-entry { caret-color: #d6d6da; selection-background-color: #d6d6da; }
+.m15-t-black .m15-entry:focus { border-color: #d6d6da; }
+.m15-t-black .m15-news-hero { background-gradient-start: rgba(214,214,218,0.2); border-color: rgba(214,214,218,0.35); }
+.m15-t-black .m15-more-btn:hover, .m15-t-black .m15-more-on, .m15-t-black .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-aurora .m15-root { background-gradient-start: #143c3c; background-gradient-end: #0a1b20; }
+.m15-t-aurora .m15-moremenu { background-color: #122f31; }
+.m15-t-aurora .m15-loc-sub, .m15-t-aurora .m15-card-title, .m15-t-aurora .m15-now-feel, .m15-t-aurora .m15-detail-k, .m15-t-aurora .m15-rain-note, .m15-t-aurora .m15-rain-none, .m15-t-aurora .m15-rain-source, .m15-t-aurora .m15-hour-time, .m15-t-aurora .m15-day-date, .m15-t-aurora .m15-day-wind, .m15-t-aurora .m15-day-min, .m15-t-aurora .m15-legend, .m15-t-aurora .m15-map-hint, .m15-t-aurora .m15-item-sub, .m15-t-aurora .m15-item-icon, .m15-t-aurora .m15-empty, .m15-t-aurora .m15-strip-min, .m15-t-aurora .m15-footer, .m15-t-aurora .m15-message, .m15-t-aurora .m15-chip-sub, .m15-t-aurora .m15-chip-del, .m15-t-aurora .m15-item-del, .m15-t-aurora .m15-conf-detail, .m15-t-aurora .m15-more-btn, .m15-t-aurora .m15-moremenu-icon, .m15-t-aurora .m15-brand-version, .m15-t-aurora .m15-star-btn, .m15-t-aurora .m15-day-hdr-day, .m15-t-aurora .m15-day-hdr-night, .m15-t-aurora .m15-about-version, .m15-t-aurora .m15-news-date, .m15-t-aurora .m15-searching-label, .m15-t-aurora .m15-day-precip-none, .m15-t-aurora .m15-theme-btn, .m15-t-aurora .m15-theme-check { color: #8fb0ae; }
+.m15-t-aurora .m15-brand-name, .m15-t-aurora .m15-card-title-accent, .m15-t-aurora .m15-alert-more, .m15-t-aurora .m15-hour-now, .m15-t-aurora .m15-news-btn, .m15-t-aurora .m15-link-label, .m15-t-aurora .m15-link { color: #56d6b0; }
+.m15-t-aurora .m15-day-selected { background-color: rgba(86,214,176,0.18); }
+.m15-t-aurora .m15-day-selected:hover, .m15-t-aurora .m15-moremenu-item:hover, .m15-t-aurora .m15-favmenu-item:hover, .m15-t-aurora .m15-news-btn:hover { background-color: rgba(86,214,176,0.24); }
+.m15-t-aurora .m15-hbtn:active, .m15-t-aurora .m15-place-btn { background-color: rgba(86,214,176,0.28); border-color: rgba(86,214,176,0.5); }
+.m15-t-aurora .m15-place-btn:hover { background-color: rgba(86,214,176,0.45); }
+.m15-t-aurora .m15-entry { caret-color: #56d6b0; selection-background-color: #56d6b0; }
+.m15-t-aurora .m15-entry:focus { border-color: #56d6b0; }
+.m15-t-aurora .m15-news-hero { background-gradient-start: rgba(86,214,176,0.2); border-color: rgba(86,214,176,0.35); }
+.m15-t-aurora .m15-more-btn:hover, .m15-t-aurora .m15-more-on, .m15-t-aurora .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-dusk .m15-root { background-gradient-start: #47303f; background-gradient-end: #1d141f; }
+.m15-t-dusk .m15-moremenu { background-color: #38263a; }
+.m15-t-dusk .m15-loc-sub, .m15-t-dusk .m15-card-title, .m15-t-dusk .m15-now-feel, .m15-t-dusk .m15-detail-k, .m15-t-dusk .m15-rain-note, .m15-t-dusk .m15-rain-none, .m15-t-dusk .m15-rain-source, .m15-t-dusk .m15-hour-time, .m15-t-dusk .m15-day-date, .m15-t-dusk .m15-day-wind, .m15-t-dusk .m15-day-min, .m15-t-dusk .m15-legend, .m15-t-dusk .m15-map-hint, .m15-t-dusk .m15-item-sub, .m15-t-dusk .m15-item-icon, .m15-t-dusk .m15-empty, .m15-t-dusk .m15-strip-min, .m15-t-dusk .m15-footer, .m15-t-dusk .m15-message, .m15-t-dusk .m15-chip-sub, .m15-t-dusk .m15-chip-del, .m15-t-dusk .m15-item-del, .m15-t-dusk .m15-conf-detail, .m15-t-dusk .m15-more-btn, .m15-t-dusk .m15-moremenu-icon, .m15-t-dusk .m15-brand-version, .m15-t-dusk .m15-star-btn, .m15-t-dusk .m15-day-hdr-day, .m15-t-dusk .m15-day-hdr-night, .m15-t-dusk .m15-about-version, .m15-t-dusk .m15-news-date, .m15-t-dusk .m15-searching-label, .m15-t-dusk .m15-day-precip-none, .m15-t-dusk .m15-theme-btn, .m15-t-dusk .m15-theme-check { color: #b7a1ad; }
+.m15-t-dusk .m15-brand-name, .m15-t-dusk .m15-card-title-accent, .m15-t-dusk .m15-alert-more, .m15-t-dusk .m15-hour-now, .m15-t-dusk .m15-news-btn, .m15-t-dusk .m15-link-label, .m15-t-dusk .m15-link { color: #f2a27a; }
+.m15-t-dusk .m15-day-selected { background-color: rgba(242,162,122,0.18); }
+.m15-t-dusk .m15-day-selected:hover, .m15-t-dusk .m15-moremenu-item:hover, .m15-t-dusk .m15-favmenu-item:hover, .m15-t-dusk .m15-news-btn:hover { background-color: rgba(242,162,122,0.24); }
+.m15-t-dusk .m15-hbtn:active, .m15-t-dusk .m15-place-btn { background-color: rgba(242,162,122,0.28); border-color: rgba(242,162,122,0.5); }
+.m15-t-dusk .m15-place-btn:hover { background-color: rgba(242,162,122,0.45); }
+.m15-t-dusk .m15-entry { caret-color: #f2a27a; selection-background-color: #f2a27a; }
+.m15-t-dusk .m15-entry:focus { border-color: #f2a27a; }
+.m15-t-dusk .m15-news-hero { background-gradient-start: rgba(242,162,122,0.2); border-color: rgba(242,162,122,0.35); }
+.m15-t-dusk .m15-more-btn:hover, .m15-t-dusk .m15-more-on, .m15-t-dusk .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-lavender .m15-root { background-gradient-start: #312d50; background-gradient-end: #15132a; }
+.m15-t-lavender .m15-moremenu { background-color: #272343; }
+.m15-t-lavender .m15-loc-sub, .m15-t-lavender .m15-card-title, .m15-t-lavender .m15-now-feel, .m15-t-lavender .m15-detail-k, .m15-t-lavender .m15-rain-note, .m15-t-lavender .m15-rain-none, .m15-t-lavender .m15-rain-source, .m15-t-lavender .m15-hour-time, .m15-t-lavender .m15-day-date, .m15-t-lavender .m15-day-wind, .m15-t-lavender .m15-day-min, .m15-t-lavender .m15-legend, .m15-t-lavender .m15-map-hint, .m15-t-lavender .m15-item-sub, .m15-t-lavender .m15-item-icon, .m15-t-lavender .m15-empty, .m15-t-lavender .m15-strip-min, .m15-t-lavender .m15-footer, .m15-t-lavender .m15-message, .m15-t-lavender .m15-chip-sub, .m15-t-lavender .m15-chip-del, .m15-t-lavender .m15-item-del, .m15-t-lavender .m15-conf-detail, .m15-t-lavender .m15-more-btn, .m15-t-lavender .m15-moremenu-icon, .m15-t-lavender .m15-brand-version, .m15-t-lavender .m15-star-btn, .m15-t-lavender .m15-day-hdr-day, .m15-t-lavender .m15-day-hdr-night, .m15-t-lavender .m15-about-version, .m15-t-lavender .m15-news-date, .m15-t-lavender .m15-searching-label, .m15-t-lavender .m15-day-precip-none, .m15-t-lavender .m15-theme-btn, .m15-t-lavender .m15-theme-check { color: #a5a0c4; }
+.m15-t-lavender .m15-brand-name, .m15-t-lavender .m15-card-title-accent, .m15-t-lavender .m15-alert-more, .m15-t-lavender .m15-hour-now, .m15-t-lavender .m15-news-btn, .m15-t-lavender .m15-link-label, .m15-t-lavender .m15-link { color: #b3a1f2; }
+.m15-t-lavender .m15-day-selected { background-color: rgba(179,161,242,0.18); }
+.m15-t-lavender .m15-day-selected:hover, .m15-t-lavender .m15-moremenu-item:hover, .m15-t-lavender .m15-favmenu-item:hover, .m15-t-lavender .m15-news-btn:hover { background-color: rgba(179,161,242,0.24); }
+.m15-t-lavender .m15-hbtn:active, .m15-t-lavender .m15-place-btn { background-color: rgba(179,161,242,0.28); border-color: rgba(179,161,242,0.5); }
+.m15-t-lavender .m15-place-btn:hover { background-color: rgba(179,161,242,0.45); }
+.m15-t-lavender .m15-entry { caret-color: #b3a1f2; selection-background-color: #b3a1f2; }
+.m15-t-lavender .m15-entry:focus { border-color: #b3a1f2; }
+.m15-t-lavender .m15-news-hero { background-gradient-start: rgba(179,161,242,0.2); border-color: rgba(179,161,242,0.35); }
+.m15-t-lavender .m15-more-btn:hover, .m15-t-lavender .m15-more-on, .m15-t-lavender .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-daylight .m15-root { background-gradient-start: #cfe1f2; background-gradient-end: #a6c4e0; }
+.m15-t-daylight .m15-moremenu { background-color: #eaf3fb; }
+.m15-t-daylight .m15-loc-sub, .m15-t-daylight .m15-card-title, .m15-t-daylight .m15-now-feel, .m15-t-daylight .m15-detail-k, .m15-t-daylight .m15-rain-note, .m15-t-daylight .m15-rain-none, .m15-t-daylight .m15-rain-source, .m15-t-daylight .m15-hour-time, .m15-t-daylight .m15-day-date, .m15-t-daylight .m15-day-wind, .m15-t-daylight .m15-day-min, .m15-t-daylight .m15-legend, .m15-t-daylight .m15-map-hint, .m15-t-daylight .m15-item-sub, .m15-t-daylight .m15-item-icon, .m15-t-daylight .m15-empty, .m15-t-daylight .m15-strip-min, .m15-t-daylight .m15-footer, .m15-t-daylight .m15-message, .m15-t-daylight .m15-chip-sub, .m15-t-daylight .m15-chip-del, .m15-t-daylight .m15-item-del, .m15-t-daylight .m15-conf-detail, .m15-t-daylight .m15-more-btn, .m15-t-daylight .m15-moremenu-icon, .m15-t-daylight .m15-brand-version, .m15-t-daylight .m15-star-btn, .m15-t-daylight .m15-day-hdr-day, .m15-t-daylight .m15-day-hdr-night, .m15-t-daylight .m15-about-version, .m15-t-daylight .m15-news-date, .m15-t-daylight .m15-searching-label, .m15-t-daylight .m15-day-precip-none, .m15-t-daylight .m15-theme-btn, .m15-t-daylight .m15-theme-check { color: #34495f; }
+.m15-t-daylight .m15-brand-name, .m15-t-daylight .m15-card-title-accent, .m15-t-daylight .m15-alert-more, .m15-t-daylight .m15-hour-now, .m15-t-daylight .m15-news-btn, .m15-t-daylight .m15-link-label, .m15-t-daylight .m15-link { color: #075a96; }
+.m15-t-daylight .m15-day-selected { background-color: rgba(7,90,150,0.18); }
+.m15-t-daylight .m15-day-selected:hover, .m15-t-daylight .m15-moremenu-item:hover, .m15-t-daylight .m15-favmenu-item:hover, .m15-t-daylight .m15-news-btn:hover { background-color: rgba(7,90,150,0.24); }
+.m15-t-daylight .m15-hbtn:active, .m15-t-daylight .m15-place-btn { background-color: rgba(7,90,150,0.28); border-color: rgba(7,90,150,0.5); }
+.m15-t-daylight .m15-place-btn:hover { background-color: rgba(7,90,150,0.45); }
+.m15-t-daylight .m15-entry { caret-color: #075a96; selection-background-color: #075a96; }
+.m15-t-daylight .m15-entry:focus { border-color: #075a96; }
+.m15-t-daylight .m15-news-hero { background-gradient-start: rgba(7,90,150,0.2); border-color: rgba(7,90,150,0.35); }
+.m15-t-daylight .m15-root { color: #10213a; }
+.m15-t-daylight .m15-loc-name, .m15-t-daylight .m15-alert-title, .m15-t-daylight .m15-now-temp, .m15-t-daylight .m15-now-desc, .m15-t-daylight .m15-rain-summary, .m15-t-daylight .m15-day-max, .m15-t-daylight .m15-place-name, .m15-t-daylight .m15-place-temp, .m15-t-daylight .m15-entry, .m15-t-daylight .m15-item-name, .m15-t-daylight .m15-strip-max, .m15-t-daylight .m15-chip-name, .m15-t-daylight .m15-chip-temp, .m15-t-daylight .m15-about-title, .m15-t-daylight .m15-news-title, .m15-t-daylight .m15-news-version, .m15-t-daylight .m15-news-sub, .m15-t-daylight .m15-detail-v, .m15-t-daylight .m15-day-name, .m15-t-daylight .m15-moremenu-label { color: #10213a; }
+.m15-t-daylight .m15-doc-text, .m15-t-daylight .m15-report-text, .m15-t-daylight .m15-news-text, .m15-t-daylight .m15-alert-when, .m15-t-daylight .m15-strip-day, .m15-t-daylight .m15-hbtn { color: #22374f; }
+.m15-t-daylight .m15-day-precip, .m15-t-daylight .m15-strip-rain, .m15-t-daylight .m15-rain-wet, .m15-t-daylight .m15-news-improved { color: #07508c; }
+.m15-t-daylight .m15-rain-dry, .m15-t-daylight .m15-news-new { color: #125c2f; }
+.m15-t-daylight .m15-day-weekend, .m15-t-daylight .m15-day-wind-strong, .m15-t-daylight .m15-about-author, .m15-t-daylight .m15-news-fixed, .m15-t-daylight .m15-place-hint { color: #853c06; }
+.m15-t-daylight .m15-star-on, .m15-t-daylight .m15-star-btn:hover, .m15-t-daylight .m15-item-star { color: #b06e00; }
+.m15-t-daylight .m15-error { color: #a3221b; }
+.m15-t-daylight .m15-card, .m15-t-daylight .m15-place, .m15-t-daylight .m15-alert-banner { background-color: rgba(255,255,255,0.34); border-color: rgba(255,255,255,0.55); }
+.m15-t-daylight .m15-hbtn, .m15-t-daylight .m15-entry { background-color: rgba(255,255,255,0.5); border-color: rgba(16,33,58,0.16); }
+.m15-t-daylight .m15-hbtn:hover, .m15-t-daylight .m15-alert-banner:hover, .m15-t-daylight .m15-more-btn:hover, .m15-t-daylight .m15-more-on, .m15-t-daylight .m15-day-btn:hover, .m15-t-daylight .m15-item:hover, .m15-t-daylight .m15-theme-btn:hover { background-color: rgba(255,255,255,0.7); color: #10213a; }
+.m15-t-daylight .m15-hbtn-on { background-color: rgba(255,193,60,0.45); border-color: rgba(176,110,0,0.6); }
+.m15-t-daylight .m15-place-btn { background-color: #075a96; color: #ffffff; }
+.m15-t-daylight .m15-place-btn:hover { background-color: #10213a; color: #ffffff; }
+.m15-t-daylight .m15-brand, .m15-t-daylight .m15-moremenu { border-color: rgba(16,33,58,0.18); }
+.m15-t-daylight .m15-favmenu-sep, .m15-t-daylight .m15-news-sep { background-color: rgba(16,33,58,0.14); }
+.m15-t-daylight .m15-link:hover { color: #10213a; }
+.m15-t-daylight .m15-entry { selected-color: #ffffff; }
+.m15-t-daylight .m15-entry StLabel.hint-text { color: #34495f; }
+.m15-t-daylight .m15-card StIcon, .m15-t-daylight .m15-place StIcon, .m15-t-daylight .m15-moremenu StIcon { icon-shadow: 0 1px 2px rgba(16,33,58,0.55); }
+
+.m15-t-paper .m15-root { background-gradient-start: #efeae0; background-gradient-end: #dcd4c4; }
+.m15-t-paper .m15-moremenu { background-color: #faf7f0; }
+.m15-t-paper .m15-loc-sub, .m15-t-paper .m15-card-title, .m15-t-paper .m15-now-feel, .m15-t-paper .m15-detail-k, .m15-t-paper .m15-rain-note, .m15-t-paper .m15-rain-none, .m15-t-paper .m15-rain-source, .m15-t-paper .m15-hour-time, .m15-t-paper .m15-day-date, .m15-t-paper .m15-day-wind, .m15-t-paper .m15-day-min, .m15-t-paper .m15-legend, .m15-t-paper .m15-map-hint, .m15-t-paper .m15-item-sub, .m15-t-paper .m15-item-icon, .m15-t-paper .m15-empty, .m15-t-paper .m15-strip-min, .m15-t-paper .m15-footer, .m15-t-paper .m15-message, .m15-t-paper .m15-chip-sub, .m15-t-paper .m15-chip-del, .m15-t-paper .m15-item-del, .m15-t-paper .m15-conf-detail, .m15-t-paper .m15-more-btn, .m15-t-paper .m15-moremenu-icon, .m15-t-paper .m15-brand-version, .m15-t-paper .m15-star-btn, .m15-t-paper .m15-day-hdr-day, .m15-t-paper .m15-day-hdr-night, .m15-t-paper .m15-about-version, .m15-t-paper .m15-news-date, .m15-t-paper .m15-searching-label, .m15-t-paper .m15-day-precip-none, .m15-t-paper .m15-theme-btn, .m15-t-paper .m15-theme-check { color: #574d3e; }
+.m15-t-paper .m15-brand-name, .m15-t-paper .m15-card-title-accent, .m15-t-paper .m15-alert-more, .m15-t-paper .m15-hour-now, .m15-t-paper .m15-news-btn, .m15-t-paper .m15-link-label, .m15-t-paper .m15-link { color: #86460c; }
+.m15-t-paper .m15-day-selected { background-color: rgba(134,70,12,0.18); }
+.m15-t-paper .m15-day-selected:hover, .m15-t-paper .m15-moremenu-item:hover, .m15-t-paper .m15-favmenu-item:hover, .m15-t-paper .m15-news-btn:hover { background-color: rgba(134,70,12,0.24); }
+.m15-t-paper .m15-hbtn:active, .m15-t-paper .m15-place-btn { background-color: rgba(134,70,12,0.28); border-color: rgba(134,70,12,0.5); }
+.m15-t-paper .m15-place-btn:hover { background-color: rgba(134,70,12,0.45); }
+.m15-t-paper .m15-entry { caret-color: #86460c; selection-background-color: #86460c; }
+.m15-t-paper .m15-entry:focus { border-color: #86460c; }
+.m15-t-paper .m15-news-hero { background-gradient-start: rgba(134,70,12,0.2); border-color: rgba(134,70,12,0.35); }
+.m15-t-paper .m15-root { color: #2a2219; }
+.m15-t-paper .m15-loc-name, .m15-t-paper .m15-alert-title, .m15-t-paper .m15-now-temp, .m15-t-paper .m15-now-desc, .m15-t-paper .m15-rain-summary, .m15-t-paper .m15-day-max, .m15-t-paper .m15-place-name, .m15-t-paper .m15-place-temp, .m15-t-paper .m15-entry, .m15-t-paper .m15-item-name, .m15-t-paper .m15-strip-max, .m15-t-paper .m15-chip-name, .m15-t-paper .m15-chip-temp, .m15-t-paper .m15-about-title, .m15-t-paper .m15-news-title, .m15-t-paper .m15-news-version, .m15-t-paper .m15-news-sub, .m15-t-paper .m15-detail-v, .m15-t-paper .m15-day-name, .m15-t-paper .m15-moremenu-label { color: #2a2219; }
+.m15-t-paper .m15-doc-text, .m15-t-paper .m15-report-text, .m15-t-paper .m15-news-text, .m15-t-paper .m15-alert-when, .m15-t-paper .m15-strip-day, .m15-t-paper .m15-hbtn { color: #40362a; }
+.m15-t-paper .m15-day-precip, .m15-t-paper .m15-strip-rain, .m15-t-paper .m15-rain-wet, .m15-t-paper .m15-news-improved { color: #07508c; }
+.m15-t-paper .m15-rain-dry, .m15-t-paper .m15-news-new { color: #125c2f; }
+.m15-t-paper .m15-day-weekend, .m15-t-paper .m15-day-wind-strong, .m15-t-paper .m15-about-author, .m15-t-paper .m15-news-fixed, .m15-t-paper .m15-place-hint { color: #853c06; }
+.m15-t-paper .m15-star-on, .m15-t-paper .m15-star-btn:hover, .m15-t-paper .m15-item-star { color: #b06e00; }
+.m15-t-paper .m15-error { color: #a3221b; }
+.m15-t-paper .m15-card, .m15-t-paper .m15-place, .m15-t-paper .m15-alert-banner { background-color: rgba(255,255,255,0.34); border-color: rgba(255,255,255,0.55); }
+.m15-t-paper .m15-hbtn, .m15-t-paper .m15-entry { background-color: rgba(255,255,255,0.5); border-color: rgba(42,34,25,0.16); }
+.m15-t-paper .m15-hbtn:hover, .m15-t-paper .m15-alert-banner:hover, .m15-t-paper .m15-more-btn:hover, .m15-t-paper .m15-more-on, .m15-t-paper .m15-day-btn:hover, .m15-t-paper .m15-item:hover, .m15-t-paper .m15-theme-btn:hover { background-color: rgba(255,255,255,0.7); color: #2a2219; }
+.m15-t-paper .m15-hbtn-on { background-color: rgba(255,193,60,0.45); border-color: rgba(176,110,0,0.6); }
+.m15-t-paper .m15-place-btn { background-color: #86460c; color: #ffffff; }
+.m15-t-paper .m15-place-btn:hover { background-color: #2a2219; color: #ffffff; }
+.m15-t-paper .m15-brand, .m15-t-paper .m15-moremenu { border-color: rgba(42,34,25,0.18); }
+.m15-t-paper .m15-favmenu-sep, .m15-t-paper .m15-news-sep { background-color: rgba(42,34,25,0.14); }
+.m15-t-paper .m15-link:hover { color: #2a2219; }
+.m15-t-paper .m15-entry { selected-color: #ffffff; }
+.m15-t-paper .m15-entry StLabel.hint-text { color: #574d3e; }
+.m15-t-paper .m15-card StIcon, .m15-t-paper .m15-place StIcon, .m15-t-paper .m15-moremenu StIcon { icon-shadow: 0 1px 2px rgba(42,34,25,0.55); }

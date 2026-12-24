@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:16+0100\n"
+"POT-Creation-Date: 2026-12-24 13:31+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -83,6 +83,9 @@ msgstr "Atlas Meteo"
 msgid "Aug"
 msgstr "août"
 
+msgid "Aurora"
+msgstr "Aurore"
+
 msgid "Automatic"
 msgstr "Automatique"
 
@@ -112,6 +115,9 @@ msgstr "Beaufort"
 
 msgid "Better display on small screens and on Cinnamon 6.0."
 msgstr "Meilleur affichage sur les petits écrans et sous Cinnamon 6.0."
+
+msgid "Black"
+msgstr "Noir"
 
 msgid "Brighter size slider, easier to spot and to grab."
 msgstr "Curseur de taille plus lumineux, plus facile à voir et à saisir."
@@ -171,6 +177,12 @@ msgstr "Cliquez pour les prévisions de ce point"
 
 msgid "Click the globe to skip the animation."
 msgstr "Cliquez sur le globe pour passer l'animation."
+
+msgid "Colour theme"
+msgstr "Thème de couleurs"
+
+msgid "Colour themes"
+msgstr "Thèmes de couleurs"
 
 msgid "Compact"
 msgstr "Compact"
@@ -234,6 +246,9 @@ msgstr "Données Open-Meteo.com (modèles Météo-France, ECMWF, DWD…)"
 msgid "Day"
 msgstr "Jour"
 
+msgid "Daylight"
+msgstr "Plein jour"
+
 msgid "Dec"
 msgstr "déc."
 
@@ -252,8 +267,18 @@ msgstr "Nom affiché"
 msgid "Drizzle"
 msgstr "Bruine"
 
+msgid "Dusk"
+msgstr "Crépuscule"
+
 msgid "E"
 msgstr "E"
+
+msgid ""
+"Eight colour themes, including two light ones: click the palette next to the "
+"size slider."
+msgstr ""
+"Huit thèmes de couleurs, dont deux clairs : cliquez sur la palette à côté du "
+"curseur de taille."
 
 msgid "English"
 msgstr "English"
@@ -359,6 +384,9 @@ msgstr ""
 "Allemand, espagnol, italien et portugais, en plus de l'anglais et du "
 "français."
 
+msgid "Graphite"
+msgstr "Graphite"
+
 msgid "Gusts"
 msgstr "Rafales"
 
@@ -423,6 +451,9 @@ msgstr "Dernière version"
 
 msgid "Latitude"
 msgstr "Latitude"
+
+msgid "Lavender"
+msgstr "Lavande"
 
 msgid "Light drizzle"
 msgstr "Bruine légère"
@@ -660,6 +691,9 @@ msgstr "Panneau"
 
 msgid "Panel and notifications"
 msgstr "Panneau et alertes"
+
+msgid "Paper"
+msgstr "Papier"
 
 msgid "Partly cloudy"
 msgstr "Partiellement nuageux"

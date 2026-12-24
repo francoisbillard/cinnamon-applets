@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:16+0100\n"
+"POT-Creation-Date: 2026-12-24 13:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -81,6 +81,9 @@ msgstr ""
 msgid "Aug"
 msgstr ""
 
+msgid "Aurora"
+msgstr ""
+
 msgid "Automatic"
 msgstr ""
 
@@ -105,6 +108,9 @@ msgid "Beaufort"
 msgstr ""
 
 msgid "Better display on small screens and on Cinnamon 6.0."
+msgstr ""
+
+msgid "Black"
 msgstr ""
 
 msgid "Brighter size slider, easier to spot and to grab."
@@ -153,6 +159,12 @@ msgid "Click for the forecast at this point"
 msgstr ""
 
 msgid "Click the globe to skip the animation."
+msgstr ""
+
+msgid "Colour theme"
+msgstr ""
+
+msgid "Colour themes"
 msgstr ""
 
 msgid "Compact"
@@ -210,6 +222,9 @@ msgstr ""
 msgid "Day"
 msgstr ""
 
+msgid "Daylight"
+msgstr ""
+
 msgid "Dec"
 msgstr ""
 
@@ -228,7 +243,15 @@ msgstr ""
 msgid "Drizzle"
 msgstr ""
 
+msgid "Dusk"
+msgstr ""
+
 msgid "E"
+msgstr ""
+
+msgid ""
+"Eight colour themes, including two light ones: click the palette next to the "
+"size slider."
 msgstr ""
 
 msgid "English"
@@ -323,6 +346,9 @@ msgid ""
 "German, Spanish, Italian and Portuguese, in addition to English and French."
 msgstr ""
 
+msgid "Graphite"
+msgstr ""
+
 msgid "Gusts"
 msgstr ""
 
@@ -384,6 +410,9 @@ msgid "Latest version"
 msgstr ""
 
 msgid "Latitude"
+msgstr ""
+
+msgid "Lavender"
 msgstr ""
 
 msgid "Light drizzle"
@@ -591,6 +620,9 @@ msgid "Panel"
 msgstr ""
 
 msgid "Panel and notifications"
+msgstr ""
+
+msgid "Paper"
 msgstr ""
 
 msgid "Partly cloudy"
