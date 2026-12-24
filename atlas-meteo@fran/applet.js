@@ -1357,8 +1357,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._removed = true;
         if (!this._ready) { this.settings.finalize(); return; }
         this._session.abort();
-        for (let id of [this._resetIdle, this._focusIdle]) if (id) GLib.source_remove(id);
-        this._resetIdle = this._focusIdle = 0;
+        for (let id of [this._resetIdle, this._focusIdle, this._sizeIdle]) if (id) GLib.source_remove(id);
+        this._resetIdle = this._focusIdle = this._sizeIdle = 0;
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
         this._stopNetwork();
@@ -1375,7 +1375,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _onMenuToggled(open) {
-        if (!open) { this._stopGlobe(); this._favOpen = false; this._moreOpen = false; this._switching = false; return; }
+        if (!open) { this._sizeDrag = 0; this._stopGlobe(); this._favOpen = false; this._moreOpen = false; this._switching = false; return; }
         if (!this._fcTime || Date.now() - this._fcTime > 10 * 60 * 1000) this._refreshForecast();
         if (this._firstOpen) this._page = "map";        // première ouverture : globe et recherche
         this._firstOpen = false;
@@ -1608,8 +1608,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._starBtn.visible = this._refreshBtn.visible = level > 1;
         this._favBtn._label.visible = this._mapBtn._label.visible = level === 3;
         this._sizeBox.visible = this._page === "forecast";
-        this._sizeName.text = [_("Compact"), _("Medium"), _("Full")][level - 1];
-        this._sizeArea.queue_repaint();
+        this._showSize();
         for (let l of this._brandLabels) this._fitLabel(l);
         this._locName.text = this.location_name || "";
         // vues compactes : le nom et le sous-titre ne doivent pas élargir la fenêtre
@@ -1744,17 +1743,29 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             name.opacity = hover ? 255 : 0;
             area.queue_repaint();
         };
-        let pick = ev => {
-            let [ok, x] = area.transform_stage_point(...ev.get_coords());
-            if (ok) this._setLevel(1 + clamp(Math.round((x / area.width) * 3 - 0.5), 0, 2));
-            show();
+        // La vue change au relâchement du bouton : la fenêtre se redimensionne et peut se déplacer, et Cinnamon
+        // ferme un menu quand le bouton est relâché en dehors.
+        this._sizeDrag = 0;
+        let notch = ev => {
+            let [ax] = area.get_transformed_position(), [x] = ev.get_coords();
+            return clamp(1 + Math.floor((x - ax) / area.width * 3), 1, 3);
         };
-        area.connect("repaint", a => this._paintSizeSlider(a, hover));
+        area.connect("repaint", a => this._paintSizeSlider(a, hover || this._sizeDrag));
         area.connect("enter-event", () => { hover = true; show(); return Clutter.EVENT_PROPAGATE; });
-        area.connect("leave-event", () => { hover = false; show(); return Clutter.EVENT_PROPAGATE; });
-        area.connect("button-press-event", (a, ev) => { pick(ev); return Clutter.EVENT_STOP; });
-        area.connect("motion-event", (a, ev) => {
-            if (ev.get_state() & Clutter.ModifierType.BUTTON1_MASK) pick(ev);
+        area.connect("leave-event", () => { hover = false; if (!this._sizeDrag) show(); return Clutter.EVENT_PROPAGATE; });
+        area.connect("button-press-event", (a, ev) => { this._sizeDrag = notch(ev); this._showSize(); return Clutter.EVENT_STOP; });
+        this.menu.actor.connect("captured-event", (a, ev) => {
+            if (!this._sizeDrag) return Clutter.EVENT_PROPAGATE;
+            let type = ev.type();
+            if (type === Clutter.EventType.MOTION) { this._sizeDrag = notch(ev); this._showSize(); }
+            else if (type === Clutter.EventType.BUTTON_RELEASE) {
+                let n = notch(ev);
+                this._sizeDrag = 0;
+                show();
+                if (this._sizeIdle) GLib.source_remove(this._sizeIdle);
+                this._sizeIdle = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._sizeIdle = 0; this._setLevel(n); return GLib.SOURCE_REMOVE; });
+                return Clutter.EVENT_STOP;
+            }
             return Clutter.EVENT_PROPAGATE;
         });
         area.connect("scroll-event", (a, ev) => {
@@ -1770,11 +1781,16 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         foot.add_child(this._sizeBox);
     }
 
+    _showSize() {
+        this._sizeName.text = [_("Compact"), _("Medium"), _("Full")][(this._sizeDrag || this._level()) - 1];
+        this._sizeArea.queue_repaint();
+    }
+
     _paintSizeSlider(area, hover) {
         let cr = area.get_context();
         try {
             let [W, H] = area.get_surface_size(), s = global.ui_scale, y = H / 2, at = i => W * (i + 0.5) / 3;
-            let k = hover ? 1 : 0.55, sel = this._level() - 1;
+            let k = hover ? 1 : 0.55, sel = (this._sizeDrag || this._level()) - 1;
             cr.setLineWidth(2 * s);
             cr.setSourceRGBA(0.56, 0.64, 0.75, 0.45 * k);
             cr.moveTo(at(0), y); cr.lineTo(at(2), y); cr.stroke();
