@@ -1,7 +1,7 @@
 {
     "uuid": "atlas-meteo@fran",
     "name": "Atlas Meteo",
-    "description": "Prévisions météo sur 15 jours, pluie dans l'heure, carte de France interactive et globe animé (Open-Meteo / Météo-France AROME).",
+    "description": "15-day forecast, rain in the next hour, official weather warnings, animated globe and clickable map of France. No API key needed.",
     "version": "1.1.0",
     "max-instances": 3,
     "multiversion": false,

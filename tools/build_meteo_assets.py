@@ -71,7 +71,9 @@ def build_world(path_hi, path_lo):
     for key, path, tol, digits in (("lo", path_lo, 0.0, 2), ("hi", path_hi, 0.025, 2)):
         for feat in json.load(open(path, encoding="utf-8"))["features"]:
             pr, geom = feat["properties"], feat["geometry"]
-            c = out.setdefault(pr["ADM0_A3"], {"code": pr["ADM0_A3"], "name": pr["NAME_FR"] or pr["NAME"], "lo": [], "hi": []})
+            c = out.setdefault(pr["ADM0_A3"], {"code": pr["ADM0_A3"], "name": pr["NAME_FR"] or pr["NAME"],
+                                               **({"en": pr["NAME_EN"]} if pr["NAME_EN"] and pr["NAME_EN"] != pr["NAME_FR"] else {}),
+                                               "lo": [], "hi": []})
             polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
             for poly in polys:
                 ring = simplify([p[:2] for p in poly[0]], tol) if tol else poly[0]
@@ -86,11 +88,12 @@ def build_world(path_hi, path_lo):
 
 
 def build_cities(path):
-    """Villes du monde pour le globe : [nom français, lat, lon, code pays], capitales puis population décroissante."""
+    """Villes du monde pour le globe : [nom français, lat, lon, code pays, nom anglais s'il diffère], capitales puis population décroissante."""
     props = [f["properties"] for f in json.load(open(path, encoding="utf-8"))["features"]]
     props.sort(key=lambda p: (-(p["ADM0CAP"] or 0), -p["POP_MAX"]))
     fix = {"SSD": "SDS"}  # code différent dans la couche des pays
-    rows = [[p["NAME_FR"] or p["NAME"], round(p["LATITUDE"], 3), round(p["LONGITUDE"], 3), fix.get(p["ADM0_A3"], p["ADM0_A3"])] for p in props]
+    rows = [[p["NAME_FR"] or p["NAME"], round(p["LATITUDE"], 3), round(p["LONGITUDE"], 3), fix.get(p["ADM0_A3"], p["ADM0_A3"])]
+            + ([p["NAME_EN"]] if p["NAME_EN"] and p["NAME_FR"] and p["NAME_EN"] != p["NAME_FR"] else []) for p in props]
     # Source : Natural Earth (domaine public)
     dst = os.path.join(APPLET, "worldcities.json")
     with open(dst, "w", encoding="utf-8") as f:

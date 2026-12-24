@@ -4,39 +4,39 @@
         "pages": ["page-general"],
         "page-general": {
             "type": "page",
-            "title": "Général",
+            "title": "General",
             "sections": ["sec-location", "sec-panel", "sec-units", "sec-refresh"]
         },
         "sec-location": {
             "type": "section",
-            "title": "Lieu",
+            "title": "Place",
             "keys": ["location-name", "location-sub", "latitude", "longitude", "location-help", "globe-animation"]
         },
         "sec-panel": {
             "type": "section",
-            "title": "Panneau et alertes",
+            "title": "Panel and notifications",
             "keys": ["hotkey", "show-temp", "show-condition", "symbolic-icon", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
         },
         "sec-units": {
             "type": "section",
-            "title": "Unités",
-            "keys": ["unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"]
+            "title": "Units and language",
+            "keys": ["language", "unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"]
         },
         "sec-refresh": {
             "type": "section",
-            "title": "Actualisation",
+            "title": "Updates",
             "keys": ["refresh-minutes", "nowcast-minutes"]
         }
     },
     "location-name": {
         "type": "entry",
         "default": "Paris",
-        "description": "Nom affiché"
+        "description": "Displayed name"
     },
     "location-sub": {
         "type": "entry",
         "default": "Île-de-France, France",
-        "description": "Sous-titre"
+        "description": "Subtitle"
     },
     "latitude": {
         "type": "spinbutton",
@@ -58,64 +58,74 @@
     },
     "location-help": {
         "type": "label",
-        "description": "Astuce : le plus simple est de choisir le lieu depuis la carte ou la recherche de l'applet."
+        "description": "Tip: the easiest way is to choose the place from the applet's map or search."
     },
     "globe-animation": {
         "type": "switch",
         "default": true,
-        "description": "Animer le globe terrestre à l'ouverture de la carte et au changement de lieu"
+        "description": "Animate the globe when opening the map and changing place"
     },
     "hotkey": {
         "type": "keybinding",
         "default": "::",
-        "description": "Raccourci clavier pour ouvrir l'applet"
+        "description": "Keyboard shortcut to open the applet"
     },
     "show-temp": {
         "type": "switch",
         "default": true,
-        "description": "Afficher la température dans le panneau"
+        "description": "Show the temperature in the panel"
     },
     "show-condition": {
         "type": "switch",
         "default": false,
-        "description": "Afficher le temps en toutes lettres dans le panneau (« Couvert »)"
+        "description": "Show the weather in words in the panel (“Overcast”)"
     },
     "symbolic-icon": {
         "type": "switch",
         "default": false,
-        "description": "Icône monochrome dans le panneau"
+        "description": "Monochrome icon in the panel"
     },
     "show-rain-hint": {
         "type": "switch",
         "default": true,
-        "description": "Indiquer l'arrivée de la pluie dans le panneau (☂ 14h25)"
+        "description": "Show upcoming rain in the panel (☂ 14:25)"
     },
     "rain-notify": {
         "type": "switch",
         "default": true,
-        "description": "Notification quand la pluie arrive dans l'heure"
+        "description": "Notify when rain is coming within the hour"
     },
     "show-alerts": {
         "type": "switch",
         "default": true,
-        "description": "Afficher les alertes météo officielles (Europe, États-Unis)"
+        "description": "Show official weather warnings (Europe, United States)"
     },
     "alert-notify": {
         "type": "switch",
         "default": true,
         "dependency": "show-alerts",
-        "description": "Notification pour une alerte orange ou rouge"
+        "description": "Notify for an orange or red warning"
     },
     "alerts-seen": {
         "type": "generic",
         "default": []
     },
+    "language": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Language",
+        "options": {
+            "Automatic": "auto",
+            "English": "en",
+            "Français": "fr"
+        }
+    },
     "unit-temp": {
         "type": "combobox",
         "default": "auto",
-        "description": "Température",
+        "description": "Temperature",
         "options": {
-            "Automatique": "auto",
+            "Automatic": "auto",
             "Celsius (°C)": "c",
             "Fahrenheit (°F)": "f"
         }
@@ -123,22 +133,22 @@
     "unit-wind": {
         "type": "combobox",
         "default": "auto",
-        "description": "Vent",
+        "description": "Wind",
         "options": {
-            "Automatique": "auto",
+            "Automatic": "auto",
             "km/h": "kmh",
             "mph": "mph",
             "m/s": "ms",
-            "Nœuds": "kn",
+            "Knots": "kn",
             "Beaufort": "bft"
         }
     },
     "unit-pressure": {
         "type": "combobox",
         "default": "auto",
-        "description": "Pression",
+        "description": "Pressure",
         "options": {
-            "Automatique": "auto",
+            "Automatic": "auto",
             "hPa": "hpa",
             "inHg": "inhg",
             "mmHg": "mmhg"
@@ -147,22 +157,22 @@
     "unit-distance": {
         "type": "combobox",
         "default": "auto",
-        "description": "Pluie et distances",
+        "description": "Rain and distances",
         "options": {
-            "Automatique": "auto",
-            "Métrique (mm, km)": "metric",
-            "Britannique (mm, miles)": "uk",
-            "Américain (pouces, miles)": "imperial"
+            "Automatic": "auto",
+            "Metric (mm, km)": "metric",
+            "British (mm, miles)": "uk",
+            "US (inches, miles)": "imperial"
         }
     },
     "clock-format": {
         "type": "combobox",
         "default": "auto",
-        "description": "Format de l'heure",
+        "description": "Time format",
         "options": {
-            "Automatique": "auto",
-            "24 heures": "24",
-            "12 heures (AM/PM)": "12"
+            "Automatic": "auto",
+            "24-hour": "24",
+            "12-hour (AM/PM)": "12"
         }
     },
     "refresh-minutes": {
@@ -172,7 +182,7 @@
         "max": 180,
         "step": 5,
         "units": "min",
-        "description": "Actualisation des prévisions"
+        "description": "Forecast update interval"
     },
     "nowcast-minutes": {
         "type": "spinbutton",
@@ -181,7 +191,7 @@
         "max": 30,
         "step": 1,
         "units": "min",
-        "description": "Actualisation de la pluie dans l'heure"
+        "description": "Rain in the next hour update interval"
     },
     "location-state": {
         "type": "generic",
