@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 11:41+0100\n"
+"POT-Creation-Date: 2026-12-24 12:02+0100\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -147,6 +147,12 @@ msgstr ""
 
 msgid "Confidence {n}/5"
 msgstr "Affidabilità {n}/5"
+
+msgid "Copied ✓"
+msgstr "Copiato ✓"
+
+msgid "Copy the information"
+msgstr "Copia le informazioni"
 
 msgid "Could not get the forecast ({error})."
 msgstr "Impossibile ottenere le previsioni ({error})."
@@ -526,6 +532,9 @@ msgstr "Allerte ufficiali: non disponibili, nuovo tentativo tra poco"
 msgid "Official website ↗"
 msgstr "Sito ufficiale ↗"
 
+msgid "Open on GitHub"
+msgstr "Apri su GitHub"
+
 msgid ""
 "Open-Meteo Ensemble API, ECMWF IFS ENS model (0.25°): 51 scenarios computed "
 "from slightly different starting conditions, over 15 days. The more they "
@@ -579,6 +588,9 @@ msgstr "Português"
 msgid "Pressure"
 msgstr "Pressione"
 
+msgid "Problems already reported"
+msgstr "Problemi già segnalati"
+
 msgid "Rain and distances"
 msgstr "Pioggia e distanze"
 
@@ -596,6 +608,16 @@ msgstr "Allerta rossa"
 
 msgid "Remove “{place}” from favourites"
 msgstr "Rimuovi «{place}» dai preferiti"
+
+msgid "Report a problem"
+msgstr "Segnala un problema"
+
+msgid ""
+"Reports are public. Your places, favourites and searches are not included. "
+"Check that the problem has not already been reported."
+msgstr ""
+"Le segnalazioni sono pubbliche. I tuoi luoghi, preferiti e ricerche non sono "
+"inclusi. Controlla che il problema non sia già stato segnalato."
 
 msgid "S"
 msgstr "S"
@@ -686,6 +708,9 @@ msgstr "Alba"
 msgid "Sunset"
 msgstr "Tramonto"
 
+msgid "Technical information included"
+msgstr "Informazioni tecniche incluse"
+
 msgid "Temperature"
 msgstr "Temperatura"
 
@@ -705,6 +730,15 @@ msgstr ""
 "Le icone Giorno e Notte sono calcolate dalle previsioni orarie, perché il "
 "codice giornaliero della fonte conserva il tempo peggiore delle 24 ore, "
 "notte compresa."
+
+msgid ""
+"The button below opens a pre-filled form on GitHub in your browser. The "
+"applet sends nothing itself: describe the problem, check the text, then "
+"submit it. A GitHub account is needed."
+msgstr ""
+"Il pulsante qui sotto apre nel browser un modulo precompilato su GitHub. "
+"L'applet non invia nulla da sola: descrivi il problema, controlla il testo e "
+"poi invialo. Serve un account GitHub."
 
 msgid "The model returned no data for the coming hour."
 msgstr "Il modello non ha restituito dati per la prossima ora."

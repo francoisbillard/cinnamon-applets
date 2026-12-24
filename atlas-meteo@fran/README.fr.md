@@ -124,6 +124,10 @@ gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon \
 
 Les erreurs sont écrites dans `~/.xsession-errors`.
 
+### Signaler un problème
+
+Le menu ⋮ → *Signaler un problème* ouvre un formulaire GitHub prérempli. L'applet n'envoie rien elle-même et montre d'abord les informations techniques : versions, langue, unités, écran, processeur, erreurs récentes. Les lieux, coordonnées, favoris et recherches en sont retirés.
+
 ### Traductions
 
 L'allemand, l'espagnol, l'italien et le portugais (orthographe brésilienne) ont été rédigés avec Claude et n'ont pas encore été relus par des natifs : les corrections sont bienvenues.

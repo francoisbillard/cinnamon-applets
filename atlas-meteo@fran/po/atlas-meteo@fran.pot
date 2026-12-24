@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 11:41+0100\n"
+"POT-Creation-Date: 2026-12-24 12:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -138,6 +138,12 @@ msgid ""
 msgstr ""
 
 msgid "Confidence {n}/5"
+msgstr ""
+
+msgid "Copied ✓"
+msgstr ""
+
+msgid "Copy the information"
 msgstr ""
 
 msgid "Could not get the forecast ({error})."
@@ -482,6 +488,9 @@ msgstr ""
 msgid "Official website ↗"
 msgstr ""
 
+msgid "Open on GitHub"
+msgstr ""
+
 msgid ""
 "Open-Meteo Ensemble API, ECMWF IFS ENS model (0.25°): 51 scenarios computed "
 "from slightly different starting conditions, over 15 days. The more they "
@@ -528,6 +537,9 @@ msgstr ""
 msgid "Pressure"
 msgstr ""
 
+msgid "Problems already reported"
+msgstr ""
+
 msgid "Rain and distances"
 msgstr ""
 
@@ -544,6 +556,14 @@ msgid "Red warning"
 msgstr ""
 
 msgid "Remove “{place}” from favourites"
+msgstr ""
+
+msgid "Report a problem"
+msgstr ""
+
+msgid ""
+"Reports are public. Your places, favourites and searches are not included. "
+"Check that the problem has not already been reported."
 msgstr ""
 
 msgid "S"
@@ -630,6 +650,9 @@ msgstr ""
 msgid "Sunset"
 msgstr ""
 
+msgid "Technical information included"
+msgstr ""
+
 msgid "Temperature"
 msgstr ""
 
@@ -642,6 +665,12 @@ msgid ""
 "The Day and Night icons are computed from the hourly forecast, because the "
 "daily code provided by the source keeps the worst weather of the 24 hours, "
 "night included."
+msgstr ""
+
+msgid ""
+"The button below opens a pre-filled form on GitHub in your browser. The "
+"applet sends nothing itself: describe the problem, check the text, then "
+"submit it. A GitHub account is needed."
 msgstr ""
 
 msgid "The model returned no data for the coming hour."

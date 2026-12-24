@@ -62,6 +62,10 @@ All free, without an API key:
 The coordinates of the places shown and the text of your searches are sent to these services, nothing else.
 Forecasts and warnings are for information only: in case of danger, follow the instructions of the authorities.
 
+## Reporting a problem
+
+Menu ⋮ → *Report a problem* opens a pre-filled GitHub form. The applet sends nothing itself, and shows the technical information first: versions, language, units, screen, processor, recent errors. Places, coordinates, favourites and searches are removed.
+
 ## Translations
 
 English and French are maintained by the author. German, Italian, Portuguese (Brazilian spelling) and Spanish were written with Claude and have not been proofread by native speakers yet: corrections are welcome.

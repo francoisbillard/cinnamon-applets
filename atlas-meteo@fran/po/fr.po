@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 11:34+0100\n"
+"POT-Creation-Date: 2026-12-24 12:02+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -148,6 +148,12 @@ msgstr ""
 
 msgid "Confidence {n}/5"
 msgstr "Confiance {n}/5"
+
+msgid "Copied ✓"
+msgstr "Copié ✓"
+
+msgid "Copy the information"
+msgstr "Copier les informations"
 
 msgid "Could not get the forecast ({error})."
 msgstr "Impossible de récupérer les prévisions ({error})."
@@ -527,6 +533,9 @@ msgstr "Alertes officielles : non disponible, nouvel essai dans un instant"
 msgid "Official website ↗"
 msgstr "Site officiel ↗"
 
+msgid "Open on GitHub"
+msgstr "Ouvrir sur GitHub"
+
 msgid ""
 "Open-Meteo Ensemble API, ECMWF IFS ENS model (0.25°): 51 scenarios computed "
 "from slightly different starting conditions, over 15 days. The more they "
@@ -581,6 +590,9 @@ msgstr "Português"
 msgid "Pressure"
 msgstr "Pression"
 
+msgid "Problems already reported"
+msgstr "Problèmes déjà signalés"
+
 msgid "Rain and distances"
 msgstr "Pluie et distances"
 
@@ -598,6 +610,16 @@ msgstr "Alerte rouge"
 
 msgid "Remove “{place}” from favourites"
 msgstr "Retirer « {place} » des favoris"
+
+msgid "Report a problem"
+msgstr "Signaler un problème"
+
+msgid ""
+"Reports are public. Your places, favourites and searches are not included. "
+"Check that the problem has not already been reported."
+msgstr ""
+"Les signalements sont publics. Vos lieux, favoris et recherches n'y figurent "
+"pas. Vérifiez que le problème n'a pas déjà été signalé."
 
 msgid "S"
 msgstr "S"
@@ -687,6 +709,9 @@ msgstr "Lever"
 msgid "Sunset"
 msgstr "Coucher"
 
+msgid "Technical information included"
+msgstr "Informations techniques jointes"
+
 msgid "Temperature"
 msgstr "Température"
 
@@ -706,6 +731,15 @@ msgstr ""
 "Les icônes Jour et Nuit sont calculées à partir des prévisions heure par "
 "heure, car le code journalier fourni par la source retient le pire temps des "
 "24 h, nuit comprise."
+
+msgid ""
+"The button below opens a pre-filled form on GitHub in your browser. The "
+"applet sends nothing itself: describe the problem, check the text, then "
+"submit it. A GitHub account is needed."
+msgstr ""
+"Le bouton ci-dessous ouvre un formulaire prérempli sur GitHub, dans votre "
+"navigateur. L'applet n'envoie rien elle-même : décrivez le problème, relisez "
+"le texte, puis validez. Un compte GitHub est nécessaire."
 
 msgid "The model returned no data for the coming hour."
 msgstr "Le modèle n'a pas renvoyé de données pour l'heure qui vient."

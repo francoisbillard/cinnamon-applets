@@ -22,10 +22,11 @@ const { Units } = require("./units.js");
 const MetNo = require("./metno.js");
 const Http = require("./http.js");
 const I18n = require("./i18n.js");
+const Report = require("./report.js");
 const { _, N_ } = I18n;
 
 const UUID = "atlas-meteo@fran";
-const UA = "Cinnamon-Atlas-Meteo/1.2";
+const UA = "Cinnamon-Atlas-Meteo/1.4";
 
 /* ======================================================================== */
 /*  Référentiels                                                             */
@@ -105,6 +106,15 @@ const BOUNDS = { lonMin: -5.3, lonMax: 9.7, latMin: 41.2, latMax: 51.2 };
 /* ======================================================================== */
 
 // Pays du globe : « name » en français, « en » s'il diffère en anglais
+// Journal de Cinnamon, et mémoire des dernières erreurs (sans donnée de lieu) pour « Signaler un problème »
+const instances = new Set();
+function logErr(text) {
+    global.logError(UUID + ": " + text);
+    let hide = [];
+    for (let a of instances) hide.push(...a._privateTexts());
+    Report.remember(Report.clean(text, hide), Date.now());
+}
+
 function localName(c) {
     return I18n.language() === "fr" ? c.name : placeNames().countries[c.code] || c.en || c.name;
 }
@@ -119,7 +129,7 @@ function placeNames() {
         try {
             if (GLib.file_test(file, GLib.FileTest.EXISTS))
                 _names.data = JSON.parse(new TextDecoder().decode(GLib.file_get_contents(file)[1]));
-        } catch (e) { global.logError(UUID + ": " + file + " " + e); }
+        } catch (e) { logErr(file + " " + e); }
     }
     return _names.data;
 }
@@ -673,6 +683,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
         this.settings = new Settings.AppletSettings(this, UUID, instanceId);
         appletDir = this._dir;
+        instances.add(this);
         this.settings.bind("language", "language", () => this._applyLanguage(true));
         this._applyLanguage(false);
         for (let k of ["location-name", "location-sub", "latitude", "longitude", "favorites", "location-state"])
@@ -709,7 +720,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let [, bytes] = GLib.file_get_contents(this._dir + "/francemap.json");
             this._regions = JSON.parse(new TextDecoder().decode(bytes));
         } catch (e) {
-            global.logError(UUID + ": carte introuvable " + e);
+            logErr("carte introuvable " + e);
             this._regions = [];
         }
 
@@ -777,7 +788,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this.location_sub = r ? g.world[r.country].name : "";
             this.latitude = Math.round(loc.lat * 10000) / 10000;
             this.longitude = Math.round(loc.lon * 10000) / 10000;
-        } catch (e) { global.logError(UUID + ": lieu de départ " + e); }
+        } catch (e) { logErr("lieu de départ " + e); }
         this._settingLocation = false;
     }
 
@@ -878,7 +889,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._outcome("fc", true);
         } catch (e) {
             if (key !== this._locKey()) return;
-            global.logError(UUID + ": prévisions " + e);
+            logErr("prévisions " + e);
             this._outcome("fc", false, () => this._refreshForecast());
             let mine = this._fc && this._fcKey === key;
             if (!mine || Date.now() - this._fcTime > 45 * 60000) {
@@ -938,7 +949,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (!this._nc.slots.length && !this._nc.unavailable) this._nc = none(_("The model returned no data for the coming hour."));
         } catch (e) {
             if (key !== this._locKey()) return;
-            global.logError(UUID + ": pluie dans l'heure " + e);
+            logErr("pluie dans l'heure " + e);
             this._outcome("nc", false, () => this._refreshNowcast());
             this._nc = none(_("Service temporarily unreachable. Retrying automatically in a moment."));
         }
@@ -959,7 +970,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._citiesTime = Date.now();
             if (this._page === "map") this._renderMapBadges();
             if (this._mapArea) this._mapArea.queue_repaint();
-        } catch (e) { global.logError(UUID + ": villes " + e); }
+        } catch (e) { logErr("villes " + e); }
     }
 
     /* Indice de confiance : dispersion des 51 scénarios de l'ensemble ECMWF (IFS 0,25°).
@@ -973,7 +984,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let off = this._fcKey === key && this._offset !== undefined ? this._offset : guessOffset(lat, lon);
             return MetNo.convert(await this._getJSON(MetNo.url(lat, lon)), lat, lon, off, Date.now() / 1000);
         } catch (e) {
-            global.logError(UUID + ": secours MET Norway " + e);
+            logErr("secours MET Norway " + e);
             return null;
         }
     }
@@ -990,7 +1001,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._outcome("ens", true);
         } catch (e) {
             if (key !== this._locKey()) return;
-            global.logError(UUID + ": ensemble " + e);
+            logErr("ensemble " + e);
             this._outcome("ens", false, () => this._refreshEnsemble());
             this._ens = null;
         }
@@ -1058,7 +1069,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._maybeNotifyAlerts();
         } catch (e) {
             if (key !== this._locKey()) return;
-            global.logError(UUID + ": alertes " + e);
+            logErr("alertes " + e);
             this._outcome("al", false, () => this._refreshAlerts());
             // une alerte déjà connue reste affichée jusqu'à son terme
             if (!Array.isArray(this._alerts) || !this._alerts.length) this._alerts = "error";
@@ -1085,7 +1096,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         try {
             Main.notify("⚠ " + this.location_name + " – " + _(ALERT_LEVELS[a.level].name),
                 fresh.map(f => f.title + " (" + this._alertPeriod(f) + ")").join("\n"));
-        } catch (e) { global.logError(e); }
+        } catch (e) { logErr("" + e + "\n" + e.stack); }
     }
 
     _alertPeriod(a) {
@@ -1288,7 +1299,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         if (nc.startAt > nc.now + 3600) return;
         if (Date.now() - this._lastRainNotify < 90 * 60 * 1000) return;
         this._lastRainNotify = Date.now();
-        try { Main.notify("☂ " + this.location_name, nc.summary); } catch (e) { global.logError(e); }
+        try { Main.notify("☂ " + this.location_name, nc.summary); } catch (e) { logErr("" + e + "\n" + e.stack); }
     }
 
     /* ---------------------------------------------------------------- panneau */
@@ -1342,6 +1353,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     on_applet_removed_from_panel() {
+        instances.delete(this);
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
         this._stopNetwork();
@@ -1561,10 +1573,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             else if (this._page === "about") this._renderAboutPage();
             else if (this._page === "doc") this._renderDocPage();
             else if (this._page === "alerts") this._renderAlertsPage();
+            else if (this._page === "report") this._renderReportPage();
             else this._renderForecastPage();
             this._fitScreen();
         } catch (e) {
-            global.logError(UUID + ": rendu " + e + "\n" + e.stack);
+            logErr("rendu " + e + "\n" + e.stack);
         }
     }
 
@@ -1833,7 +1846,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 drawText(cr, _("Waiting for data…"), (L + R) / 2, (T + B) / 2 - 8, "Sans 9", [0.56, 0.64, 0.75, 1], "center");
             }
         } catch (e) {
-            global.logError(UUID + ": graphe pluie " + e);
+            logErr("graphe pluie " + e);
         }
         cr.$dispose();
     }
@@ -1963,7 +1976,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 drawText(cr, U.t(temps[k]) + "°", p[0], p[1] - 17, "Sans Bold 8.5", [1, 1, 1, 0.95], "center");
             });
         } catch (e) {
-            global.logError(UUID + ": graphe horaire " + e);
+            logErr("graphe horaire " + e);
         }
         cr.$dispose();
     }
@@ -2110,7 +2123,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                         cr.arc(xn, H / 2, 3, 0, 2 * Math.PI); cr.fill();
                     }
                 }
-            } catch (e) { global.logError(e); }
+            } catch (e) { logErr("" + e + "\n" + e.stack); }
             cr.$dispose();
         });
         row.add_child(bar);
@@ -2156,7 +2169,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                     roundedRect(cr, x, y, 4, h, 1.2);
                     cr.fill();
                 }
-            } catch (e) { global.logError(e); }
+            } catch (e) { logErr("" + e + "\n" + e.stack); }
             cr.$dispose();
         });
         return area;
@@ -2184,11 +2197,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         };
         item("help-about-symbolic", _("About"), () => { this._page = "about"; this._render(); });
         item("help-contents-symbolic", _("Data sources & help"), () => { this._page = "doc"; this._render(); });
+        item("dialog-warning-symbolic", _("Report a problem"), () => { this._page = "report"; this._render(); });
         item("preferences-system-symbolic", _("Applet settings"), () => { this.menu.close(false); this.configureApplet(); });
     }
 
     _openURL(url) {
-        try { Gio.AppInfo.launch_default_for_uri(url, null); } catch (e) { global.logError(UUID + ": " + e); }
+        try { Gio.AppInfo.launch_default_for_uri(url, null); } catch (e) { logErr(String(e)); }
         this.menu.close(false);
     }
 
@@ -2251,6 +2265,58 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         cols.add_child(c1);
         cols.add_child(c2);
         wrap.add_child(cols);
+        this._body.add_child(wrap);
+    }
+
+    // Textes à ne jamais faire figurer dans un signalement
+    _privateTexts() {
+        let out = [this.location_name, this.location_sub];
+        for (let f of this._favList()) out.push(f.name, f.sub);
+        try { if (this._entry) out.push(this._entry.get_text()); } catch (e) { }
+        for (let t of out.slice()) if (t) out.push(...String(t).split(/\s*[,·]\s*/));
+        return out.filter(t => t);
+    }
+
+    _reportDetails() {
+        let m = Main.layoutManager.findMonitorForActor(this.actor), on = v => v ? "on" : "off";
+        return Report.details([
+            ["Atlas Meteo", this._meta.version],
+            ["Cinnamon", imports.misc.config.PACKAGE_VERSION + " (" + (GLib.getenv("XDG_SESSION_TYPE") || "?") + ")"],
+            ["Language", I18n.language() + (this.language === "auto" ? " (automatic)" : "")],
+            ["Units", [U.temp, U.wind, U.pressure, U.distance, U.h24 ? "24h" : "12h"].join(", ")],
+            ["Screen", m.width + "x" + m.height + ", scale " + global.ui_scale],
+            ["Weather source", !this._fc ? "none" : this._fc.source === "metno" ? "MET Norway (backup)" : "Open-Meteo"],
+            ["Globe animation", on(this.globe_animation) + (this._globeMs ? ", " + Math.round(this._globeMs) + " ms per frame" : "")],
+        ], this._privateTexts(), Date.now());
+    }
+
+    _renderReportPage() {
+        let text = this._reportDetails();
+        let wrap = new St.BoxLayout({ vertical: true, style: "width: 760px; spacing: 12px;" });
+        let card = this._card(_("Report a problem"), true);
+        for (let t of [
+            _("The button below opens a pre-filled form on GitHub in your browser. The applet sends nothing itself: describe the problem, check the text, then submit it. A GitHub account is needed."),
+            _("Reports are public. Your places, favourites and searches are not included. Check that the problem has not already been reported."),
+        ]) card.add_child(this._para(t));
+        wrap.add_child(card);
+
+        let box = this._card(_("Technical information included"));
+        box.add_child(this._para(text, "m15-report-text"));
+        wrap.add_child(box);
+
+        let row = new St.BoxLayout({ style: "spacing: 10px;" });
+        let button = (name, cb) => {
+            let b = new St.Button({ label: name, style_class: "m15-place-btn", style: "padding-left: 18px; padding-right: 18px;", track_hover: true });
+            b.connect("clicked", () => cb(b));
+            row.add_child(b);
+        };
+        button(_("Open on GitHub"), () => this._openURL(Report.issueUrl(text)));
+        button(_("Copy the information"), b => {
+            St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);
+            b.label = _("Copied ✓");
+        });
+        button(_("Problems already reported"), () => this._openURL(Report.ISSUES));
+        wrap.add_child(row);
         this._body.add_child(wrap);
     }
 
@@ -2414,7 +2480,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         try {
             let [, bytes] = GLib.file_get_contents(this._dir + "/worldmap.json");
             this._globe = new Globe(JSON.parse(new TextDecoder().decode(bytes)), this._regions, MAP_W, MAP_H);
-        } catch (e) { global.logError(UUID + ": globe " + e); }
+        } catch (e) { logErr("globe " + e); }
         return this._globe;
     }
 
@@ -2536,7 +2602,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 this._arrive(d);
             } catch (e) {
                 this._globeTimer = 0;
-                global.logError(UUID + ": animation du globe " + e);
+                logErr("animation du globe " + e);
             }
             return GLib.SOURCE_REMOVE;
         });
@@ -2563,7 +2629,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _paintGlobe(area) {
-        let cr = area.get_context();
+        let cr = area.get_context(), t0 = GLib.get_monotonic_time();
         try {
             let f = this._flight, d = this._globeDest;
             let tags = f && f.near && f.u > 0.22 && f.u < 0.8;      // noms des deux villes pendant le tracé
@@ -2574,7 +2640,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 name: tags || (!d.france && f && f.u > 0.8) ? this.location_name : null,
             });
             if (!f) paintLeads(cr, this._globeLeads);
-        } catch (e) { global.logError(UUID + ": globe " + e); }
+            else {                                                  // temps moyen de dessin, pour les signalements
+                let ms = (GLib.get_monotonic_time() - t0) / 1000;
+                this._globeMs = this._globeMs ? this._globeMs * 0.9 + ms * 0.1 : ms;
+            }
+        } catch (e) { logErr("globe " + e); }
         cr.$dispose();
     }
 
@@ -2708,7 +2778,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             drawText(cr, U.t(35) + "°", lx + lw, ly - 14, "Sans 7.5", [0.7, 0.78, 0.88, 1], "right");
             drawText(cr, _("Current temperature"), lx + lw / 2, ly - 14, "Sans 7.5", [0.7, 0.78, 0.88, 1], "center");
         } catch (e) {
-            global.logError(UUID + ": carte " + e);
+            logErr("carte " + e);
         }
         cr.$dispose();
     }
@@ -2876,7 +2946,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (this._globeDest && this._page === "map" && this._viewKey(this._globeDest) === key) this._renderGlobeBadges();
         } catch (e) {
             delete all[key];
-            global.logError(UUID + ": villes du globe " + e);
+            logErr("villes du globe " + e);
         }
     }
 
@@ -2905,7 +2975,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 if (c.departement) parts.push(c.departement.nom);
                 sub = parts.join(" · ");
             }
-        } catch (e) { global.logError(UUID + ": géocodage inverse " + e); }
+        } catch (e) { logErr("géocodage inverse " + e); }
         this._mapBusy = false;
         if (!name) {
             name = "Point " + lat.toFixed(2) + "° N, " + Math.abs(lon).toFixed(2) + "° " + (lon >= 0 ? _("E") : _("W"));
@@ -2962,7 +3032,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 // villes françaises en premier
                 results.sort((a, b) => (b.cc === "FR") - (a.cc === "FR"));
             }
-        } catch (e) { global.logError(UUID + ": recherche " + e); }
+        } catch (e) { logErr("recherche " + e); }
         if (seq !== this._searchSeq || !this._results || this._page !== "map") return;
         this._searchResults = results;
         this._results.destroy_all_children();
@@ -3028,7 +3098,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._favWxKey = key;
             this._favWxTime = Date.now();
             if (this._favOpen) this._renderFavPanel();
-        } catch (e) { global.logError(UUID + ": météo des favoris " + e); }
+        } catch (e) { logErr("météo des favoris " + e); }
     }
 
     _renderFavPanel() {

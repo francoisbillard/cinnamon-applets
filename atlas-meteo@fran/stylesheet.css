@@ -248,6 +248,7 @@
 .m15-about-title { font-size: 26px; font-weight: bold; color: #ffffff; }
 .m15-about-version { font-size: 12px; color: #8fa3bf; }
 .m15-about-desc { font-size: 13px; }
+.m15-report-text { font-family: monospace; font-size: 11px; color: #c3d0e2; }
 .m15-link { color: #4fc3f7; font-size: 12px; padding: 2px 0; }
 .m15-link:hover { color: #9be0ff; text-decoration: underline; }
 
