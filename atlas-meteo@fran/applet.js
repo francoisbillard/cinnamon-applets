@@ -1430,6 +1430,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._hideTip();
         for (let id of [this._resetIdle, this._focusIdle, this._sizeIdle]) if (id) GLib.source_remove(id);
         this._resetIdle = this._focusIdle = this._sizeIdle = 0;
+        if (this._badgeTimer) GLib.source_remove(this._badgeTimer);
+        this._badgeTimer = 0;
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
         this._stopNetwork();
@@ -3258,7 +3260,19 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let btn = new St.Button({ child: box, style_class: "m15-badge", track_hover: true });
         if (active) btn.add_style_class_name("m15-badge-active");
         if (cur) this._addTip(btn, wmoInfo(cur.weather_code, cur.is_day).desc);
+        btn.connect("notify::hover", () => { if (btn.hover) this._checkBadgeHover(); });
         return btn;
+    }
+
+    // Une étiquette qui se déplace sous la souris immobile (la fenêtre change de taille) ne reçoit pas de sortie et
+    // resterait surlignée : l'état est revérifié une fois la fenêtre en place.
+    _checkBadgeHover() {
+        if (this._badgeTimer) return;
+        this._badgeTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 150, () => {
+            this._badgeTimer = 0;
+            for (let b of (this._badges || []).concat(this._globeBadges || [])) if (b.hover) b.sync_hover();
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     // Place une étiquette au plus près de (x, y) sans toucher les zones de taken ([x, y, l, h]).

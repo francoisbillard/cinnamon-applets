@@ -51,7 +51,7 @@ class Units {
 
     // précipitations : nombre seul, puis unité
     r(mm) {
-        if (this.distance === "imperial") return this._dec(mm / 25.4, mm < 254 ? 2 : 1);
+        if (this.distance === "imperial") return mm > 0 && mm < 0.127 ? "<" + this._dec(0.01, 2) : this._dec(mm / 25.4, mm < 254 ? 2 : 1);     // jamais « 0.00 » s'il pleut
         return mm < 10 ? this._dec(mm, 1) : String(Math.round(mm));
     }
     get rUnit() { return this.distance === "imperial" ? "in" : "mm"; }
