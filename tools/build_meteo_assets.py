@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Génère les ressources de l'applet : données de la carte de France et icônes météo SVG.
 
-Usage (depuis la racine du dépôt) : python3 tools/build_meteo_assets.py <regions.geojson>
+Usage (depuis la racine du dépôt) :
+  python3 tools/build_meteo_assets.py [<regions.geojson> [<ne_50m_admin_0_countries.geojson> <ne_110m_admin_0_countries.geojson> [<ne_10m_populated_places.geojson>]]]
 """
 import json
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APPLET = os.path.join(ROOT, "meteo15@fran")
+APPLET = os.path.join(ROOT, "atlas-meteo@fran")
 
 
 # --------------------------------------------------------------------------- carte
@@ -34,6 +35,66 @@ def build_map(geojson_path):
     with open(out, "w", encoding="utf-8") as f:
         json.dump(regions, f, ensure_ascii=False, separators=(",", ":"))
     print("carte :", out, os.path.getsize(out), "octets")
+
+
+# --------------------------------------------------------------------------- globe
+def simplify(pts, tol):
+    """Douglas-Peucker itératif sur un contour fermé."""
+    if len(pts) < 5:
+        return pts
+    keep = [False] * len(pts)
+    mid = max(range(len(pts)), key=lambda i: (pts[i][0] - pts[0][0]) ** 2 + (pts[i][1] - pts[0][1]) ** 2)
+    keep[0] = keep[mid] = keep[-1] = True
+    stack = [(0, mid), (mid, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = pts[a], pts[b]
+        dx, dy = bx - ax, by - ay
+        l2 = dx * dx + dy * dy
+        best, k = 0, -1
+        for i in range(a + 1, b):
+            px, py = pts[i][0] - ax, pts[i][1] - ay
+            t = max(0, min(1, (px * dx + py * dy) / l2)) if l2 else 0
+            d = (px - t * dx) ** 2 + (py - t * dy) ** 2
+            if d > best:
+                best, k = d, i
+        if best > tol * tol:
+            keep[k] = True
+            stack += [(a, k), (k, b)]
+    return [p for p, ok in zip(pts, keep) if ok]
+
+
+def build_world(path_hi, path_lo):
+    """Pays du monde pour le globe : contours fins (hi, 1:50m) et grossiers (lo, 1:110m)."""
+    out = {}
+    for key, path, tol, digits in (("lo", path_lo, 0.0, 2), ("hi", path_hi, 0.025, 2)):
+        for feat in json.load(open(path, encoding="utf-8"))["features"]:
+            pr, geom = feat["properties"], feat["geometry"]
+            c = out.setdefault(pr["ADM0_A3"], {"code": pr["ADM0_A3"], "name": pr["NAME_FR"] or pr["NAME"], "lo": [], "hi": []})
+            polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+            for poly in polys:
+                ring = simplify([p[:2] for p in poly[0]], tol) if tol else poly[0]
+                if len(ring) >= 4:
+                    c[key].append([round(v, digits) for p in ring[:-1] for v in p[:2]])
+    # Source : Natural Earth (domaine public)
+    dst = os.path.join(APPLET, "worldmap.json")
+    with open(dst, "w", encoding="utf-8") as f:
+        json.dump(list(out.values()), f, ensure_ascii=False, separators=(",", ":"))
+    n = {k: sum(len(r) // 2 for c in out.values() for r in c[k]) for k in ("lo", "hi")}
+    print("globe :", dst, os.path.getsize(dst), "octets,", n, "points")
+
+
+def build_cities(path):
+    """Villes du monde pour le globe : [nom français, lat, lon, code pays], capitales puis population décroissante."""
+    props = [f["properties"] for f in json.load(open(path, encoding="utf-8"))["features"]]
+    props.sort(key=lambda p: (-(p["ADM0CAP"] or 0), -p["POP_MAX"]))
+    fix = {"SSD": "SDS"}  # code différent dans la couche des pays
+    rows = [[p["NAME_FR"] or p["NAME"], round(p["LATITUDE"], 3), round(p["LONGITUDE"], 3), fix.get(p["ADM0_A3"], p["ADM0_A3"])] for p in props]
+    # Source : Natural Earth (domaine public)
+    dst = os.path.join(APPLET, "worldcities.json")
+    with open(dst, "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
+    print("villes :", dst, os.path.getsize(dst), "octets,", len(rows), "villes")
 
 
 # --------------------------------------------------------------------------- icônes
@@ -183,7 +244,72 @@ def build_icons():
     print("icônes :", len(ICONS), "dans", d)
 
 
+# --------------------------------------------------------------------------- logo
+def globe_path(cx, cy, r, lon0, lat0):
+    """Continents en projection orthographique, d'après worldmap.json (contours grossiers)."""
+    import math
+    l0, p0 = math.radians(lon0), math.radians(lat0)
+    out = []
+    for c in json.load(open(os.path.join(APPLET, "worldmap.json"), encoding="utf-8")):
+        for ring in c["lo"]:
+            pts, seen = [], False
+            for i in range(0, len(ring), 2):
+                la, p = math.radians(ring[i]) - l0, math.radians(ring[i + 1])
+                x = math.cos(p) * math.sin(la)
+                y = math.cos(p0) * math.sin(p) - math.sin(p0) * math.cos(p) * math.cos(la)
+                if math.sin(p0) * math.sin(p) + math.cos(p0) * math.cos(p) * math.cos(la) < 0:
+                    h = math.hypot(x, y) or 1  # face cachée : ramenée sur le bord du disque
+                    x, y = x / h, y / h
+                else:
+                    seen = True
+                q = (cx + r * x, cy - r * y)
+                if not pts or math.hypot(q[0] - pts[-1][0], q[1] - pts[-1][1]) > 0.7:
+                    pts.append(q)
+            if seen and len(pts) > 2:
+                out.append("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in pts) + "Z")
+    return "".join(out)
+
+
+def build_logo():
+    """Logo « Soleil, Terre et nuage » : icons/logo.svg, et icon.png pour la liste des applets de Cinnamon."""
+    import math
+    rays = ""
+    for i in range(12):
+        a = math.pi * i / 6 + 0.13
+        rays += (f'<line x1="{168 + 58 * math.cos(a):.1f}" y1="{82 + 58 * math.sin(a):.1f}" '
+                 f'x2="{168 + 78 * math.cos(a):.1f}" y2="{82 + 78 * math.sin(a):.1f}"/>')
+    land = globe_path(112, 142, 84, 12, 30)
+    body = f"""<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<radialGradient id="sun" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff0a0"/><stop offset=".55" stop-color="#ffc531"/><stop offset="1" stop-color="#ff961f"/></radialGradient>
+<radialGradient id="sea" cx=".65" cy=".3" r=".85"><stop offset="0" stop-color="#58b7f2"/><stop offset=".6" stop-color="#1f74c4"/><stop offset="1" stop-color="#0d3a78"/></radialGradient>
+<linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfdcea"/></linearGradient>
+</defs>
+<g transform="translate(-9 8)">
+<g stroke="#ffb02e" stroke-width="10" stroke-linecap="round">{rays}</g>
+<circle cx="168" cy="82" r="48" fill="url(#sun)"/>
+<circle cx="112" cy="142" r="84" fill="url(#sea)"/>
+<path d="{land}" fill="#7fd08a"/>
+<path d="M118 232H206A30 30 0 0 0 210 172A42 42 0 0 0 130 162A35 35 0 0 0 118 232Z" fill="url(#cloud)" stroke="#12305c" stroke-width="7" stroke-linejoin="round"/>
+</g>
+</svg>
+"""
+    dst = os.path.join(APPLET, "icons", "logo.svg")
+    with open(dst, "w", encoding="utf-8") as f:
+        f.write(body)
+    import gi
+    gi.require_version("GdkPixbuf", "2.0")
+    from gi.repository import GdkPixbuf
+    GdkPixbuf.Pixbuf.new_from_file_at_size(dst, 128, 128).savev(os.path.join(APPLET, "icon.png"), "png", [], [])
+    print("logo :", dst, os.path.getsize(dst), "octets, et icon.png")
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         build_map(sys.argv[1])
+    if len(sys.argv) > 3:
+        build_world(sys.argv[2], sys.argv[3])
+    if len(sys.argv) > 4:
+        build_cities(sys.argv[4])
     build_icons()
+    build_logo()

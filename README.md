@@ -5,7 +5,7 @@ Three applets for the **Cinnamon** desktop (Linux Mint), by François Billard.
 | | Applet | What it does |
 |---|---|---|
 | 🟩 | [**Jello**](jello@fran/) | A wobbly jelly cube in your panel. Grab it, throw it, shake it, flip its glass box: gravity always wins. A tribute to the SGI/IRIX jelly cube demo. |
-| 🌦️ | [**Météo 15 jours**](meteo15@fran/) | Weather for France: 15-day forecast, rain in the next hour, and a clickable map of France. Interface in French. |
+| 🌦️ | [**Atlas Meteo**](atlas-meteo@fran/) | 15-day weather on an animated globe: forecasts worldwide, rain in the next hour, and a clickable map of France. Interface in French. |
 | 📈 | [**Bourse**](bourse@fran/) | Stock prices in your panel, from ISIN codes or Yahoo tickers. Interface in French. |
 
 Each applet is a folder named after its UUID. That folder is the applet itself: it is what gets installed. Open it to see a screenshot, the full feature list and the settings.
@@ -22,7 +22,7 @@ mkdir -p ~/.local/share/cinnamon/applets
 cp -r cinnamon-applets/jello@fran ~/.local/share/cinnamon/applets/
 ```
 
-Without git, in a single command (replace `jello@fran` with `meteo15@fran` or `bourse@fran`):
+Without git, in a single command (replace `jello@fran` with `atlas-meteo@fran` or `bourse@fran`):
 
 ```bash
 APPLET=jello@fran; mkdir -p ~/.local/share/cinnamon/applets && \
@@ -42,9 +42,9 @@ Linux Mint, or any distribution running Cinnamon. The applets are developed and 
 ```
 bourse@fran/      Bourse applet
 jello@fran/       Jello applet
-meteo15@fran/     Météo 15 jours applet
+atlas-meteo@fran/ Atlas Meteo applet
 tools/            build_meteo_assets.py: regenerates the map of France and the weather icons
-                  of meteo15@fran (not needed to use the applet)
+                  of atlas-meteo@fran (not needed to use the applet)
 ```
 
 ## Credits

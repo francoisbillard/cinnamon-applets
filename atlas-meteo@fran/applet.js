@@ -1,5 +1,5 @@
 /*
- * Météo 15 jours — applet Cinnamon
+ * Atlas Meteo — applet Cinnamon
  *  - prévisions 15 jours + heure par heure (Open-Meteo, meilleur modèle disponible)
  *  - pluie dans l'heure au quart d'heure (Open-Meteo, modèles Météo-France AROME / AROME-PI)
  *  - carte de France interactive (clic = prévisions du lieu), recherche, favoris
@@ -18,8 +18,8 @@ const Pango = imports.gi.Pango;
 const PangoCairo = imports.gi.PangoCairo;
 const Cairo = imports.cairo;
 
-const UUID = "meteo15@fran";
-const UA = "Cinnamon-Meteo15-Applet/1.0";
+const UUID = "atlas-meteo@fran";
+const UA = "Cinnamon-Atlas-Meteo/1.1";
 
 /* ======================================================================== */
 /*  Référentiels                                                             */
@@ -233,13 +233,357 @@ function makeSpinner(size, rgb) {
     return area;
 }
 
+/* ------------------------------------------------------- lieu de départ */
+
+// Lieu proposé à l'installation (valeurs par défaut de settings-schema.json)
+const DEFAULT_LOC = { name: "Paris", lat: 48.8566, lon: 2.3522 };
+// Villes de zone.tab dont le nom français diffère
+const TZ_FR = {
+    London: "Londres", Brussels: "Bruxelles", Lisbon: "Lisbonne", Athens: "Athènes", Vienna: "Vienne", Warsaw: "Varsovie",
+    Moscow: "Moscou", Copenhagen: "Copenhague", Bucharest: "Bucarest", Algiers: "Alger", Cairo: "Le Caire", Beirut: "Beyrouth",
+    Jerusalem: "Jérusalem", Damascus: "Damas", Tehran: "Téhéran", Singapore: "Singapour", Seoul: "Séoul", Manila: "Manille",
+    Mexico_City: "Mexico", Cancun: "Cancún", Sao_Paulo: "São Paulo", Bogota: "Bogota", Havana: "La Havane", Noumea: "Nouméa",
+    Reunion: "La Réunion", Dubai: "Dubaï", Zurich: "Zurich", Kiev: "Kiev", Kyiv: "Kiev",
+};
+
+// Ville de référence d'un fuseau horaire, lue dans zone.tab (« +4852+00220 » ou « +353916+1394441 »).
+// Tout est local : aucune requête, et un VPN n'y change rien.
+function locationFromTimezone(tz) {
+    let [, bytes] = GLib.file_get_contents("/usr/share/zoneinfo/zone.tab");
+    for (let line of new TextDecoder().decode(bytes).split("\n")) {
+        let f = line.split("\t");
+        if (line[0] === "#" || f[2] !== tz) continue;
+        let m = /^([+-])(\d{2})(\d{2})(\d{2})?([+-])(\d{3})(\d{2})(\d{2})?$/.exec(f[1]);
+        if (!m) return null;
+        let deg = (s, d, mn, sec) => (s === "-" ? -1 : 1) * (+d + mn / 60 + (sec || 0) / 3600);
+        let city = tz.split("/").pop();
+        return { name: TZ_FR[city] || city.replace(/_/g, " "), lat: deg(m[1], m[2], m[3], m[4]), lon: deg(m[5], m[6], m[7], m[8]) };
+    }
+    return null;
+}
+
+/* ------------------------------------------------------------------ globe */
+
+const RAD = Math.PI / 180;
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function easeOut(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+function easeInOut(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }
+function unitVec(lon, lat) {
+    let c = Math.cos(lat * RAD);
+    return [c * Math.cos(lon * RAD), c * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+}
+function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function angleBetween(a, b) { return Math.acos(clamp(dot(a, b), -1, 1)); }
+
+// Point du globe où le soleil est au zénith (précision ~1°, suffisante pour l'ombre de la nuit)
+function subsolarVec() {
+    let d = Date.now() / 86400000 - 10957.5;                       // jours depuis J2000
+    let g = (357.529 + 0.98560028 * d) * RAD;
+    let l = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD;
+    let e = 23.439 * RAD;
+    let ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)) / RAD;
+    let gmst = (18.697374558 + 24.06570982441908 * d) * 15;
+    return unitVec((ra - gmst) % 360, Math.asin(Math.sin(e) * Math.sin(l)) / RAD);
+}
+
+// Villes dont l'étiquette est décalée : point à la position réelle et trait jusqu'à l'étiquette
+function paintLeads(cr, leads) {
+    for (let [x, y, bx, by] of (leads || [])) {
+        cr.setSourceRGBA(1, 1, 1, 0.6);
+        cr.setLineWidth(1);
+        cr.moveTo(x, y); cr.lineTo(bx, by); cr.stroke();
+        cr.setSourceRGBA(1, 1, 1, 0.9);
+        cr.arc(x, y, 2.2, 0, 2 * Math.PI); cr.fill();
+    }
+}
+
+// Globe terrestre en projection orthographique. view = centre (lon, lat) et rayon R en pixels.
+class Globe {
+    constructor(world, regions, w, h) {
+        this.w = w; this.h = h;
+        this.view = { lon: 0, lat: 20, R: 30 };
+        this.lo = []; this.hi = [];
+        world.forEach((c, k) => {
+            for (let lod of ["lo", "hi"])
+                for (let r of c[lod]) this[lod].push(this._ring(r, k));
+        });
+        this.world = world;
+        // vu de près, la métropole est dessinée avec les contours (plus fins) des régions
+        let fra = world.findIndex(c => c.code === "FRA"), near = unitVec(3, 46.5);
+        this.close = this.hi.filter(r => !(r.country === fra && angleBetween(r.c, near) < 10 * RAD));
+        for (let g of regions) for (let r of g.rings) this.close.push(this._ring(r, fra));
+        this.stars = [];
+        let seed = 7, rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < 110; i++) this.stars.push([rnd() * w, rnd() * h, 0.4 + rnd() * 0.8, 0.15 + rnd() * 0.5]);
+    }
+
+    _ring(flat, country) {
+        let n = flat.length / 2, v = new Float64Array(n * 3);
+        let lo = [2, 2, 2], hi = [-2, -2, -2];
+        for (let i = 0; i < n; i++) {
+            let p = unitVec(flat[2 * i], flat[2 * i + 1]);
+            for (let a = 0; a < 3; a++) {
+                v[3 * i + a] = p[a];
+                lo[a] = Math.min(lo[a], p[a]); hi[a] = Math.max(hi[a], p[a]);
+            }
+        }
+        let c = [0, 1, 2].map(a => (lo[a] + hi[a]) / 2), len = Math.hypot(c[0], c[1], c[2]) || 1;
+        c = c.map(x => x / len);
+        let ang = 0;
+        for (let i = 0; i < n; i++) ang = Math.max(ang, angleBetween(c, [v[3 * i], v[3 * i + 1], v[3 * i + 2]]));
+        return { flat, v, n, c, ang, country };
+    }
+
+    // Contour contenant le point, sinon le plus proche à moins de 1,5° (côtes et îlots simplifiés)
+    find(lon, lat) {
+        let p = unitVec(lon, lat), best = null, bestDot = Math.cos(1.5 * RAD), inside = null;
+        for (let r of this.hi) {
+            if (angleBetween(p, r.c) > r.ang + 1.5 * RAD) continue;
+            let f = r.flat, hit = false;
+            for (let i = 0, j = f.length - 2; i < f.length; j = i, i += 2) {
+                if ((f[i + 1] > lat) !== (f[j + 1] > lat) &&
+                    lon < (f[j] - f[i]) * (lat - f[i + 1]) / (f[j + 1] - f[i + 1]) + f[i]) hit = !hit;
+            }
+            // enclaves (Vatican, Lesotho…) : le plus petit contour l'emporte
+            if (hit && (!inside || r.ang < inside.ang)) inside = r;
+            for (let i = 0; i < r.n; i++) {
+                let d = p[0] * r.v[3 * i] + p[1] * r.v[3 * i + 1] + p[2] * r.v[3 * i + 2];
+                if (d > bestDot) { bestDot = d; best = r; }
+            }
+        }
+        return inside || best;
+    }
+
+    // Cadrage « pays » pour un lieu
+    target(lon, lat) {
+        let r = this.find(lon, lat);
+        if (!r) return { lon, lat, R: 1100, country: -1 };
+        let big = r.ang > 24 * RAD;
+        let ang = clamp(r.ang, 2.5 * RAD, 24 * RAD);
+        let c = big ? [lon, lat] : [Math.atan2(r.c[1], r.c[0]) / RAD, Math.asin(r.c[2]) / RAD];
+        return { lon: c[0], lat: c[1], R: 0.42 * this.h / Math.sin(ang), country: r.country };
+    }
+
+    _basis() {
+        let l = this.view.lon * RAD, p = this.view.lat * RAD;
+        return {
+            e: [-Math.sin(l), Math.cos(l), 0],
+            n: [-Math.sin(p) * Math.cos(l), -Math.sin(p) * Math.sin(l), Math.cos(p)],
+            o: [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)],
+        };
+    }
+
+    // Trace un contour ; la partie cachée est ramenée sur le bord du disque
+    _trace(cr, r, B, close) {
+        let skip = this._fast ? 1.8 : 0.8;
+        let { e, n, o } = B, R = this.view.R, cx = this.w / 2, cy = this.h / 2, v = r.v;
+        let px = 0, py = 0, pen = false;
+        for (let i = 0; i < r.n; i++) {
+            let a = v[3 * i], b = v[3 * i + 1], c = v[3 * i + 2];
+            let x = a * e[0] + b * e[1], y = a * n[0] + b * n[1] + c * n[2];
+            if (a * o[0] + b * o[1] + c * o[2] < 0) {
+                if (!close) { pen = false; continue; }
+                let l = Math.hypot(x, y) || 1; x /= l; y /= l;
+            }
+            x = cx + R * x; y = cy - R * y;
+            if (!pen) { cr.moveTo(x, y); pen = true; }
+            else {
+                if (Math.abs(x - px) + Math.abs(y - py) < skip) continue;
+                cr.lineTo(x, y);
+            }
+            px = x; py = y;
+        }
+        if (close && pen) cr.closePath();
+    }
+
+    _project(p, B) {
+        return [this.w / 2 + this.view.R * dot(p, B.e), this.h / 2 - this.view.R * dot(p, B.n), dot(p, B.o)];
+    }
+
+    project(lon, lat) { return this._project(unitVec(lon, lat), this._basis()); }
+
+    // o.fast : en mouvement, dessin allégé (l'applet tourne dans le processus de Cinnamon)
+    // o : { country, pin: [lon, lat], from: [lon, lat], progress, name, pulse, sun }
+    paint(cr, o) {
+        let W = this.w, H = this.h, R = this.view.R, cx = W / 2, cy = H / 2, B = this._basis();
+        this._fast = !!o.fast;
+        let fine = R > (o.fast ? 1300 : 700);      // niveau de détail des contours
+        if (o.fast) cr.setAntialias(4);            // CAIRO_ANTIALIAS_FAST (absent de l'énumération GJS)
+        // pas de clip arrondi/circulaire : il doublerait le coût de chaque remplissage
+        cr.setSourceRGBA(0.025, 0.045, 0.09, 1);
+        cr.paint();
+        let half = Math.hypot(W, H) / 2;
+        if (R < half) {
+            for (let [x, y, s, a] of this.stars) {
+                cr.setSourceRGBA(1, 1, 1, a);
+                cr.arc(x, y, s, 0, 2 * Math.PI); cr.fill();
+            }
+        }
+        // atmosphère
+        if (R < half * 1.1) {
+            let halo = new Cairo.RadialGradient(cx, cy, R * 0.97, cx, cy, R * 1.16);
+            halo.addColorStopRGBA(0, 0.35, 0.72, 1, 0.55);
+            halo.addColorStopRGBA(0.35, 0.30, 0.62, 1, 0.18);
+            halo.addColorStopRGBA(1, 0.30, 0.62, 1, 0);
+            cr.setSource(halo);
+            cr.arc(cx, cy, R * 1.16, 0, 2 * Math.PI); cr.fill();
+        }
+        // océan
+        let sea = new Cairo.RadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);
+        sea.addColorStopRGBA(0, 0.16, 0.42, 0.68, 1);
+        sea.addColorStopRGBA(0.6, 0.08, 0.25, 0.47, 1);
+        sea.addColorStopRGBA(1, 0.04, 0.12, 0.27, 1);
+        cr.setSource(sea);
+        cr.arc(cx, cy, R, 0, 2 * Math.PI); cr.fill();
+
+        // graticule
+        let vis = R > half ? Math.asin(half / R) : Math.PI / 2;
+        let step = R > 20000 ? 0.5 : R > 5000 ? 1 : R > 900 ? 5 : 15;
+        let line = f => {
+            let pen = false;
+            for (let k = 0; k <= 48; k++) {
+                let [x, y, z] = this._project(f(k / 48), B);
+                if (z < 0) { pen = false; continue; }
+                if (pen) cr.lineTo(x, y); else cr.moveTo(x, y);
+                pen = true;
+            }
+        };
+        let span = Math.min(90, vis / RAD + step), la = this.view.lat, lo = this.view.lon;
+        let lonSpan = Math.min(180, span / Math.max(0.15, Math.cos(Math.min(89, Math.abs(la) + span / 2) * RAD)));
+        for (let m = Math.ceil((lo - lonSpan) / step) * step; m <= lo + lonSpan; m += step)
+            line(t => unitVec(m, clamp(la - span + 2 * span * t, -90, 90)));
+        for (let p = Math.ceil(Math.max(-85, la - span) / step) * step; p <= Math.min(85, la + span); p += step)
+            line(t => unitVec(lo - lonSpan + 2 * lonSpan * t, p));
+        cr.setLineWidth(1);
+        cr.setSourceRGBA(1, 1, 1, 0.06);
+        cr.stroke();
+
+        // terres : remplissage, pays du lieu, frontières
+        let rings = (R > 3500 ? this.close : fine ? this.hi : this.lo).filter(r => r.ang * R > 0.8 && angleBetween(r.c, B.o) < vis + r.ang);
+        for (let r of rings) this._trace(cr, r, B, true);
+        let land = new Cairo.RadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);
+        land.addColorStopRGBA(0, 0.40, 0.60, 0.47, 1);
+        land.addColorStopRGBA(0.65, 0.25, 0.44, 0.37, 1);
+        land.addColorStopRGBA(1, 0.12, 0.25, 0.28, 1);
+        cr.setSource(land);
+        cr.fill();
+        cr.setLineJoin(o.fast ? Cairo.LineJoin.BEVEL : Cairo.LineJoin.ROUND);
+        for (let r of rings) this._trace(cr, r, B, false);
+        cr.setSourceRGBA(0.85, 0.95, 1, R > 700 ? 0.38 : 0.24);
+        cr.setLineWidth(R > 700 ? 1 : 0.7);
+        cr.stroke();
+        let mine = rings.filter(r => r.country === o.country);
+        if (mine.length) {
+            for (let r of mine) this._trace(cr, r, B, true);
+            cr.setSourceRGBA(0.31, 0.76, 0.97, 0.42);
+            cr.fillPreserve();
+            cr.setSourceRGBA(0.62, 0.89, 1, 0.95);
+            cr.setLineWidth(1.4);
+            cr.stroke();
+        }
+
+        this._paintNight(cr, o.sun, B, clamp(1.25 - R / 1600, 0.35, 1) * 0.5);
+
+        // trajet depuis le lieu précédent
+        let P = unitVec(o.pin[0], o.pin[1]);
+        if (o.from && o.progress > 0) {
+            let A = unitVec(o.from[0], o.from[1]), w = angleBetween(A, P);
+            if (w > 1e-5 && w < 3.1) {
+                let pen = false;
+                for (let k = 0; k <= 40; k++) {
+                    let t = o.progress * k / 40, a = Math.sin((1 - t) * w) / Math.sin(w), b = Math.sin(t * w) / Math.sin(w);
+                    let [x, y, z] = this._project([0, 1, 2].map(i => a * A[i] + b * P[i]), B);
+                    if (z < 0) { pen = false; continue; }
+                    if (pen) cr.lineTo(x, y); else cr.moveTo(x, y);
+                    pen = true;
+                }
+                cr.setSourceRGBA(1, 0.83, 0.31, 0.9);
+                cr.setLineWidth(2);
+                cr.stroke();
+            }
+        }
+        if (o.from && o.fromName) {                // départ d'un trajet proche
+            let [x, y] = this._project(unitVec(o.from[0], o.from[1]), B);
+            cr.setSourceRGBA(1, 0.83, 0.31, 1);
+            cr.arc(x, y, 5, 0, 2 * Math.PI); cr.fill();
+            this._paintTag(cr, o.fromName, x, y, true);
+        }
+
+        // repère du lieu
+        let [x, y, z] = this._project(P, B);
+        if (z > 0.12 && R > 60) {
+            let q = (o.pulse || 0) % 1;
+            cr.setSourceRGBA(1, 0.42, 0.42, 0.6 * (1 - q));
+            cr.setLineWidth(2);
+            cr.newSubPath(); cr.arc(x, y, 6 + 16 * q, 0, 2 * Math.PI); cr.stroke();
+            cr.setSourceRGBA(1, 1, 1, 1);
+            cr.arc(x, y, 6.5, 0, 2 * Math.PI); cr.fill();
+            cr.setSourceRGBA(1, 0.36, 0.36, 1);
+            cr.arc(x, y, 4.5, 0, 2 * Math.PI); cr.fill();
+            if (o.name) this._paintTag(cr, o.name, x, y);
+        }
+        // coins arrondis du cadre, effacés à la fin
+        cr.setFillRule(Cairo.FillRule.EVEN_ODD);
+        cr.rectangle(0, 0, W, H);
+        roundedRect(cr, 0, 0, W, H, 12);
+        cr.setOperator(Cairo.Operator.CLEAR);
+        cr.fill();
+        cr.setOperator(Cairo.Operator.OVER);
+        cr.setFillRule(Cairo.FillRule.WINDING);
+    }
+
+    _paintTag(cr, text, x, y, below) {
+        let l = PangoCairo.create_layout(cr);
+        l.set_font_description(Pango.FontDescription.from_string("Sans Bold 10"));
+        l.set_text(text, -1);
+        let [w, h] = l.get_pixel_size();
+        let bw = w + 18, bh = h + 8;
+        let bx = clamp(x - bw / 2, 6, this.w - bw - 6), by = y - bh - 14;
+        if (below || by < 6) by = y + 14;
+        roundedRect(cr, bx, by, bw, bh, bh / 2);
+        cr.setSourceRGBA(0.035, 0.063, 0.118, 0.85);
+        cr.fillPreserve();
+        cr.setSourceRGBA(1, 1, 1, 0.25);
+        cr.setLineWidth(1);
+        cr.stroke();
+        cr.setSourceRGBA(1, 1, 1, 1);
+        cr.moveTo(bx + 9, by + 4);
+        PangoCairo.show_layout(cr, l);
+    }
+
+    // Hémisphère de nuit : moitié visible du terminateur, refermée par le bord du disque côté nuit
+    _paintNight(cr, sun, B, alpha) {
+        let s = [dot(sun, B.e), dot(sun, B.n), dot(sun, B.o)];
+        let l = Math.hypot(s[0], s[1]);
+        if (l < 1e-6) return;
+        let R = this.view.R, cx = this.w / 2, cy = this.h / 2;
+        let ux = -s[1] / l, uy = s[0] / l;                   // extrémités du terminateur sur le bord
+        let nx = -s[0] / l, ny = -s[1] / l;                  // direction de la nuit dans le plan de l'écran
+        let N = 40, J = this._fast ? 6 : 14;
+        for (let j = 0; j < J; j++) {                        // pénombre progressive
+            let k = clamp(s[2] - 0.13 + 0.26 * j / (J - 1), -1, 1);
+            for (let i = 0; i <= N; i++) {
+                let a = Math.PI * i / N, x = Math.cos(a) * ux + Math.sin(a) * k * nx, y = Math.cos(a) * uy + Math.sin(a) * k * ny;
+                if (i === 0) cr.moveTo(cx + R * x, cy - R * y); else cr.lineTo(cx + R * x, cy - R * y);
+            }
+            for (let i = 0; i <= N; i++) {
+                let a = Math.PI * i / N;
+                cr.lineTo(cx + R * (-Math.cos(a) * ux + Math.sin(a) * nx), cy - R * (-Math.cos(a) * uy + Math.sin(a) * ny));
+            }
+            cr.closePath();
+            cr.setSourceRGBA(0.01, 0.02, 0.07, alpha * 1.68 / J);
+            cr.fill();
+        }
+    }
+}
+
 function label(text, style) { return new St.Label({ text: text, style_class: style || "" }); }
 
 /* ======================================================================== */
 /*  Applet                                                                   */
 /* ======================================================================== */
 
-class Meteo15Applet extends Applet.TextIconApplet {
+class AtlasMeteoApplet extends Applet.TextIconApplet {
     constructor(metadata, orientation, panelHeight, instanceId) {
         super(orientation, panelHeight, instanceId);
         this._dir = metadata.path;
@@ -257,17 +601,28 @@ class Meteo15Applet extends Applet.TextIconApplet {
         this._searchSeq = 0;
         this._mapHover = null;
         this._mapBusy = false;
+        this._globe = null;       // globe terrestre (chargé à la première ouverture de la carte)
+        this._globeTimer = 0;
+        this._mapIntro = false;   // jouer l'arrivée du globe au prochain affichage de la carte
 
         this.settings = new Settings.AppletSettings(this, UUID, instanceId);
-        for (let k of ["location-name", "location-sub", "latitude", "longitude", "favorites"])
+        for (let k of ["location-name", "location-sub", "latitude", "longitude", "favorites", "location-state"])
             this.settings.bind(k, k.replace(/-/g, "_"));
         for (let k of ["show-temp", "show-rain-hint"])
             this.settings.bind(k, k.replace(/-/g, "_"), () => this._updatePanel());
         this.settings.bind("rain-notify", "rain_notify");
+        this.settings.bind("globe-animation", "globe_animation");
         this.settings.bind("refresh-minutes", "refresh_minutes", () => this._schedule());
         this.settings.bind("nowcast-minutes", "nowcast_minutes", () => this._schedule());
         this.settings.connect("changed::latitude", () => this._onLocationEdited());
         this.settings.connect("changed::longitude", () => this._onLocationEdited());
+
+        // réglages réinitialisés depuis la fenêtre de configuration : comme une première installation
+        this.settings.connect("changed::location-state", () => {
+            if (this.location_state === "new") GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._onReset(); return GLib.SOURCE_REMOVE; });
+        });
+        this._initLocation();
+        this._firstOpen = this.location_state === "guessed";
 
         this._session = new Soup.Session({ user_agent: UA, timeout: 20 });
 
@@ -293,11 +648,33 @@ class Meteo15Applet extends Applet.TextIconApplet {
 
         this.set_applet_icon_path(this._iconPath("partly-day"));
         this.set_applet_label(this.show_temp ? "…" : "");
-        this.set_applet_tooltip("Météo 15 jours");
+        this.set_applet_tooltip("Atlas Meteo");
 
         this._buildUI();
         this._refreshAll();
         this._schedule();
+    }
+
+    // Premier lancement : lieu de départ d'après le fuseau horaire. location_state : "new" → "guessed"
+    // (à confirmer) → "set" (choisi par l'utilisateur). Un lieu déjà enregistré n'est jamais modifié.
+    _initLocation() {
+        if (this.location_state !== "new") return;
+        let untouched = this.location_name === DEFAULT_LOC.name && !this._favList().length &&
+            Math.abs(this.latitude - DEFAULT_LOC.lat) < 1e-3 && Math.abs(this.longitude - DEFAULT_LOC.lon) < 1e-3;
+        this.location_state = untouched ? "guessed" : "set";
+        if (!untouched) return;
+        try {
+            let tz = GLib.TimeZone.new_local().get_identifier();
+            let loc = tz === "Europe/Paris" ? null : locationFromTimezone(tz);
+            if (!loc) return;                              // Paris, ou fuseau sans ville : on garde Paris
+            let g = this._loadGlobe(), r = g && g.find(loc.lon, loc.lat);
+            this._settingLocation = true;
+            this.location_name = loc.name;
+            this.location_sub = r ? g.world[r.country].name : "";
+            this.latitude = Math.round(loc.lat * 10000) / 10000;
+            this.longitude = Math.round(loc.lon * 10000) / 10000;
+        } catch (e) { global.logError(UUID + ": lieu de départ " + e); }
+        this._settingLocation = false;
     }
 
     /* ---------------------------------------------------------------- réseau */
@@ -338,9 +715,13 @@ class Meteo15Applet extends Applet.TextIconApplet {
         return "https://api.open-meteo.com/v1/forecast?" + p.join("&");
     }
 
+    _locKey() { return this.latitude + "," + this.longitude; }
+
     async _refreshForecast() {
+        let key = this._locKey();      // réponse ignorée si le lieu a changé entre-temps
         try {
             let data = await this._getJSON(this._forecastURL());
+            if (key !== this._locKey()) return;
             cleanCurrent(data.current);
             if (data.hourly && data.hourly.weather_code)
                 data.hourly.weather_code = data.hourly.weather_code.map((c, k) =>
@@ -350,6 +731,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
             this._fcTime = Date.now();
             this._error = null;
         } catch (e) {
+            if (key !== this._locKey()) return;
             global.logError(UUID + ": prévisions " + e);
             this._error = "Impossible de récupérer les prévisions (" + e.message + ").";
             if (this._switching) { this._fc = null; this._switching = false; }
@@ -358,23 +740,45 @@ class Meteo15Applet extends Applet.TextIconApplet {
         this._renderIfOpen();
     }
 
+    /* Pluie dans l'heure : seulement là où un modèle calcule vraiment au quart d'heure. Ailleurs, l'API
+       interpole des données horaires : on affiche alors « non disponible » plutôt qu'une fausse précision. */
+    async _fetchNowcast() {
+        let count = d => { let p = d && d.minutely_15 && d.minutely_15.precipitation; return p ? p.filter(v => v !== null).length : 0; };
+        // null = lieu hors du domaine du modèle (HTTP 400) ; les autres erreurs remontent
+        let get = m => this._getJSON(this._nowcastURL(m)).catch(e => { if (/HTTP 400/.test(e.message)) return null; throw e; });
+        let b = BOUNDS, metro = this.longitude > b.lonMin && this.longitude < b.lonMax && this.latitude > b.latMin && this.latitude < b.latMax;
+
+        // France et pays voisins : AROME, avec AROME HD 1,3 km en contre-expertise (les deux en parallèle)
+        let [data, hd] = await Promise.all([
+            get("meteofrance_seamless"),
+            metro ? get("meteofrance_arome_france_hd").catch(() => null) : get("meteofrance_arome_france_hd"),
+        ]);
+        let hasHd = count(hd) >= 6;
+        if (count(data) >= 6 && (hasHd || metro)) {
+            data._check = hasHd ? hd.minutely_15 : null;
+            data._source = "Météo-France AROME" + (hasHd ? " + AROME HD" : "");
+            return data;
+        }
+        // Europe centrale : ICON-D2 (DWD) ; États-Unis et sud du Canada : HRRR (NOAA)
+        let [icon, hrrr] = await Promise.all([get("icon_d2"), get("ncep_hrrr_conus")]);
+        if (count(icon) >= 6) { icon._source = "DWD ICON-D2"; return icon; }
+        if (count(hrrr) >= 6) { hrrr._source = "NOAA HRRR"; return hrrr; }
+        return null;
+    }
+
     async _refreshNowcast() {
+        let key = this._locKey();
+        let none = why => ({ slots: [], summary: "Non disponible", unavailable: why, raining: false, startAt: null, level: 0 });
         try {
-            let count = d => { let p = d && d.minutely_15 && d.minutely_15.precipitation; return p ? p.filter(v => v !== null).length : 0; };
-            // modèle principal + AROME HD 1,3 km en contre-expertise (les deux en parallèle)
-            let [data, hd] = await Promise.all([
-                this._getJSON(this._nowcastURL("meteofrance_seamless")),
-                this._getJSON(this._nowcastURL("meteofrance_arome_france_hd")).catch(() => null),
-            ]);
-            if (count(data) >= 6) data._source = "Météo-France AROME";
-            else { data = await this._getJSON(this._nowcastURL(null)); data._source = "Open-Meteo"; hd = null; }
-            if (count(hd) >= 6) data._check = hd.minutely_15;
-            else data._check = null;
-            if (data._check) data._source = "Météo-France AROME + AROME HD";
-            this._nc = this._analyseNowcast(data);
+            let data = await this._fetchNowcast();
+            if (key !== this._locKey()) return;
+            this._nc = data ? this._analyseNowcast(data) : none(
+                "Aucun modèle au quart d'heure ne couvre ce lieu. Cette prévision existe pour la France et ses voisins, l'Europe centrale, les États-Unis et le sud du Canada. Les précipitations heure par heure restent affichées ci-dessous.");
+            if (!this._nc.slots.length && !this._nc.unavailable) this._nc = none("Le modèle n'a pas renvoyé de données pour l'heure qui vient.");
         } catch (e) {
+            if (key !== this._locKey()) return;
             global.logError(UUID + ": pluie dans l'heure " + e);
-            this._nc = null;
+            this._nc = none("Service momentanément injoignable. Nouvel essai à la prochaine actualisation.");
         }
         this._updatePanel();
         this._maybeNotifyRain();
@@ -401,13 +805,16 @@ class Meteo15Applet extends Applet.TextIconApplet {
        - pluie : accord des scénarios sur « pluie ≥ 1 mm » ou non
        Indice 1 (très incertain) à 5 (très fiable), comme l'échelle de Météo-France. */
     async _refreshEnsemble() {
+        let key = this._locKey();
         try {
             let url = "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=" + this.latitude.toFixed(4) +
                 "&longitude=" + this.longitude.toFixed(4) + "&models=ecmwf_ifs025&forecast_days=16&timezone=auto" +
                 "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum";
             let data = await this._getJSON(url);
+            if (key !== this._locKey()) return;
             this._ens = this._analyseEnsemble(data.daily);
         } catch (e) {
+            if (key !== this._locKey()) return;
             global.logError(UUID + ": ensemble " + e);
             this._ens = null;
         }
@@ -571,7 +978,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
         let fc = this._fc;
         if (!fc || !fc.current) {
             this.set_applet_label(this.show_temp && !this._isVertical() ? "–" : "");
-            this.set_applet_tooltip(this._error || "Météo 15 jours");
+            this.set_applet_tooltip(this._error || "Atlas Meteo");
             return;
         }
         let c = fc.current;
@@ -585,7 +992,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
         }
         this.set_applet_label(this._isVertical() ? "" : txt);
         let tip = this.location_name + " — " + info.desc + ", " + round(c.temperature_2m) + " °C";
-        if (nc && nc.summary) tip += "\n" + nc.summary;
+        if (nc && nc.summary) tip += "\n" + (nc.unavailable ? "Pluie dans l'heure : non disponible" : nc.summary);
         this.set_applet_tooltip(tip);
     }
 
@@ -601,30 +1008,60 @@ class Meteo15Applet extends Applet.TextIconApplet {
     on_applet_removed_from_panel() {
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
+        this._stopGlobe();
         if (this._searchTimer) GLib.source_remove(this._searchTimer);
         this._searchTimer = 0;
         this.settings.finalize();
     }
 
     _onMenuToggled(open) {
-        if (!open) { this._favOpen = false; this._moreOpen = false; this._switching = false; return; }
+        if (!open) { this._stopGlobe(); this._favOpen = false; this._moreOpen = false; this._switching = false; return; }
         if (!this._fcTime || Date.now() - this._fcTime > 10 * 60 * 1000) this._refreshForecast();
+        if (this._firstOpen) this._page = "map";        // première ouverture : globe et recherche
+        this._firstOpen = false;
+        this._mapIntro = this._page === "map";
         this._render();
     }
 
+    _onReset() {
+        if (this.location_state !== "new") return;
+        this._initLocation();
+        this._firstOpen = this.location_state === "guessed";
+        this._fc = null; this._nc = null; this._ens = null;
+        this._refreshAll();
+        this._renderIfOpen();
+    }
+
     _onLocationEdited() {
-        if (this._settingLocation) return;
+        if (this._settingLocation || this.location_state === "new") return;   // "new" : voir _onReset
+        this.location_state = "set";
         this._fc = null; this._nc = null; this._ens = null;
         this._refreshAll();
     }
 
-    _setLocation(name, sub, lat, lon) {
+    // stay : rester sur la page de la carte et y faire voler le globe jusqu'au lieu
+    _setLocation(name, sub, lat, lon, stay) {
+        let from = [this.longitude, this.latitude, this.location_name];
+        this.location_state = "set";
+        this._firstOpen = false;
         this._settingLocation = true;
         this.location_name = name;
         this.location_sub = sub || "";
         this.latitude = Math.round(lat * 10000) / 10000;
         this.longitude = Math.round(lon * 10000) / 10000;
         this._settingLocation = false;
+        if (stay && this.menu.isOpen && this._page === "map" && this._globeArea) {
+            this._fc = null; this._nc = null; this._ens = null; this._fcTime = 0;
+            this._error = null;
+            this._selectedDay = 0;
+            this._renderHeader();
+            this._renderFavPanel();
+            this._renderPlaceCard();
+            this._renderMapBadges();
+            this._flyTo(this._placeView(), this._tripStart(from));
+            this._refreshAll();
+            return;
+        }
         // Si les prévisions sont déjà affichées, on garde l'ancien contenu (atténué) jusqu'à
         // l'arrivée des nouvelles données : sinon le menu rétrécit puis se ré-agrandit.
         // (les anciennes données restent en mémoire pour que les graphes puissent se redessiner)
@@ -642,6 +1079,14 @@ class Meteo15Applet extends Applet.TextIconApplet {
     _buildUI() {
         // En-tête
         let header = new St.BoxLayout({ style_class: "m15-header" });
+        // logo, nom de l'applet et version, à gauche du lieu
+        let logo = this._icon("logo", "", 38);
+        logo.y_align = Clutter.ActorAlign.START;
+        header.add_child(logo);
+        let brand = new St.BoxLayout({ vertical: true, style_class: "m15-brand", y_align: Clutter.ActorAlign.START });
+        this._brandLabels = [label(this._meta.name || "Atlas Meteo", "m15-brand-name"), label("v" + (this._meta.version || "1.0"), "m15-brand-version")];
+        for (let l of this._brandLabels) brand.add_child(l);
+        header.add_child(brand);
         header.add_child(new St.Icon({ icon_name: "mark-location-symbolic", style_class: "m15-loc-icon", y_align: Clutter.ActorAlign.START }));
         let titles = new St.BoxLayout({ vertical: true });
         this._locName = label("", "m15-loc-name");
@@ -661,13 +1106,18 @@ class Meteo15Applet extends Applet.TextIconApplet {
         header.add_child(new St.Widget({ x_expand: true }));   // espace flexible
         this._mapBtn = this._headerButton("mark-location-symbolic", "Carte & lieux", () => {
             this._page = this._page === "forecast" ? "map" : "forecast";
+            this._mapIntro = this._page === "map";
             this._moreOpen = false;
             this._favOpen = false;
             this._render();
         });
         this._refreshBtn = this._headerButton("view-refresh-symbolic", null, () => {
             this._refreshAll();
-            if (this._page === "map") this._refreshCities(true);
+            if (this._page === "map") {
+                this._refreshCities(true);
+                this._worldWx = {};
+                if (this._globeDest && !this._atFrance) this._loadWorldWx(this._globeDest);
+            }
         });
         this._favBtn = this._headerButton("starred-symbolic", "Favoris", () => this._toggleFavPanel());
         // menu discret « ⋮ » : à propos, documentation, paramètres
@@ -734,6 +1184,8 @@ class Meteo15Applet extends Applet.TextIconApplet {
         if (!this.menu.isOpen) return;
         if (this._page !== "forecast") {     // ne pas perdre la saisie en cours / pages statiques
             this._renderHeader();
+            this._renderPlaceCard();
+            if (this._page === "map" && this._fc !== this._badgeFc) { this._renderMapBadges(); this._renderGlobeBadges(); }
             if (this._mapArea) this._mapArea.queue_repaint();
             return;
         }
@@ -758,6 +1210,11 @@ class Meteo15Applet extends Applet.TextIconApplet {
             this._entry = null;
             this._body.destroy_all_children();
             this._mapArea = null;
+            this._mapFrame = null;
+            this._badges = [];
+            this._globeArea = null;
+            this._globeBadges = [];
+            this._placeCard = null;
             if (this._page === "map") this._renderMapPage();
             else if (this._page === "about") this._renderAboutPage();
             else if (this._page === "doc") this._renderDocPage();
@@ -768,6 +1225,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
     }
 
     _renderHeader() {
+        for (let l of this._brandLabels) this._fitLabel(l);
         this._locName.text = this.location_name || "";
         this._fitLabel(this._locName);
         let sub = this.location_sub ? this.location_sub + " · " : "";
@@ -867,13 +1325,15 @@ class Meteo15Applet extends Applet.TextIconApplet {
         let wd = windDir(c.wind_direction_10m);
         let uv = h.uv_index ? h.uv_index[hi] : null;
         let vis = h.visibility ? h.visibility[hi] : null;
+        let ok = v => v !== null && v !== undefined && !isNaN(v);
+        let or = (v, text) => ok(v) ? text : "Non disponible";
         let details = [
-            ["Vent", wd.arrow + " " + round(c.wind_speed_10m) + " km/h " + wd.name],
-            ["Rafales", round(c.wind_gusts_10m) + " km/h"],
-            ["Humidité", round(c.relative_humidity_2m) + " %"],
-            ["Pression", round(c.pressure_msl) + " hPa"],
-            ["Indice UV", uv === null ? "–" : String(Math.round(uv)) + " (max " + round(d.uv_index_max[0]) + ")"],
-            ["Visibilité", vis === null || vis === undefined ? "–" : (vis >= 10000 ? "> 10 km" : (vis / 1000).toFixed(1).replace(".", ",") + " km")],
+            ["Vent", !ok(c.wind_speed_10m) ? "Non disponible" : wd.arrow + " " + round(c.wind_speed_10m) + " km/h " + wd.name],
+            ["Rafales", or(c.wind_gusts_10m, round(c.wind_gusts_10m) + " km/h")],
+            ["Humidité", or(c.relative_humidity_2m, round(c.relative_humidity_2m) + " %")],
+            ["Pression", or(c.pressure_msl, round(c.pressure_msl) + " hPa")],
+            ["Indice UV", or(uv, round(uv) + " (max " + round(d.uv_index_max[0]) + ")")],
+            ["Visibilité", !ok(vis) ? "Non disponible" : (vis >= 10000 ? "> 10 km" : (vis / 1000).toFixed(1).replace(".", ",") + " km")],
             ["Lever", fmtHour(parseLocal(d.sunrise[0]), true)],
             ["Coucher", fmtHour(parseLocal(d.sunset[0]), true)],
         ];
@@ -899,6 +1359,11 @@ class Meteo15Applet extends Applet.TextIconApplet {
         let summary = label(nc ? nc.summary : "Chargement…", "m15-rain-summary");
         if (nc && nc.slots.length) summary.add_style_class_name(nc.raining || nc.startAt ? "m15-rain-wet" : "m15-rain-dry");
         card.add_child(summary);
+        if (nc && nc.unavailable) {
+            summary.add_style_class_name("m15-rain-none");
+            card.add_child(this._para(nc.unavailable, "m15-rain-note"));
+            return card;
+        }
 
         let area = new St.DrawingArea({ width: 450, height: 112 });
         area.connect("repaint", a => this._paintRain(a));
@@ -1222,8 +1687,8 @@ class Meteo15Applet extends Applet.TextIconApplet {
         nic.opacity = 205;
         row.add_child(nic);
 
-        let mm = d.precipitation_sum[i] || 0;
-        let ptxt = mm >= 0.1 ? "💧 " + (mm < 10 ? mm.toFixed(1).replace(".", ",") : Math.round(mm)) + " mm" : "";
+        let mm = d.precipitation_sum[i];
+        let ptxt = mm === null || mm === undefined ? "n. d." : mm >= 0.1 ? "💧 " + (mm < 10 ? mm.toFixed(1).replace(".", ",") : Math.round(mm)) + " mm" : "";
         let pl = label(ptxt || "—", "m15-day-precip" + (ptxt ? "" : " m15-day-precip-none"));
         pl.y_align = Clutter.ActorAlign.CENTER;
         row.add_child(pl);
@@ -1273,7 +1738,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
 
         let wd = windDir(d.wind_direction_10m_dominant[i] || 0);
         let gust = d.wind_gusts_10m_max[i];
-        let wl = label(wd.arrow + " " + round(d.wind_speed_10m_max[i]) + (gust >= 60 ? " ▲" + round(gust) : " km/h"),
+        let wl = label(d.wind_speed_10m_max[i] === null ? "n. d." : wd.arrow + " " + round(d.wind_speed_10m_max[i]) + (gust >= 60 ? " ▲" + round(gust) : " km/h"),
             "m15-day-wind" + (gust >= 60 ? " m15-day-wind-strong" : ""));
         wl.y_align = Clutter.ActorAlign.CENTER;
         row.add_child(wl);
@@ -1370,12 +1835,12 @@ class Meteo15Applet extends Applet.TextIconApplet {
     _renderAboutPage() {
         let wrap = new St.BoxLayout({ vertical: true, style: "width: 1050px; spacing: 14px;" });
         let card = new St.BoxLayout({ style_class: "m15-card", style: "spacing: 22px; padding: 22px 26px;" });
-        card.add_child(this._icon("partly-day", "", 110));
+        card.add_child(this._icon("logo", "", 120));
         let info = new St.BoxLayout({ vertical: true, style: "spacing: 6px;", x_expand: true, y_align: Clutter.ActorAlign.CENTER });
-        info.add_child(label(this._meta.name || "Météo 15 jours", "m15-about-title"));
+        info.add_child(label(this._meta.name || "Atlas Meteo", "m15-about-title"));
         info.add_child(label("Version " + (this._meta.version || "1.0") + " · applet Cinnamon · " + UUID, "m15-about-version"));
         // deux lignes courtes : le retour à la ligne automatique n'est pas fiable dans une rangée horizontale
-        info.add_child(label("Prévisions sur 15 jours, pluie dans l'heure au quart d'heure, indice de confiance et carte de France interactive.", "m15-doc-text m15-about-desc"));
+        info.add_child(label("Prévisions sur 15 jours, pluie dans l'heure au quart d'heure, indice de confiance, globe animé et carte de France.", "m15-doc-text m15-about-desc"));
         info.add_child(label("Aucune clé d'API ni compte : seules les coordonnées du lieu affiché sont envoyées aux services de données.", "m15-doc-text m15-about-desc"));
         for (let l of info.get_children()) this._fitLabel(l);
         card.add_child(info);
@@ -1387,7 +1852,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
         c1.add_child(this._docBlock("Crédits des données", [
             "Données météo : Open-Meteo.com, sous licence CC BY 4.0.",
             "Modèles numériques : Météo-France (AROME, ARPEGE), ECMWF (IFS et ensemble ENS), DWD (ICON), NOAA (GFS).",
-            "Géographie : contours des régions IGN Admin Express via france-geojson, API Découpage administratif (geo.api.gouv.fr) : Licence Ouverte 2.0 / Etalab. Recherche de lieux : GeoNames (CC BY 4.0).",
+            "Géographie : contours des régions IGN Admin Express via france-geojson, API Découpage administratif (geo.api.gouv.fr) : Licence Ouverte 2.0 / Etalab. Pays et villes du monde : Natural Earth (domaine public). Recherche de lieux : GeoNames (CC BY 4.0).",
         ], ["open-meteo.com ↗", "https://open-meteo.com/"]));
         c2.add_child(this._docBlock("Conception", [
             "Icônes météo dessinées spécialement pour l'applet (SVG). Interface et graphiques rendus avec St et Cairo.",
@@ -1414,15 +1879,15 @@ class Meteo15Applet extends Applet.TextIconApplet {
             "Actualisation toutes les " + this.refresh_minutes + " min (réglable).",
         ]));
         c1.add_child(this._docBlock("Pluie dans l'heure", [
-            "Modèles Météo-France AROME / AROME-PI (prévision immédiate) via Open-Meteo, au pas de 15 minutes sur l'heure qui vient (bandeau de 12 cases de 5 min interpolées). Chaque valeur est le cumul du quart d'heure, converti en intensité (mm/h). Seuils : faible < 2,5 mm/h, modérée < 7,6 mm/h, forte au-delà. Pour limiter les fausses alertes, une trace isolée (0,1 mm sur un seul quart d'heure) n'est pas comptée, et la pluie n'est annoncée que si le modèle AROME HD (1,3 km) en prévoit aussi à ±15 min ; sinon le résumé indique « bruine / averse possible » et les cases du bandeau restent pâles. Ce sont des prévisions de modèle, pas une extrapolation radar comme RainToday : moins précises à très court terme.",
-            "C'est une prévision de modèle, pas une animation du radar : une averse très localisée peut être décalée de quelques kilomètres ou minutes. Hors de France, l'applet bascule sur le modèle global d'Open-Meteo. Actualisation toutes les " + this.nowcast_minutes + " min.",
+            "Modèles Météo-France AROME / AROME-PI (prévision immédiate) via Open-Meteo, complétés hors de France par ICON-D2 (DWD, Europe centrale) et HRRR (NOAA, États-Unis et sud du Canada), au pas de 15 minutes sur l'heure qui vient (bandeau de 12 cases de 5 min interpolées). Chaque valeur est le cumul du quart d'heure, converti en intensité (mm/h). Seuils : faible < 2,5 mm/h, modérée < 7,6 mm/h, forte au-delà. Pour limiter les fausses alertes, une trace isolée (0,1 mm sur un seul quart d'heure) n'est pas comptée, et, là où AROME HD (1,3 km) est disponible, la pluie n'est annoncée que s'il en prévoit aussi à ±15 min ; sinon le résumé indique « bruine / averse possible » et les cases du bandeau restent pâles. Ce sont des prévisions de modèle, pas une extrapolation radar comme RainToday : moins précises à très court terme.",
+            "C'est une prévision de modèle, pas une animation du radar : une averse très localisée peut être décalée de quelques kilomètres ou minutes. Là où aucun modèle ne calcule au quart d'heure, l'applet affiche « Non disponible ». Actualisation toutes les " + this.nowcast_minutes + " min.",
         ]));
         c1.add_child(this._docBlock("Indice de confiance", [
             "API Ensemble d'Open-Meteo, modèle ECMWF IFS ENS (0,25°) : 51 scénarios calculés avec des conditions de départ légèrement différentes, sur 15 jours. Plus ils concordent, plus la prévision est fiable.",
             "Score = 55 % accord sur les températures (écart-type des max et min entre scénarios) + 45 % accord sur la pluie (part de scénarios à 1 mm ou plus, 50/50 = incertain). Ramené sur une échelle de 1 à 5.",
         ]));
         c1.add_child(this._docBlock("Carte et recherche", [
-            "Températures des villes : Open-Meteo. Commune sous le clic : geo.api.gouv.fr. Recherche par nom : géocodage Open-Meteo (GeoNames) ; par code postal : geo.api.gouv.fr. Contours : IGN via france-geojson.",
+            "Températures des villes : Open-Meteo. Commune sous le clic : geo.api.gouv.fr. Recherche par nom : géocodage Open-Meteo (GeoNames) ; par code postal : geo.api.gouv.fr. Contours : IGN via france-geojson (régions), Natural Earth (globe et villes du monde).",
         ]));
 
         c2.add_child(label("COMMENT LIRE L'APPLET", "m15-card-title"));
@@ -1437,7 +1902,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
             "Cliquez sur un jour pour son détail heure par heure, les fourchettes des scénarios et la part de scénarios pluvieux.",
         ]));
         c2.add_child(this._docBlock("Lieux et favoris", [
-            "« Carte & lieux » : cliquez n'importe où sur la carte, sur une ville, ou faites une recherche. ☆ à côté du nom ajoute le lieu aux favoris ; « Favoris » les affiche avec leur météo, ✕ pour en retirer un.",
+            "« Carte & lieux » : cliquez n'importe où sur la carte, sur une ville, ou faites une recherche : le globe vole jusqu'au lieu choisi, puis « Voir les prévisions » affiche sa météo détaillée. Clic sur le globe : passer l'animation. ☆ à côté du nom ajoute le lieu aux favoris ; « Favoris » les affiche avec leur météo, ✕ pour en retirer un.",
         ]));
     }
 
@@ -1466,9 +1931,23 @@ class Meteo15Applet extends Applet.TextIconApplet {
             if (ok) this._pickOnMap(x, y);
             return Clutter.EVENT_STOP;
         });
-        frame.add_child(area);
+        // globe au fond ; la carte de France (et ses villes) apparaît par-dessus en fondu
+        let globe = this._loadGlobe();
+        let garea = new St.DrawingArea({ width: MAP_W, height: MAP_H, reactive: true });
+        garea.connect("repaint", a => this._paintGlobe(a));
+        garea.connect("button-release-event", () => { this._endFlight(); return Clutter.EVENT_STOP; });
+        garea.connect("destroy", () => this._stopGlobe());
+        frame.add_child(garea);
+        this._globeArea = globe ? garea : null;
+        let layer = new St.Widget({ layout_manager: new Clutter.FixedLayout(), width: MAP_W, height: MAP_H });
+        layer.add_child(area);
+        frame.add_child(layer);
         this._mapArea = area;
-        this._mapFrame = frame;
+        this._mapFrame = layer;
+        this._viewBtn = new St.Button({ label: "", style_class: "m15-view-btn", track_hover: true, visible: false });
+        this._viewBtn.connect("clicked", () => this._flyTo(this._atFrance ? this._placeView() : this._franceView(), null));
+        this._viewBtn.set_position(12, 12);
+        frame.add_child(this._viewBtn);
         left.add_child(frame);
         this._mapHint = label("", "m15-map-hint");
         left.add_child(this._mapHint);
@@ -1477,6 +1956,9 @@ class Meteo15Applet extends Applet.TextIconApplet {
 
         // --- panneau latéral : recherche + favoris
         let side = new St.BoxLayout({ vertical: true, style_class: "m15-side" });
+        this._placeCard = new St.BoxLayout({ vertical: true, style_class: "m15-place" });
+        side.add_child(this._placeCard);
+        this._renderPlaceCard();
         side.add_child(label("RECHERCHER UN LIEU", "m15-card-title"));
         let entry = new St.Entry({ style_class: "m15-entry", hint_text: "Ville, commune, code postal…", can_focus: true, track_hover: true });
         side.add_child(entry);
@@ -1502,16 +1984,228 @@ class Meteo15Applet extends Applet.TextIconApplet {
 
         this._renderMapBadges();
         this._refreshCities(false);
+        if (this._globeArea) {
+            this._flight = null;
+            if (this._mapIntro && this.globe_animation) this._flyIntro();
+            else this._arrive(this._placeView());
+        }
+        if (this._mapIntro || !this._origin) this._origin = [this.longitude, this.latitude, this.location_name];
+        this._mapIntro = false;
         GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { try { global.stage.set_key_focus(entry); } catch (e) { } return GLib.SOURCE_REMOVE; });
     }
 
     _updateMapHint() {
         if (!this._mapHint) return;
+        if (this._globeArea && !this._atFrance) {
+            let c = this._globeDest && this._globe.world[this._globeDest.country];
+            this._mapHint.text = this._flight ? "Cliquez sur le globe pour passer l'animation."
+                : this.location_name + (c ? " · " + c.name : "") + " · la zone sombre indique la nuit en ce moment.";
+            return;
+        }
         if (this._mapBusy) { this._mapHint.text = "Recherche de la commune…"; return; }
         if (this._mapHover) {
             let [lon, lat] = this._proj.inv(this._mapHover[0], this._mapHover[1]);
             this._mapHint.text = "Cliquez pour les prévisions de ce point · " + lat.toFixed(2) + "° N, " + lon.toFixed(2) + "° " + (lon >= 0 ? "E" : "O");
         } else this._mapHint.text = "Cliquez n'importe où sur la carte, ou sur une ville, pour afficher ses prévisions.";
+    }
+
+    /* ------------------------------------------------------------------ globe */
+
+    _loadGlobe() {
+        if (this._globe) return this._globe;
+        try {
+            let [, bytes] = GLib.file_get_contents(this._dir + "/worldmap.json");
+            this._globe = new Globe(JSON.parse(new TextDecoder().decode(bytes)), this._regions, MAP_W, MAP_H);
+        } catch (e) { global.logError(UUID + ": globe " + e); }
+        return this._globe;
+    }
+
+    // Même centre et même échelle que la carte de France : le fondu entre les deux est invisible
+    _franceView() {
+        let P = makeProjection(MAP_W, MAP_H, 14);
+        let [lon, lat] = P.inv(MAP_W / 2, MAP_H / 2);
+        let k = (P.fwd(1, 0)[0] - P.fwd(0, 0)[0]) / RAD;
+        return { lon, lat, R: k / Math.cos(lat * RAD), france: true, country: this._globe.world.findIndex(c => c.code === "FRA") };
+    }
+
+    // Cadrage du lieu affiché : carte de France en métropole, sinon son pays sur le globe
+    _placeView() {
+        let t = this._globe.target(this.longitude, this.latitude), c = this._globe.world[t.country];
+        let b = BOUNDS, metro = this.longitude > b.lonMin && this.longitude < b.lonMax && this.latitude > b.latMin && this.latitude < b.latMax;
+        return c && c.code === "FRA" && metro ? this._franceView() : t;
+    }
+
+    _setLayer(op) {       // opacité de la carte de France au-dessus du globe
+        if (!this._mapFrame) return;
+        this._mapFrame.opacity = Math.round(255 * clamp(op, 0, 1));
+        this._mapFrame.visible = op > 0;
+    }
+
+    _stopGlobe() {
+        if (this._globeTimer) GLib.source_remove(this._globeTimer);
+        this._globeTimer = 0;
+    }
+
+    _flyIntro() {
+        let d = this._placeView(), R0 = MAP_H * 0.41;
+        this._startFlight(d, null, 3000, u => {
+            let a = easeOut(u / 0.42), b = easeInOut((u - 0.42) / 0.58);
+            return {
+                lon: d.lon - 170 * (1 - easeOut(u)),
+                lat: 12 + (d.lat - 12) * easeInOut(u),
+                R: Math.exp(Math.log(14) + Math.log(R0 / 14) * a + Math.log(d.R / R0) * b),
+            };
+        });
+    }
+
+    // Départ du trajet : la ville affichée à l'ouverture de la carte (this._origin), pas le dernier résultat
+    // cliqué ; sauf pour revenir à cette ville. direct : le globe est déjà posé sur le point de départ.
+    _tripStart(prev) {
+        let same = (a, b) => Math.abs(a[0] - b[0]) < 1e-3 && Math.abs(a[1] - b[1]) < 1e-3;
+        let o = this._origin, from = !o || same(o, [this.longitude, this.latitude]) ? prev : o;
+        let r = [from[0], from[1], from[2]];
+        r.direct = same(from, prev) && !this._flight;
+        return r;
+    }
+
+    // Vol du cadrage courant vers d : recul d'autant plus grand que la distance est longue
+    _flyTo(d, from) {
+        if (!this.globe_animation) { this._arrive(d); return; }
+        let s = Object.assign({}, this._globe.view);
+        let dist = angleBetween(unitVec(s.lon, s.lat), unitVec(d.lon, d.lat));
+        if (from) dist = Math.max(dist, angleBetween(unitVec(from[0], from[1]), unitVec(this.longitude, this.latitude)));
+        let wrap = x => ((x % 360) + 540) % 360 - 180;
+        let gap = from ? angleBetween(unitVec(from[0], from[1]), unitVec(this.longitude, this.latitude)) : 0;
+        let isNear = gap < 25 * RAD;
+        if (gap > 1e-4 && (isNear || !from.direct)) {
+            // Lieux proches, ou globe posé ailleurs qu'au départ : cadrer d'abord tout le trajet, le tracer, puis aller au lieu
+            let A = unitVec(from[0], from[1]), Z = unitVec(this.longitude, this.latitude);
+            let M = gap > 3 ? Z : [0, 1, 2].map(i => A[i] + Z[i]), len = Math.hypot(M[0], M[1], M[2]);
+            let m = {
+                lon: Math.atan2(M[1], M[0]) / RAD, lat: Math.asin(M[2] / len) / RAD,
+                R: isNear ? Math.min(100000, 250 / gap) : 0.41 * MAP_H / Math.sin(clamp(gap * 0.75, 20 * RAD, Math.PI / 2)),
+            };
+            // e = 0 : cadrage v, e = 1 : trajet entier
+            let move = (v, e) => {
+                let away = angleBetween(unitVec(v.lon, v.lat), unitVec(m.lon, m.lat));
+                let r = Math.log(v.R) + Math.log(m.R / v.R) * e, k = 1 - e;
+                if (away < 25 * RAD) k *= Math.min(1, v.R / Math.exp(r));   // le trajet reste dans le cadre pendant le zoom
+                else r -= Math.max(0, Math.log(v.R * m.R) / 2 - Math.log(0.41 * MAP_H / Math.sin(Math.min(Math.PI / 2, away * 0.75)))) * Math.pow(Math.sin(Math.PI * e), 2);
+                return { lon: m.lon + wrap(v.lon - m.lon) * k, lat: m.lat + (v.lat - m.lat) * k, R: Math.exp(r) };
+            };
+            this._startFlight(d, from, isNear ? 3600 : 4200, u => u < 0.6 ? move(s, easeInOut(u / 0.32)) : move(d, 1 - easeInOut((u - 0.7) / 0.3)),
+                u => easeInOut((u - 0.26) / 0.26));
+            return;
+        }
+        let dlon = wrap(d.lon - s.lon);
+        let l0 = Math.log(s.R), l1 = Math.log(d.R);
+        let far = Math.log(0.41 * MAP_H / Math.sin(clamp(dist * 0.75, 20 * RAD, Math.PI / 2)));
+        let dip = Math.max(0, (l0 + l1) / 2 - far);
+        this._startFlight(d, from, 1500 + 1100 * Math.min(1, dist / 1.5), u => {
+            let e = easeInOut(u), w = Math.sin(Math.PI * u);
+            return { lon: s.lon + dlon * e, lat: s.lat + (d.lat - s.lat) * e, R: Math.exp(l0 + (l1 - l0) * e - dip * w * w) };
+        });
+    }
+
+    _startFlight(d, from, ms, path, trace) {     // trace : avancement du tracé (trajet proche)
+        this._stopGlobe();
+        let t0 = GLib.get_monotonic_time() / 1000, op0 = this._atFrance && !this._mapIntro ? 1 : 0;
+        this._globeDest = d;
+        this._loadWorldWx(d);
+        this._flight = { from, progress: 0, pulse: 0, u: 0, near: !!trace };
+        this._atFrance = false;
+        this._mapHover = null;
+        this._viewBtn.hide();
+        this._renderGlobeBadges();              // en vol : retirée
+        this._globeArea.show();
+        this._updateMapHint();
+        let step = () => {
+            let t = GLib.get_monotonic_time() / 1000 - t0, u = Math.min(1, t / ms);
+            this._globe.view = path(u);
+            this._flight.u = u;
+            this._flight.progress = (trace || easeInOut)(u);
+            this._flight.pulse = t / 1100;
+            let fade = d.france ? (t - ms) / 350 : (t >= ms ? 1 : 0);
+            this._setLayer(Math.max(op0 * (1 - t / 250), d.france ? fade : 0));
+            this._globeArea.queue_repaint();
+            return fade < 1;
+        };
+        step();
+        this._globeTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 20, () => {
+            try {
+                if (step()) return GLib.SOURCE_CONTINUE;
+                this._globeTimer = 0;
+                this._arrive(d);
+            } catch (e) {
+                this._globeTimer = 0;
+                global.logError(UUID + ": animation du globe " + e);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _endFlight() { if (this._flight) this._arrive(this._globeDest); }
+
+    // État final, sans animation
+    _arrive(d) {
+        this._stopGlobe();
+        this._flight = null;
+        this._globeDest = d;
+        this._loadWorldWx(d);
+        this._globe.view = { lon: d.lon, lat: d.lat, R: d.R };
+        this._atFrance = !!d.france;
+        this._setLayer(d.france ? 1 : 0);
+        this._globeArea.visible = !d.france;
+        this._globeArea.queue_repaint();
+        let abroad = !this._placeView().france;
+        this._viewBtn.label = d.france ? "Revenir à " + this.location_name : "Carte de France";
+        this._viewBtn.visible = !d.france || abroad;
+        this._renderGlobeBadges();
+        this._updateMapHint();
+    }
+
+    _paintGlobe(area) {
+        let cr = area.get_context();
+        try {
+            let f = this._flight, d = this._globeDest;
+            let tags = f && f.near && f.u > 0.22 && f.u < 0.8;      // noms des deux villes pendant le tracé
+            if (d) this._globe.paint(cr, {
+                fast: !!f, country: d.country, pin: [this.longitude, this.latitude], sun: subsolarVec(),
+                from: f && f.from, progress: f ? f.progress : 1, pulse: f ? f.pulse : 0.35,
+                fromName: tags ? f.from[2] : null,
+                name: tags || (!d.france && f && f.u > 0.8) ? this.location_name : null,
+            });
+            if (!f) paintLeads(cr, this._globeLeads);
+        } catch (e) { global.logError(UUID + ": globe " + e); }
+        cr.$dispose();
+    }
+
+    // Lieu affiché : météo du moment et accès aux prévisions
+    _renderPlaceCard() {
+        let card = this._placeCard;
+        if (!card) return;
+        card.destroy_all_children();
+        let cur = this._fc && this._fc.current;
+        let row = new St.BoxLayout({ style: "spacing: 10px;" });
+        if (cur) row.add_child(this._icon(wmoInfo(cur.weather_code, cur.is_day).icon, "m15-place-icon"));
+        else if (!this._error) row.add_child(makeSpinner(26));
+        let names = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER });
+        let n = label(this.location_name || "", "m15-place-name");
+        names.add_child(n);
+        names.add_child(label(cur ? wmoInfo(cur.weather_code, cur.is_day).desc : this._error ? "Météo non disponible" : "Chargement…", "m15-item-sub"));
+        row.add_child(names);
+        row.add_child(new St.Widget({ x_expand: true }));
+        if (cur) {
+            let t = label(round(cur.temperature_2m) + "°", "m15-place-temp");
+            t.y_align = Clutter.ActorAlign.CENTER;
+            row.add_child(t);
+        }
+        card.add_child(row);
+        if (this.location_state === "guessed")
+            card.add_child(this._para("Lieu estimé d'après votre fuseau horaire. Cherchez votre ville ci-dessous.", "m15-place-hint"));
+        let btn = new St.Button({ label: "Voir les prévisions", style_class: "m15-place-btn", track_hover: true, x_expand: true });
+        btn.connect("clicked", () => { this._page = "forecast"; this._render(); });
+        card.add_child(btn);
     }
 
     _regionTemps() {
@@ -1579,6 +2273,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
             cr.setLineWidth(1);
             cr.stroke();
 
+            paintLeads(cr, this._leads);
             // lieu sélectionné
             let [px, py] = P.fwd(this.longitude, this.latitude);
             if (px > 0 && px < W && py > 0 && py < H) {
@@ -1620,38 +2315,169 @@ class Meteo15Applet extends Applet.TextIconApplet {
         cr.$dispose();
     }
 
+    // Étiquette météo d'une ville : icône, température, nom
+    _makeBadge(name, cur, active) {
+        let box = new St.BoxLayout({ vertical: true });
+        let line = new St.BoxLayout({ style: "spacing: 1px;" });
+        if (cur) {
+            line.add_child(this._icon(wmoInfo(cur.weather_code, cur.is_day).icon, "m15-badge-icon"));
+            let t = label(round(cur.temperature_2m) + "°", "m15-badge-temp");
+            t.y_align = Clutter.ActorAlign.CENTER;
+            line.add_child(t);
+        } else {
+            line.add_child(label("•", "m15-badge-temp"));
+        }
+        line.x_align = Clutter.ActorAlign.CENTER;
+        box.add_child(line);
+        let nl = label(name, "m15-badge-name");
+        nl.x_align = Clutter.ActorAlign.CENTER;
+        box.add_child(nl);
+        let btn = new St.Button({ child: box, style_class: "m15-badge", track_hover: true });
+        if (active) btn.add_style_class_name("m15-badge-active");
+        return btn;
+    }
+
+    // Place une étiquette au plus près de (x, y) sans toucher les zones de taken ([x, y, l, h]).
+    // offPin : ne pas recouvrir le repère du lieu. Renvoie false si aucune place n'est libre à proximité.
+    _placeBadge(btn, x, y, taken, offPin, reach) {
+        let [, w] = btn.get_preferred_width(-1);
+        let [, h] = btn.get_preferred_height(w);
+        w = Math.ceil(w); h = Math.ceil(h);
+        let c = offPin ? [] : [[0, 0]], gap = 2;
+        if (offPin) c.push([0, -h / 2 - 11], [0, h / 2 + 11], [w / 2 + 11, 0], [-w / 2 - 11, 0]);
+        for (let r = 6; r <= (reach || 84); r += 6)
+            for (let k = 0; k < 16; k++) c.push([r * Math.cos(k * Math.PI / 8), r * Math.sin(k * Math.PI / 8)]);
+        for (let [dx, dy] of c) {
+            let bx = Math.round(clamp(x + dx - w / 2, 2, MAP_W - w - 2)), by = Math.round(clamp(y + dy - h / 2, 2, MAP_H - h - 2));
+            if (taken.some(t => bx < t[0] + t[2] + gap && t[0] < bx + w + gap && by < t[1] + t[3] + gap && t[1] < by + h + gap)) continue;
+            btn.set_position(bx, by);
+            taken.push([bx, by, w, h]);
+            return true;
+        }
+        return false;
+    }
+
     _renderMapBadges() {
         if (!this._mapFrame) return;
         for (let b of (this._badges || [])) b.destroy();
         this._badges = [];
-        CITIES.forEach((c, k) => {
-            let cur = this._cities ? this._cities[k] : null;
-            let box = new St.BoxLayout({ vertical: true });
-            let line = new St.BoxLayout({ style: "spacing: 1px;" });
-            if (cur) {
-                line.add_child(this._icon(wmoInfo(cur.weather_code, cur.is_day).icon, "m15-badge-icon"));
-                let t = label(round(cur.temperature_2m) + "°", "m15-badge-temp");
-                t.y_align = Clutter.ActorAlign.CENTER;
-                line.add_child(t);
-            } else {
-                line.add_child(label("•", "m15-badge-temp"));
-            }
-            line.x_align = Clutter.ActorAlign.CENTER;
-            box.add_child(line);
-            let nl = label(c.n, "m15-badge-name");
-            nl.x_align = Clutter.ActorAlign.CENTER;
-            box.add_child(nl);
-            let btn = new St.Button({ child: box, style_class: "m15-badge", track_hover: true });
-            if (Math.abs(c.lat - this.latitude) < 0.02 && Math.abs(c.lon - this.longitude) < 0.02) btn.add_style_class_name("m15-badge-active");
-            btn.connect("clicked", () => this._setLocation(c.n === "Clermont-Fd" ? "Clermont-Ferrand" : c.n, "France", c.lat, c.lon));
+        this._leads = [];
+        this._badgeFc = this._fc;
+        // zones réservées : légende, bouton « Revenir à… »
+        let taken = [[8, MAP_H - 40, 164, 34]];
+        let [px, py] = this._proj.fwd(this.longitude, this.latitude);
+        let here = px > 0 && px < MAP_W && py > 0 && py < MAP_H;
+        let abroad = this._globeArea && !this._placeView().france;
+        if (abroad) { here = false; taken.push([8, 8, 220, 36]); }
+        let isHere = c => Math.abs(c.lat - this.latitude) < 0.02 && Math.abs(c.lon - this.longitude) < 0.02;
+
+        // le lieu choisi est placé en premier, puis les villes
+        let items = CITIES.map((c, k) => ({
+            n: c.n, x: c.lon, y: c.lat, cur: this._cities ? this._cities[k] : null, active: here && isHere(c),
+            go: () => this._setLocation(c.n === "Clermont-Fd" ? "Clermont-Ferrand" : c.n, "France", c.lat, c.lon),
+        }));
+        if (here) {
+            taken.push([px - 7, py - 7, 14, 14]);
+            let k = items.findIndex(i => i.active);
+            let it = k >= 0 ? items.splice(k, 1)[0] : {
+                n: this.location_name, active: true, go: () => { this._page = "forecast"; this._render(); },
+            };
+            it.x = this.longitude; it.y = this.latitude;
+            if (this._fc && this._fc.current) it.cur = this._fc.current;
+            items.unshift(it);
+        }
+        for (let it of items) {
+            let [x, y] = this._proj.fwd(it.x, it.y);
+            let btn = this._makeBadge(it.n, it.cur, it.active);
+            btn.connect("clicked", it.go);
             this._mapFrame.add_child(btn);
-            let [x, y] = this._proj.fwd(c.lon, c.lat);
-            let [, nat_w] = btn.get_preferred_width(-1);
-            let [, nat_h] = btn.get_preferred_height(nat_w);
-            btn.set_position(Math.round(Math.max(2, Math.min(MAP_W - nat_w - 2, x - nat_w / 2))),
-                Math.round(Math.max(2, Math.min(MAP_H - nat_h - 2, y - nat_h / 2))));
+            if (!this._placeBadge(btn, x, y, taken, it.active)) { btn.destroy(); continue; }
             this._badges.push(btn);
-        });
+            let [bx, by, w, h] = taken[taken.length - 1];
+            // étiquette décalée : trait jusqu'à la position réelle de la ville
+            if (!it.active && (x < bx || x > bx + w || y < by || y > by + h))
+                this._leads.push([x, y, clamp(x, bx, bx + w), clamp(y, by, by + h)]);
+        }
+        if (this._mapArea) this._mapArea.queue_repaint();
+    }
+
+    // À l'étranger : étiquettes météo du lieu choisi et des grandes villes, posées sur le globe à l'arrivée
+    _renderGlobeBadges() {
+        for (let b of (this._globeBadges || [])) b.destroy();
+        this._globeBadges = [];
+        this._globeLeads = [];
+        let d = this._globeDest;
+        if (!this._globeArea || this._flight || this._atFrance || !d) return;
+        let [px, py] = this._globe.project(this.longitude, this.latitude);
+        let taken = [[8, 8, 130, 36], [px - 7, py - 7, 14, 14]];
+        let add = (name, cur, x, y, active, go) => {
+            let btn = this._makeBadge(name, cur, active);
+            btn.connect("clicked", go);
+            this._globeArea.get_parent().add_child(btn);
+            if (!this._placeBadge(btn, x, y, taken, active, active ? 84 : 36)) { btn.destroy(); return; }
+            this._globeBadges.push(btn);
+            let [bx, by, w, h] = taken[taken.length - 1];
+            if (!active && (x < bx || x > bx + w || y < by || y > by + h))
+                this._globeLeads.push([x, y, clamp(x, bx, bx + w), clamp(y, by, by + h)]);
+        };
+        add(this.location_name, this._fc && this._fc.current, px, py, true, () => { this._page = "forecast"; this._render(); });
+        let wx = this._worldWx && this._worldWx[this._viewKey(d)];
+        for (let c of (wx && wx.cities || [])) {
+            let [x, y] = this._globe.project(c.lon, c.lat);
+            if (Math.hypot(x - px, y - py) < 45) continue;             // déjà représentée par le lieu choisi
+            add(c.name, c.cur, x, y, false, () => this._setLocation(c.name, c.sub, c.lat, c.lon));
+        }
+        this._globeArea.queue_repaint();
+    }
+
+    _viewKey(d) { return [d.lon.toFixed(1), d.lat.toFixed(1), Math.round(d.R)].join(","); }
+
+    // Villes à montrer dans le cadrage d : celles du pays d'abord (capitale, puis population), espacées,
+    // complétées par quelques voisines.
+    _citiesInView(d) {
+        if (!this._worldCities) {
+            let [, bytes] = GLib.file_get_contents(this._dir + "/worldcities.json");
+            this._worldCities = JSON.parse(new TextDecoder().decode(bytes));
+        }
+        let g = this._globe, saved = g.view, out = [];
+        let code = d.country >= 0 ? g.world[d.country].code : null, names = {};
+        for (let c of g.world) names[c.code] = c.name;
+        g.view = { lon: d.lon, lat: d.lat, R: d.R };
+        let pick = (own, max) => {
+            for (let [name, lat, lon, cc] of this._worldCities) {
+                if (out.length >= max) return;
+                if ((cc === code) !== own) continue;
+                let [x, y, z] = g.project(lon, lat);
+                if (z <= 0 || x < 22 || x > MAP_W - 22 || y < 20 || y > MAP_H - 20) continue;
+                if (out.some(o => Math.abs(o.x - x) < 66 && Math.abs(o.y - y) < 44)) continue;
+                out.push({ name, lat, lon, sub: names[cc] || "", x, y });
+            }
+        };
+        pick(true, 14);
+        pick(false, Math.min(18, out.length + 8));
+        g.view = saved;
+        return out;
+    }
+
+    // Une seule requête pour toutes les villes du cadrage, lancée dès le départ du vol ; gardée 20 min
+    async _loadWorldWx(d) {
+        if (d.france) return;
+        let key = this._viewKey(d), all = this._worldWx = this._worldWx || {};
+        if (all[key] && Date.now() - all[key].time < 20 * 60 * 1000) return;
+        let entry = all[key] = { time: Date.now(), cities: null };
+        try {
+            let list = this._citiesInView(d);
+            if (!list.length) return;
+            let data = await this._getJSON("https://api.open-meteo.com/v1/forecast?latitude=" + list.map(c => c.lat).join(",") +
+                "&longitude=" + list.map(c => c.lon).join(",") + "&current=temperature_2m,weather_code,is_day,precipitation,cloud_cover&timezone=auto");
+            if (!Array.isArray(data)) data = [data];
+            list.forEach((c, k) => { c.cur = data[k] ? cleanCurrent(data[k].current) : null; });
+            entry.cities = list.filter(c => c.cur);
+            if (this._globeDest && this._page === "map" && this._viewKey(this._globeDest) === key) this._renderGlobeBadges();
+        } catch (e) {
+            delete all[key];
+            global.logError(UUID + ": villes du globe " + e);
+        }
     }
 
     async _pickOnMap(x, y) {
@@ -1744,7 +2570,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
         for (let r of results) this._results.add_child(this._placeItem(r, false));
     }
 
-    _chooseResult(r) { this._setLocation(r.name, r.sub, r.lat, r.lon); }
+    _chooseResult(r) { this._setLocation(r.name, r.sub, r.lat, r.lon, true); }
 
     _placeItem(p, isFav) {
         let row = new St.BoxLayout({ style_class: "m15-item-row", style: "spacing: 8px;", x_expand: true, x_align: Clutter.ActorAlign.START });
@@ -1843,7 +2669,7 @@ class Meteo15Applet extends Applet.TextIconApplet {
             let main = new St.Button({ child: inner, style_class: "m15-favmenu-item", track_hover: true, x_expand: true, x_fill: true });
             main.connect("clicked", () => {
                 this._favOpen = false;
-                this._setLocation(f.name, f.sub, f.lat, f.lon);
+                this._setLocation(f.name, f.sub, f.lat, f.lon, true);
             });
             row.add_child(main);
 
@@ -1880,5 +2706,5 @@ class Meteo15Applet extends Applet.TextIconApplet {
 }
 
 function main(metadata, orientation, panelHeight, instanceId) {
-    return new Meteo15Applet(metadata, orientation, panelHeight, instanceId);
+    return new AtlasMeteoApplet(metadata, orientation, panelHeight, instanceId);
 }

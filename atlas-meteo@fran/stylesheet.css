@@ -1,4 +1,4 @@
-/* ---------- Météo 15 jours : thème sombre "glass" indépendant du thème du bureau ---------- */
+/* ---------- Atlas Meteo : thème sombre "glass" indépendant du thème du bureau ---------- */
 
 .m15-root {
     background-gradient-direction: vertical;
@@ -13,6 +13,9 @@
 
 /* ----- En-tête ----- */
 .m15-header { spacing: 10px; }
+.m15-brand { padding-right: 14px; margin-right: 4px; border-right: 1px solid rgba(255,255,255,0.15); }
+.m15-brand-name { font-size: 14px; font-weight: bold; color: #4fc3f7; padding-top: 4px; }
+.m15-brand-version { font-size: 11px; color: #7f93ae; }
 .m15-loc-icon { color: #ff6b6b; icon-size: 22px; padding-top: 3px; }
 .m15-loc-name { font-size: 20px; font-weight: bold; color: #ffffff; }
 .m15-loc-sub { font-size: 11.5px; color: #8fa3bf; }
@@ -66,6 +69,8 @@
 .m15-rain-summary { font-size: 14px; font-weight: bold; color: #ffffff; }
 .m15-rain-dry { color: #9be7a8; }
 .m15-rain-wet { color: #6fd0ff; }
+.m15-rain-none { color: #9fb2cc; }
+.m15-rain-note { font-size: 12px; color: #8fa3bf; }
 .m15-rain-source { font-size: 10px; color: #6c7f99; }
 
 /* ----- Heure par heure ----- */
@@ -115,6 +120,39 @@
 .m15-badge-temp { font-size: 12px; font-weight: bold; color: #ffffff; }
 .m15-badge-name { font-size: 9px; color: #b9c8dd; text-align: center; }
 .m15-map-hint { font-size: 11px; color: #8fa3bf; }
+
+.m15-view-btn {
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: rgba(9,16,30,0.82);
+    border: 1px solid rgba(255,255,255,0.22);
+}
+.m15-view-btn:hover { background-color: rgba(79,195,247,0.55); border-color: #4fc3f7; }
+
+.m15-place {
+    spacing: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.m15-place-icon { icon-size: 38px; }
+.m15-place-name { font-size: 14px; font-weight: bold; color: #ffffff; }
+.m15-place-temp { font-size: 24px; font-weight: bold; color: #ffffff; }
+.m15-place-hint { font-size: 11.5px; color: #ffd54f; }
+.m15-place-btn {
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: rgba(79,195,247,0.28);
+    border: 1px solid rgba(79,195,247,0.5);
+}
+.m15-place-btn:hover { background-color: rgba(79,195,247,0.5); }
 
 .m15-side { spacing: 10px; width: 330px; }
 .m15-entry {

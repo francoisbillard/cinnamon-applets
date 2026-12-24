@@ -10,7 +10,7 @@
         "sec-location": {
             "type": "section",
             "title": "Lieu",
-            "keys": ["location-name", "location-sub", "latitude", "longitude", "location-help"]
+            "keys": ["location-name", "location-sub", "latitude", "longitude", "location-help", "globe-animation"]
         },
         "sec-panel": {
             "type": "section",
@@ -39,7 +39,6 @@
         "min": -90,
         "max": 90,
         "step": 0.0001,
-        "digits": 4,
         "units": "°",
         "description": "Latitude"
     },
@@ -49,13 +48,17 @@
         "min": -180,
         "max": 180,
         "step": 0.0001,
-        "digits": 4,
         "units": "°",
         "description": "Longitude"
     },
     "location-help": {
         "type": "label",
         "description": "Astuce : le plus simple est de choisir le lieu depuis la carte ou la recherche de l'applet."
+    },
+    "globe-animation": {
+        "type": "switch",
+        "default": true,
+        "description": "Animer le globe terrestre à l'ouverture de la carte et au changement de lieu"
     },
     "show-temp": {
         "type": "switch",
@@ -89,6 +92,10 @@
         "step": 1,
         "units": "min",
         "description": "Actualisation de la pluie dans l'heure"
+    },
+    "location-state": {
+        "type": "generic",
+        "default": "new"
     },
     "favorites": {
         "type": "generic",
