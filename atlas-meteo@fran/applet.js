@@ -2935,9 +2935,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     // Cadrage du lieu affiché : carte de France en métropole, sinon son pays sur le globe
-    _cityView() {                               // lieu choisi : centré, avec ses environs (de 120 à 350 km autour)
+    _cityView() {                               // lieu choisi : centré, avec ses environs (de 200 à 650 km autour)
         let t = this._globe.target(this.longitude, this.latitude), r = this._globe.find(this.longitude, this.latitude);
-        let ang = clamp((r ? r.ang : 0) * 0.25, 1.1 * RAD, 3.2 * RAD);
+        let ang = clamp((r ? r.ang : 0) * 0.45, 2 * RAD, 6 * RAD);
         return { lon: this.longitude, lat: this.latitude, R: 0.42 * MAP_H / Math.sin(ang), country: t.country };
     }
 
@@ -2977,7 +2977,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let dist = angleBetween(unitVec(s.lon, s.lat), unitVec(d.lon, d.lat));
         let dlon = ((d.lon - s.lon) % 360 + 540) % 360 - 180;
         let l0 = Math.log(s.R), l1 = Math.log(d.R);
-        let far = Math.log(0.41 * MAP_H / Math.sin(clamp(dist * 0.3, 0.01, Math.PI / 2)));
+        let far = Math.log(0.41 * MAP_H / Math.sin(clamp(dist * 0.5, 0.01, Math.PI / 2)));
         let dip = Math.max(0, Math.min(l0, l1) - far);
         this._startFlight(d, 1300 + 1300 * Math.min(1, dist / 1.5), u => {
             let e = easeInOut(u), w = Math.sin(Math.PI * u);
