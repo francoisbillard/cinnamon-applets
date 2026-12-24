@@ -54,6 +54,14 @@
 }
 .m15-card-title-accent { color: #4fc3f7; }
 
+/* ----- Alertes officielles ----- */
+.m15-alert-banner { background-color: rgba(255,255,255,0.07); border: 1px solid; border-radius: 10px; padding: 7px 12px; }
+.m15-alert-banner:hover { background-color: rgba(255,255,255,0.13); }
+.m15-alert-chip { border-radius: 8px; }
+.m15-alert-title { font-size: 14px; font-weight: bold; color: #ffffff; }
+.m15-alert-when { font-size: 12px; color: #c3d0e2; }
+.m15-alert-more { font-size: 12px; color: #4fc3f7; }
+
 /* ----- Conditions actuelles ----- */
 .m15-now { spacing: 14px; }
 .m15-now-temp { font-size: 50px; font-weight: 300; color: #ffffff; }

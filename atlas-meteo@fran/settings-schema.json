@@ -15,7 +15,7 @@
         "sec-panel": {
             "type": "section",
             "title": "Panneau et alertes",
-            "keys": ["show-temp", "show-rain-hint", "rain-notify"]
+            "keys": ["show-temp", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
         },
         "sec-refresh": {
             "type": "section",
@@ -74,6 +74,21 @@
         "type": "switch",
         "default": true,
         "description": "Notification quand la pluie arrive dans l'heure"
+    },
+    "show-alerts": {
+        "type": "switch",
+        "default": true,
+        "description": "Afficher les alertes météo officielles (Europe, États-Unis)"
+    },
+    "alert-notify": {
+        "type": "switch",
+        "default": true,
+        "dependency": "show-alerts",
+        "description": "Notification pour une alerte orange ou rouge"
+    },
+    "alerts-seen": {
+        "type": "generic",
+        "default": []
     },
     "refresh-minutes": {
         "type": "spinbutton",

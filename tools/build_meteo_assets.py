@@ -2,7 +2,8 @@
 """Génère les ressources de l'applet : données de la carte de France et icônes météo SVG.
 
 Usage (depuis la racine du dépôt) :
-  python3 tools/build_meteo_assets.py [<regions.geojson> [<ne_50m_admin_0_countries.geojson> <ne_110m_admin_0_countries.geojson> [<ne_10m_populated_places.geojson>]]]
+  python3 tools/build_meteo_assets.py [<regions.geojson> [<ne_50m_admin_0_countries.geojson> <ne_110m_admin_0_countries.geojson> [<ne_10m_populated_places.geojson>
+    [<MeteoAlarm_Geocodes.json> <MeteoAlarm_Geocodes-Aliases.csv>]]]]
 """
 import json
 import os
@@ -244,6 +245,36 @@ def build_icons():
     print("icônes :", len(ICONS), "dans", d)
 
 
+def build_alert_zones(geocodes, aliases):
+    """Zones d'alerte européennes (EMMA_ID) : [code, [codes équivalents], [contours lon,lat…]].
+
+    L'Allemagne est exclue (alertes DWD interrogées par coordonnées)."""
+    import csv
+    alias = {}
+    with open(aliases, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            alias.setdefault(row["CODE"], []).append(row["ALIAS_CODE"])
+    out = []
+    for feat in json.load(open(geocodes, encoding="utf-8"))["features"]:
+        code, geom = feat["properties"]["code"], feat["geometry"]
+        if feat["properties"]["country"] == "DE":
+            continue
+        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+        rings = []
+        for poly in polys:
+            ring = simplify([p[:2] for p in poly[0]], 0.012)
+            if len(ring) >= 4:
+                rings.append([round(v, 2) for p in ring[:-1] for v in p])
+        if not rings:  # très petite zone : contour d'origine
+            rings = [[round(v, 3) for p in max((q[0] for q in polys), key=len)[:-1] for v in p[:2]]]
+        out.append([code, sorted(set(alias.get(code, []))), rings])
+    # Source : EUMETNET - MeteoAlarm
+    dst = os.path.join(APPLET, "alertzones.json")
+    with open(dst, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    print("zones d'alerte :", dst, os.path.getsize(dst), "octets,", len(out), "zones")
+
+
 # --------------------------------------------------------------------------- logo
 def globe_path(cx, cy, r, lon0, lat0):
     """Continents en projection orthographique, d'après worldmap.json (contours grossiers)."""
@@ -311,5 +342,7 @@ if __name__ == "__main__":
         build_world(sys.argv[2], sys.argv[3])
     if len(sys.argv) > 4:
         build_cities(sys.argv[4])
+    if len(sys.argv) > 6:
+        build_alert_zones(sys.argv[5], sys.argv[6])
     build_icons()
     build_logo()

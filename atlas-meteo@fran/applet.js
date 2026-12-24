@@ -18,6 +18,8 @@ const Pango = imports.gi.Pango;
 const PangoCairo = imports.gi.PangoCairo;
 const Cairo = imports.cairo;
 
+const { fetchAlerts } = require("./alerts.js");
+
 const UUID = "atlas-meteo@fran";
 const UA = "Cinnamon-Atlas-Meteo/1.1";
 
@@ -36,6 +38,16 @@ const WMO = {
     77: ["Grains de neige", "snow"], 80: ["Averses faibles", "showers"], 81: ["Averses", "showers"],
     82: ["Averses violentes", "heavy-rain"], 85: ["Averses de neige", "snow"], 86: ["Fortes averses de neige", "snow"],
     95: ["Orages", "thunder"], 96: ["Orages avec grêle", "thunder"], 99: ["Orages violents avec grêle", "thunder"],
+};
+// Alertes officielles : couleurs communes aux services européens
+const ALERT_LEVELS = {
+    2: { name: "Vigilance jaune", color: "#ffd54f" },
+    3: { name: "Alerte orange", color: "#ff9d3b" },
+    4: { name: "Alerte rouge", color: "#ff5a52" },
+};
+const ALERT_TYPES = {
+    wind: "Vent", snow: "Neige et verglas", storm: "Orages", fog: "Brouillard", heat: "Forte chaleur", cold: "Grand froid",
+    coast: "Mer et littoral", fire: "Feux de forêt", avalanche: "Avalanches", rain: "Fortes pluies", flood: "Inondation", other: "",
 };
 const DAY_NIGHT = { clear: 1, partly: 1, showers: 1 };
 
@@ -611,6 +623,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         for (let k of ["show-temp", "show-rain-hint"])
             this.settings.bind(k, k.replace(/-/g, "_"), () => this._updatePanel());
         this.settings.bind("rain-notify", "rain_notify");
+        this.settings.bind("alert-notify", "alert_notify");
+        this.settings.bind("alerts-seen", "alerts_seen");
+        this.settings.bind("show-alerts", "show_alerts", () => { this._refreshAlerts(); this._updatePanel(); this._renderIfOpen(); });
         this.settings.bind("globe-animation", "globe_animation");
         this.settings.bind("refresh-minutes", "refresh_minutes", () => this._schedule());
         this.settings.bind("nowcast-minutes", "nowcast_minutes", () => this._schedule());
@@ -728,7 +743,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._retryTimers = {};
     }
 
-    _getJSON(url) {
+    async _getJSON(url) {
+        return JSON.parse(await this._getText(url));
+    }
+
+    _getText(url) {
         return new Promise((resolve, reject) => {
             let msg = Soup.Message.new("GET", url);
             if (!msg) { reject(new Error("URL invalide")); return; }
@@ -737,7 +756,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                     let bytes = s.send_and_read_finish(res);
                     let status = msg.get_status();
                     if (status !== 200) throw new Error("HTTP " + status);
-                    resolve(JSON.parse(new TextDecoder().decode(bytes.get_data())));
+                    resolve(new TextDecoder().decode(bytes.get_data()));
                 } catch (e) { reject(e); }
             });
         });
@@ -907,13 +926,165 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._refreshEnsemble();
         this._refreshForecast();
         this._refreshNowcast();
+        this._refreshAlerts();
+    }
+
+    /* ---------------------------------------------------------------- alertes officielles */
+
+    _alertZones() {
+        if (!this._zones) {
+            let [, bytes] = GLib.file_get_contents(this._dir + "/alertzones.json");
+            this._zones = JSON.parse(new TextDecoder().decode(bytes));
+        }
+        return this._zones;
+    }
+
+    // this._alerts : undefined = en cours, null = pas de source pour ce pays, "error", sinon liste
+    async _refreshAlerts() {
+        let key = this._locKey();
+        if (this._alertsKey !== key) { this._alerts = undefined; this._alertsKey = key; }
+        if (!this.show_alerts) { this._outcome("al", true); return; }
+        try {
+            let g = this._loadGlobe(), r = g && g.find(this.longitude, this.latitude);
+            let list = await fetchAlerts({
+                country: r ? g.world[r.country].code : "", lon: this.longitude, lat: this.latitude, lang: "fr",
+                text: url => this._getText(url), zones: () => this._alertZones(),
+            });
+            if (key !== this._locKey()) return;
+            this._alerts = list;
+            this._outcome("al", true);
+            this._maybeNotifyAlerts();
+        } catch (e) {
+            if (key !== this._locKey()) return;
+            global.logError(UUID + ": alertes " + e);
+            this._outcome("al", false, () => this._refreshAlerts());
+            // une alerte déjà connue reste affichée jusqu'à son terme
+            if (!Array.isArray(this._alerts) || !this._alerts.length) this._alerts = "error";
+        }
+        this._updatePanel();
+        if (this._page === "alerts" && this.menu.isOpen) this._render();
+        else this._renderIfOpen();
+    }
+
+    _activeAlerts() {
+        let now = Date.now() / 1000;
+        return this.show_alerts && Array.isArray(this._alerts) && this._alertsKey === this._locKey()
+            ? this._alerts.filter(a => !a.end || a.end > now) : [];
+    }
+
+    // Une seule notification par alerte orange ou rouge, y compris après un redémarrage
+    _maybeNotifyAlerts() {
+        if (!this.alert_notify || this.menu.isOpen) return;
+        let seen = this.alerts_seen || [];
+        let fresh = this._activeAlerts().filter(a => a.level >= 3 && !seen.includes(a.id));
+        if (!fresh.length) return;
+        this.alerts_seen = seen.concat(fresh.map(a => a.id)).slice(-40);
+        let a = fresh[0];
+        try {
+            Main.notify("⚠ " + this.location_name + " : " + ALERT_LEVELS[a.level].name.toLowerCase(),
+                fresh.map(f => f.title + " (" + this._alertPeriod(f) + ")").join("\n"));
+        } catch (e) { global.logError(e); }
+    }
+
+    _alertPeriod(a) {
+        let now = Date.now() / 1000, off = this._fc ? this._fc.utc_offset_seconds || 0 : 0;
+        let today = Math.floor((now + off) / 86400);
+        let at = t => {
+            let d = new Date((t + off) * 1000), day = Math.floor((t + off) / 86400) - today;
+            let h = fmtHour(t + off, true);
+            return (day === 0 ? "" : day === 1 ? "demain " : JOURS[d.getUTCDay()].toLowerCase() + " " + d.getUTCDate() + " ") + h;
+        };
+        if (!a.end) return a.start && a.start > now ? "à partir de " + at(a.start) : "en cours";
+        return a.start && a.start > now ? at(a.start) + " → " + at(a.end) : "en cours, jusqu'à " + at(a.end);
+    }
+
+    _alertChip(level, size) {
+        let box = new St.Bin({ style_class: "m15-alert-chip", y_align: Clutter.ActorAlign.CENTER,
+            style: "background-color: " + ALERT_LEVELS[level].color + "; width: " + size + "px; height: " + size + "px;" });
+        box.set_child(new St.Icon({ icon_name: "dialog-warning-symbolic", icon_size: Math.round(size * 0.58), style: "color: #10192a;" }));
+        return box;
+    }
+
+    // Bandeau au-dessus des prévisions : la plus grave, et le nombre des autres
+    _buildAlertBanner(list) {
+        let a = list[0], lv = ALERT_LEVELS[a.level];
+        let row = new St.BoxLayout({ style: "spacing: 12px;", x_expand: true });
+        row.add_child(this._alertChip(a.level, 26));
+        let title = label(a.title, "m15-alert-title");
+        title.y_align = Clutter.ActorAlign.CENTER;
+        title.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        row.add_child(title);
+        let when = label(this._alertPeriod(a), "m15-alert-when");
+        when.y_align = Clutter.ActorAlign.CENTER;
+        row.add_child(when);
+        row.add_child(new St.Widget({ x_expand: true }));
+        let more = label((list.length > 1 ? "+ " + (list.length - 1) + (list.length > 2 ? " autres" : " autre") + " · " : "") + "Détails ›", "m15-alert-more");
+        more.y_align = Clutter.ActorAlign.CENTER;
+        row.add_child(more);
+        let b = new St.Button({ child: row, style_class: "m15-alert-banner", track_hover: true, x_expand: true, x_fill: true,
+            style: "border-color: " + lv.color + ";" });
+        b.connect("clicked", () => { this._page = "alerts"; this._render(); });
+        return b;
+    }
+
+    // Une ligne discrète quand il n'y a rien à signaler ou rien de disponible
+    _alertStatus() {
+        if (!this.show_alerts || this._activeAlerts().length) return null;
+        if (this._alerts === undefined) return "Alertes officielles : chargement…";
+        if (this._alerts === null) return "Alertes officielles : non disponible pour ce pays";
+        if (this._alerts === "error") return "Alertes officielles : non disponible, nouvel essai dans un instant";
+        return "Alertes officielles : aucune en cours";
+    }
+
+    _renderAlertsPage() {
+        let list = this._activeAlerts();
+        let wrap = new St.BoxLayout({ vertical: true, style: "width: 1050px; spacing: 12px;" });
+        wrap.add_child(label("ALERTES OFFICIELLES — " + this.location_name.toUpperCase(), "m15-card-title"));
+        if (!list.length) wrap.add_child(label(this._alertStatus() || "Alertes désactivées dans les paramètres.", "m15-doc-text"));
+        let col = new St.BoxLayout({ vertical: true, style: "spacing: 12px; padding-right: 12px;" });
+        for (let a of list) {
+            let card = this._card(null);
+            let head = new St.BoxLayout({ style: "spacing: 12px;" });
+            head.add_child(this._alertChip(a.level, 34));
+            let t = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER });
+            t.add_child(label(a.title, "m15-alert-title"));
+            t.add_child(label([ALERT_LEVELS[a.level].name, ALERT_TYPES[a.type], a.area, this._alertPeriod(a)].filter(x => x).join(" · "), "m15-alert-when"));
+            head.add_child(t);
+            card.add_child(head);
+            // texte officiel : toujours affiché en entier
+            let full = t => {
+                let l = this._para(t);
+                l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                l.clutter_text.single_line_mode = false;
+                l.style = "width: 980px;";
+                return l;
+            };
+            if (a.text) card.add_child(full(a.text));
+            if (a.advice) {
+                card.add_child(label("CONSEILS", "m15-card-title"));
+                card.add_child(full(a.advice));
+            }
+            let foot = new St.BoxLayout({ style: "spacing: 14px;" });
+            let src = label("Source : " + (a.sender && a.sender !== a.source ? a.sender + ", via " : "") + a.source, "m15-rain-source");
+            src.y_align = Clutter.ActorAlign.CENTER;
+            foot.add_child(src);
+            if (/^https?:\/\//.test(a.url)) foot.add_child(this._link("Site officiel ↗", a.url));
+            card.add_child(foot);
+            col.add_child(card);
+        }
+        let scroll = new St.ScrollView({ hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.AUTOMATIC,
+            style: "max-height: 560px;", x_expand: true });
+        scroll.add_actor(col);
+        if (list.length) wrap.add_child(scroll);
+        wrap.add_child(label("Les alertes proviennent des services météo nationaux et peuvent arriver avec retard : en cas de danger, suivez les consignes des autorités.", "m15-rain-note"));
+        this._body.add_child(wrap);
     }
 
     _schedule() {
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
         this._timers.fc = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, Math.max(5, this.refresh_minutes) * 60, () => {
-            this._refreshForecast(); this._refreshEnsemble(); return GLib.SOURCE_CONTINUE;
+            this._refreshForecast(); this._refreshEnsemble(); this._refreshAlerts(); return GLib.SOURCE_CONTINUE;
         });
         this._timers.nc = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, Math.max(5, this.nowcast_minutes) * 60, () => {
             this._refreshNowcast(); return GLib.SOURCE_CONTINUE;
@@ -1045,8 +1216,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (nc.raining) txt += (txt ? " " : "") + "☔";
             else if (nc.startAt && nc.startAt < nc.now + 3600) txt += (txt ? " " : "") + "☂ " + fmtHour(nc.startAt, true);
         }
+        let alerts = this._activeAlerts();
+        if (alerts.length && alerts[0].level >= 3) txt = "⚠" + (txt ? " " + txt : "");
         this.set_applet_label(this._isVertical() ? "" : txt);
         let tip = this.location_name + " — " + info.desc + ", " + round(c.temperature_2m) + " °C";
+        for (let a of alerts.slice(0, 3)) tip += "\n⚠ " + a.title + " (" + this._alertPeriod(a) + ")";
         if (nc && nc.summary) tip += "\n" + (nc.unavailable ? "Pluie dans l'heure : non disponible" : nc.summary);
         this.set_applet_tooltip(tip);
     }
@@ -1274,6 +1448,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (this._page === "map") this._renderMapPage();
             else if (this._page === "about") this._renderAboutPage();
             else if (this._page === "doc") this._renderDocPage();
+            else if (this._page === "alerts") this._renderAlertsPage();
             else this._renderForecastPage();
         } catch (e) {
             global.logError(UUID + ": rendu " + e + "\n" + e.stack);
@@ -1334,7 +1509,13 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let right = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: 556px;" });
         cols.add_child(left);
         cols.add_child(right);
-        this._body.add_child(cols);
+        let alerts = this._activeAlerts();
+        if (alerts.length) {
+            let wrap = new St.BoxLayout({ vertical: true, style: "spacing: 12px;" });
+            wrap.add_child(this._buildAlertBanner(alerts));
+            wrap.add_child(cols);
+            this._body.add_child(wrap);
+        } else this._body.add_child(cols);
 
         left.add_child(this._buildCurrentCard());
         left.add_child(this._buildRainCard());
@@ -1406,6 +1587,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         }
         row.add_child(grid);
         card.add_child(row);
+        let status = this._alertStatus();
+        if (status) card.add_child(label(status, "m15-rain-source"));
         return card;
     }
 
@@ -1897,7 +2080,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         info.add_child(label("Version " + (this._meta.version || "1.0") + " · applet Cinnamon · " + UUID, "m15-about-version"));
         // deux lignes courtes : le retour à la ligne automatique n'est pas fiable dans une rangée horizontale
         info.add_child(label("Prévisions sur 15 jours, pluie dans l'heure au quart d'heure, indice de confiance, globe animé et carte de France.", "m15-doc-text m15-about-desc"));
-        info.add_child(label("Aucune clé d'API ni compte : seules les coordonnées du lieu affiché sont envoyées aux services de données.", "m15-doc-text m15-about-desc"));
+        info.add_child(label("Aucune clé d'API ni compte : seuls les coordonnées des lieux affichés et le texte de vos recherches sont envoyés aux services de données.", "m15-doc-text m15-about-desc"));
         for (let l of info.get_children()) this._fitLabel(l);
         card.add_child(info);
         wrap.add_child(card);
@@ -1908,6 +2091,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         c1.add_child(this._docBlock("Crédits des données", [
             "Données météo : Open-Meteo.com, sous licence CC BY 4.0.",
             "Modèles numériques : Météo-France (AROME, ARPEGE), ECMWF (IFS et ensemble ENS), DWD (ICON), NOAA (GFS).",
+            "Alertes : EUMETNET – MeteoAlarm (CC BY 4.0), DWD via Bright Sky, National Weather Service.",
             "Géographie : contours des régions IGN Admin Express via france-geojson, API Découpage administratif (geo.api.gouv.fr) : Licence Ouverte 2.0 / Etalab. Pays et villes du monde : Natural Earth (domaine public). Recherche de lieux : GeoNames (CC BY 4.0).",
         ], ["open-meteo.com ↗", "https://open-meteo.com/"]));
         c2.add_child(this._docBlock("Conception", [
@@ -1941,6 +2125,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         c1.add_child(this._docBlock("Indice de confiance", [
             "API Ensemble d'Open-Meteo, modèle ECMWF IFS ENS (0,25°) : 51 scénarios calculés avec des conditions de départ légèrement différentes, sur 15 jours. Plus ils concordent, plus la prévision est fiable.",
             "Score = 55 % accord sur les températures (écart-type des max et min entre scénarios) + 45 % accord sur la pluie (part de scénarios à 1 mm ou plus, 50/50 = incertain). Ramené sur une échelle de 1 à 5.",
+        ]));
+        c1.add_child(this._docBlock("Alertes officielles", [
+            "Europe : MeteoAlarm (EUMETNET), qui réunit les services nationaux, dont la vigilance Météo-France par département. Allemagne : DWD via Bright Sky. États-Unis : National Weather Service. Ailleurs, l'applet affiche « non disponible ». Un « ⚠ » apparaît dans le panneau à partir du niveau orange.",
         ]));
         c1.add_child(this._docBlock("Carte et recherche", [
             "Températures des villes : Open-Meteo. Commune sous le clic : geo.api.gouv.fr. Recherche par nom : géocodage Open-Meteo (GeoNames) ; par code postal : geo.api.gouv.fr. Contours : IGN via france-geojson (régions), Natural Earth (globe et villes du monde).",
