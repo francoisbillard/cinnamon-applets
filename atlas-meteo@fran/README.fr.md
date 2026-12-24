@@ -36,7 +36,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 
 ## Prérequis
 
-- **Linux Mint** avec le bureau **Cinnamon**, ou toute distribution qui utilise Cinnamon. Testé sur Linux Mint 22.3 avec Cinnamon 6.6.
+- **Linux Mint** avec le bureau **Cinnamon**, ou toute distribution qui utilise Cinnamon, en version 6.0 ou plus (Linux Mint 21.3 ou plus). Testé sur Linux Mint 22.3 avec Cinnamon 6.6.
 - Une connexion Internet. Rien d'autre à installer.
 
 ## Installation

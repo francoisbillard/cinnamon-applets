@@ -13,7 +13,6 @@ const St = imports.gi.St;
 const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
-const Soup = imports.gi.Soup;
 const Pango = imports.gi.Pango;
 const PangoCairo = imports.gi.PangoCairo;
 const Cairo = imports.cairo;
@@ -21,6 +20,7 @@ const Cairo = imports.cairo;
 const { fetchAlerts } = require("./alerts.js");
 const { Units } = require("./units.js");
 const MetNo = require("./metno.js");
+const Http = require("./http.js");
 const I18n = require("./i18n.js");
 const { _, N_ } = I18n;
 
@@ -684,7 +684,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._initLocation();
         this._firstOpen = this.location_state === "guessed";
 
-        this._session = new Soup.Session({ user_agent: UA, timeout: 20 });
+        this._session = Http.newSession(UA, 20);
 
         try {
             let [, bytes] = GLib.file_get_contents(this._dir + "/francemap.json");
@@ -816,20 +816,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         return JSON.parse(await this._getText(url));
     }
 
-    _getText(url) {
-        return new Promise((resolve, reject) => {
-            let msg = Soup.Message.new("GET", url);
-            if (!msg) { reject(new Error("URL invalide")); return; }
-            this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null, (s, res) => {
-                try {
-                    let bytes = s.send_and_read_finish(res);
-                    let status = msg.get_status();
-                    if (status !== 200) throw new Error("HTTP " + status);
-                    resolve(new TextDecoder().decode(bytes.get_data()));
-                } catch (e) { reject(e); }
-            });
-        });
-    }
+    _getText(url) { return Http.getText(this._session, url); }
 
     _forecastURL() {
         let p = [
