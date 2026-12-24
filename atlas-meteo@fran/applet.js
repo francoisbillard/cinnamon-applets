@@ -635,6 +635,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.settings.bind("alerts-seen", "alerts_seen");
         this.settings.bind("show-alerts", "show_alerts", () => { this._refreshAlerts(); this._updatePanel(); this._renderIfOpen(); });
         this.settings.bind("globe-animation", "globe_animation");
+        this.settings.bind("hotkey", "hotkey", () => this._bindHotkey());
+        this._bindHotkey();
         for (let k of ["unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"])
             this.settings.bind(k, k.replace(/-/g, "_"), () => this._applyUnits(true));
         this._desktop = new Gio.Settings({ schema_id: "org.cinnamon.desktop.interface" });
@@ -682,6 +684,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._watchNetwork();
         this._refreshAll();
         this._schedule();
+    }
+
+    _bindHotkey() {
+        let id = UUID + "-" + this.instance_id;
+        Main.keybindingManager.removeHotKey(id);
+        if (this.hotkey && this.hotkey !== "::") Main.keybindingManager.addHotKey(id, this.hotkey, () => this.menu.toggle());
     }
 
     _applyUnits(refresh) {
@@ -1261,6 +1269,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         for (let k in this._timers) GLib.source_remove(this._timers[k]);
         this._timers = {};
         this._stopNetwork();
+        Main.keybindingManager.removeHotKey(UUID + "-" + this.instance_id);
         this._desktop.disconnect(this._clockId);
         this._stopGlobe();
         if (this._searchTimer) GLib.source_remove(this._searchTimer);

@@ -15,7 +15,7 @@
         "sec-panel": {
             "type": "section",
             "title": "Panneau et alertes",
-            "keys": ["show-temp", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
+            "keys": ["hotkey", "show-temp", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
         },
         "sec-units": {
             "type": "section",
@@ -64,6 +64,11 @@
         "type": "switch",
         "default": true,
         "description": "Animer le globe terrestre à l'ouverture de la carte et au changement de lieu"
+    },
+    "hotkey": {
+        "type": "keybinding",
+        "default": "::",
+        "description": "Raccourci clavier pour ouvrir l'applet"
     },
     "show-temp": {
         "type": "switch",
