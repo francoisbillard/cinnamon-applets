@@ -35,6 +35,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **Toujours à jour** : actualisation dès le retour du réseau ou à la sortie de veille, et prévisions de secours de MET Norway si Open-Meteo ne répond pas.
 - **Trois tailles de fenêtre** : compacte, moyenne ou complète, avec le petit curseur en bas à droite des prévisions (clic, glisser ou molette).
 - **Petits écrans** : la page défile quand elle dépasse la hauteur de l'écran.
+- **Notes de version** : un clic sur le numéro de version montre ce qui a changé.
 - **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Paramètres.
 
 ## Captures d'écran

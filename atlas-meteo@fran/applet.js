@@ -24,6 +24,7 @@ const Http = require("./http.js");
 const I18n = require("./i18n.js");
 const Report = require("./report.js");
 const Files = require("./files.js");
+const { NEWS, TYPES: NEWS_TYPES } = require("./news.js");
 const { _, N_ } = I18n;
 
 const UUID = "atlas-meteo@fran";
@@ -1446,7 +1447,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._logo = logo;
         let brand = new St.BoxLayout({ vertical: true, style_class: "m15-brand", y_align: Clutter.ActorAlign.START });
         this._brandLabels = [label(this._meta.name || "Atlas Meteo", "m15-brand-name"), label("v" + (this._meta.version || "1.0"), "m15-brand-version")];
-        for (let l of this._brandLabels) brand.add_child(l);
+        brand.add_child(this._brandLabels[0]);
+        let news = new St.BoxLayout();              // aligne le numéro à gauche
+        news.add_child(this._newsButton(this._brandLabels[1]));
+        brand.add_child(news);
         header.add_child(brand);
         this._brand = brand;
         this._locIcon = new St.Icon({ icon_name: "mark-location-symbolic", style_class: "m15-loc-icon", y_align: Clutter.ActorAlign.START });
@@ -1592,6 +1596,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (this._page === "map") this._renderMapPage();
             else if (this._page === "about") this._renderAboutPage();
             else if (this._page === "doc") this._renderDocPage();
+            else if (this._page === "news") this._renderNewsPage();
             else if (this._page === "alerts") this._renderAlertsPage();
             else if (this._page === "report") this._renderReportPage();
             else this._renderForecastPage();
@@ -1737,7 +1742,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         name.y_align = Clutter.ActorAlign.CENTER;
         name.opacity = 0;
         this._sizeName = name;
-        let area = new St.DrawingArea({ width: 58 * global.ui_scale, height: 16 * global.ui_scale, reactive: true, y_align: Clutter.ActorAlign.CENTER });
+        let area = new St.DrawingArea({ width: 72 * global.ui_scale, height: 20 * global.ui_scale, reactive: true, y_align: Clutter.ActorAlign.CENTER });
         let hover = false;
         let show = () => {
             name.opacity = hover ? 255 : 0;
@@ -1790,16 +1795,33 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let cr = area.get_context();
         try {
             let [W, H] = area.get_surface_size(), s = global.ui_scale, y = H / 2, at = i => W * (i + 0.5) / 3;
-            let k = hover ? 1 : 0.55, sel = (this._sizeDrag || this._level()) - 1;
-            cr.setLineWidth(2 * s);
-            cr.setSourceRGBA(0.56, 0.64, 0.75, 0.45 * k);
+            let sel = (this._sizeDrag || this._level()) - 1;
+            cr.setLineCap(Cairo.LineCap.ROUND);
+            cr.setLineWidth(4 * s);
+            cr.setSourceRGBA(1, 1, 1, 0.16);
             cr.moveTo(at(0), y); cr.lineTo(at(2), y); cr.stroke();
-            for (let i = 0; i < 3; i++) {
-                if (i === sel) cr.setSourceRGBA(0.31, 0.76, 0.97, hover ? 1 : 0.75);
-                else cr.setSourceRGBA(0.56, 0.64, 0.75, k);
-                cr.arc(at(i), y, (i === sel ? 4.5 : 2.2) * s, 0, 2 * Math.PI);
-                cr.fill();
+            if (sel) {                                      // partie remplie, du bleu au jaune soleil
+                let g = new Cairo.LinearGradient(at(0), 0, at(sel), 0);
+                g.addColorStopRGBA(0, 0.31, 0.76, 0.97, 1);
+                g.addColorStopRGBA(1, 1, 0.72, 0.16, 1);
+                cr.setSource(g);
+                cr.moveTo(at(0), y); cr.lineTo(at(sel), y); cr.stroke();
             }
+            for (let i = sel + 1; i < 3; i++) {
+                cr.setSourceRGBA(0.76, 0.82, 0.9, 0.9);
+                cr.arc(at(i), y, 2.5 * s, 0, 2 * Math.PI); cr.fill();
+            }
+            // bouton : un soleil avec son halo
+            let halo = new Cairo.RadialGradient(at(sel), y, 4 * s, at(sel), y, 10 * s);
+            halo.addColorStopRGBA(0, 1, 0.68, 0.1, hover ? 0.75 : 0.5);
+            halo.addColorStopRGBA(1, 1, 0.68, 0.1, 0);
+            cr.setSource(halo);
+            cr.arc(at(sel), y, 10 * s, 0, 2 * Math.PI); cr.fill();
+            let sun = new Cairo.RadialGradient(at(sel) - 2 * s, y - 2 * s, 0, at(sel), y, 7 * s);
+            sun.addColorStopRGBA(0, 1, 0.93, 0.5, 1);
+            sun.addColorStopRGBA(1, 1, 0.6, 0.05, 1);
+            cr.setSource(sun);
+            cr.arc(at(sel), y, (hover ? 7 : 6) * s, 0, 2 * Math.PI); cr.fill();
         } catch (e) { logErr("curseur " + e); }
         cr.$dispose();
     }
@@ -2399,13 +2421,78 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         return card;
     }
 
+    _newsButton(child) {
+        let b = new St.Button({ child, style_class: "m15-news-btn", track_hover: true });
+        b.connect("clicked", () => { this._page = "news"; this._favOpen = this._moreOpen = false; this._render(); });
+        return b;
+    }
+
+    // Notes de version (clic sur le numéro de version) : la dernière en grand, les autres en dessous
+    _renderNewsPage() {
+        let width = Math.min(800, this._pageWidth());
+        let wrap = new St.BoxLayout({ vertical: true, style: "width: " + width + "px; spacing: 12px;" });
+        let center = l => { l.y_align = Clutter.ActorAlign.CENTER; return l; };
+        let noteList = (notes, w) => {
+            let list = new St.BoxLayout({ vertical: true, style: "spacing: 7px;" });
+            for (let [type, text] of notes) {
+                let row = new St.BoxLayout({ style: "spacing: 12px;" });
+                let name = label(_(NEWS_TYPES[type]).toUpperCase());
+                name.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                let tag = new St.Bin({ child: name, style_class: "m15-news-tag m15-news-" + type });
+                let side = new St.BoxLayout({ vertical: true });        // garde l'étiquette sur une ligne
+                side.add_child(tag);
+                row.add_child(side);
+                let t = this._para(_(text), "m15-news-text");
+                t.style = "width: " + (w - 104) + "px;";
+                row.add_child(t);
+                list.add_child(row);
+            }
+            return list;
+        };
+        let date = d => new Date(d + "T12:00:00Z").toLocaleDateString(I18n.language(), { year: "numeric", month: "long", day: "numeric" });
+
+        let [last, ...older] = NEWS;
+        let hero = new St.BoxLayout({ vertical: true, style_class: "m15-news-hero" });
+        let top = new St.BoxLayout({ style: "spacing: 16px;" });
+        top.add_child(center(this._icon("logo", "", 58)));
+        let head = center(new St.BoxLayout({ vertical: true, style: "spacing: 1px;" }));
+        let line = new St.BoxLayout({ style: "spacing: 10px;" });
+        line.add_child(center(label("Atlas Meteo " + this._meta.version, "m15-news-title")));
+        line.add_child(center(label(_("Latest version").toUpperCase(), "m15-news-badge")));
+        head.add_child(line);
+        head.add_child(label(_(last.title) + " · " + date(last.date), "m15-news-date"));
+        top.add_child(head);
+        hero.add_child(top);
+        hero.add_child(noteList(last.notes, width - 44));
+        wrap.add_child(hero);
+
+        let card = this._card(_("Previous versions"));
+        card.style = "padding: 14px 20px 18px 20px; spacing: 14px;";
+        older.forEach((r, i) => {
+            if (i) card.add_child(new St.Widget({ style_class: "m15-news-sep" }));
+            let row = new St.BoxLayout();
+            let left = new St.BoxLayout({ vertical: true, style: "width: 150px;" });
+            left.add_child(label(r.version, "m15-news-version"));
+            left.add_child(label(date(r.date), "m15-news-date"));
+            row.add_child(left);
+            let right = new St.BoxLayout({ vertical: true, style: "spacing: 8px;" });
+            right.add_child(label(_(r.title), "m15-news-sub"));
+            right.add_child(noteList(r.notes, width - 192));
+            row.add_child(right);
+            card.add_child(row);
+        });
+        wrap.add_child(card);
+        this._body.add_child(wrap);
+    }
+
     _renderAboutPage() {
         let wrap = new St.BoxLayout({ vertical: true, style: "width: " + this._pageWidth() + "px; spacing: 14px;" });
         let card = new St.BoxLayout({ style_class: "m15-card", style: "spacing: 22px; padding: 22px 26px;" });
         card.add_child(this._icon("logo", "", 120));
         let info = new St.BoxLayout({ vertical: true, style: "spacing: 6px; width: " + (this._pageWidth() - 200) + "px;", y_align: Clutter.ActorAlign.CENTER });
         info.add_child(label(this._meta.name || "Atlas Meteo", "m15-about-title"));
-        info.add_child(label(_("Version {v} · Cinnamon applet", { v: this._meta.version || "1.0" }) + " · " + UUID, "m15-about-version"));
+        let version = label(_("Version {v} · Cinnamon applet", { v: this._meta.version || "1.0" }) + " · " + UUID, "m15-about-version");
+        info.add_child(version);
         info.add_child(label(_("By {name}", { name: "François Billard" }) + " · Made with Claude", "m15-about-author"));
         info.add_child(label(_("15-day forecast, rain in the next hour in 15-minute steps, confidence index, animated globe and map of France."), "m15-doc-text m15-about-desc"));
         info.add_child(label(_("No API key or account: only the coordinates of the places shown and the text of your searches are sent to the data services."), "m15-doc-text m15-about-desc"));
@@ -2413,6 +2500,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             l.clutter_text.line_wrap = true;
             l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         }
+        let link = new St.BoxLayout();              // aligne le lien à gauche
+        link.add_child(this._newsButton(label(_("Release notes") + " ›", "m15-link-label")));
+        info.insert_child_above(link, version);
         card.add_child(info);
         wrap.add_child(card);
 

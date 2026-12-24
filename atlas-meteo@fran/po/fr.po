@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:08+0100\n"
+"POT-Creation-Date: 2026-12-24 13:16+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -29,6 +29,12 @@ msgid ""
 msgstr ""
 "Prévisions sur 15 jours, pluie dans l'heure au quart d'heure, indice de "
 "confiance, globe animé et carte de France."
+
+msgid ""
+"15-day forecast, rain in the next hour, confidence index and map of France."
+msgstr ""
+"Prévisions à 15 jours, pluie dans l'heure, indice de confiance et carte de "
+"France."
 
 msgid ""
 "15-day forecast, rain in the next hour, official weather warnings, animated "
@@ -62,6 +68,9 @@ msgid "Animate the globe when opening the map and changing place"
 msgstr ""
 "Animer le globe terrestre à l'ouverture de la carte et au changement de lieu"
 
+msgid "Animated globe and weather of the main cities worldwide."
+msgstr "Globe animé et météo des grandes villes du monde."
+
 msgid "Applet settings"
 msgstr "Paramètres de l'applet"
 
@@ -83,6 +92,12 @@ msgstr "Avalanches"
 msgid "Back to {place}"
 msgstr "Revenir à {place}"
 
+msgid ""
+"Backup forecast from MET Norway, and refresh as soon as the network is back."
+msgstr ""
+"Prévisions de secours de MET Norway, et actualisation dès le retour du "
+"réseau."
+
 msgid "Backup forecast: MET Norway (CC BY 4.0)."
 msgstr "Prévisions de secours : MET Norway (CC BY 4.0)."
 
@@ -95,6 +110,12 @@ msgstr ""
 msgid "Beaufort"
 msgstr "Beaufort"
 
+msgid "Better display on small screens and on Cinnamon 6.0."
+msgstr "Meilleur affichage sur les petits écrans et sous Cinnamon 6.0."
+
+msgid "Brighter size slider, easier to spot and to grab."
+msgstr "Curseur de taille plus lumineux, plus facile à voir et à saisir."
+
 msgid "British (mm, miles)"
 msgstr "Britannique (mm, miles)"
 
@@ -103,6 +124,15 @@ msgstr "Par {name}"
 
 msgid "Celsius (°C)"
 msgstr "Celsius (°C)"
+
+msgid "Choice of units and time format, according to your region by default."
+msgstr ""
+"Choix des unités et du format de l'heure, selon votre région par défaut."
+
+msgid "Cinnamon could crash when the map was closed right after being opened."
+msgstr ""
+"Cinnamon pouvait planter quand on fermait la carte juste après l'avoir "
+"ouverte."
 
 msgid ""
 "City temperatures: Open-Meteo. French town under the click: geo.api.gouv.fr. "
@@ -144,6 +174,13 @@ msgstr "Cliquez sur le globe pour passer l'animation."
 
 msgid "Compact"
 msgstr "Compact"
+
+msgid ""
+"Compact view: current weather, rain in the next hour and the next 5 days at "
+"a glance."
+msgstr ""
+"Vue compacte : météo du moment, pluie dans l'heure et 5 jours en un coup "
+"d'œil."
 
 msgid "Confidence index"
 msgstr "Indice de confiance"
@@ -256,6 +293,12 @@ msgstr "févr."
 msgid "Feels like {t}"
 msgstr "Ressenti {t}"
 
+msgid "First version"
+msgstr "Première version"
+
+msgid "Fixed"
+msgstr "Corrigé"
+
 msgid "Flooding"
 msgstr "Inondation"
 
@@ -310,6 +353,12 @@ msgstr ""
 "Pays et villes du monde : Natural Earth (domaine public). Recherche de "
 "lieux : GeoNames (CC BY 4.0)."
 
+msgid ""
+"German, Spanish, Italian and Portuguese, in addition to English and French."
+msgstr ""
+"Allemand, espagnol, italien et portugais, en plus de l'anglais et du "
+"français."
+
 msgid "Gusts"
 msgstr "Rafales"
 
@@ -340,6 +389,9 @@ msgstr "Fortes averses de neige"
 msgid "Humidity"
 msgstr "Humidité"
 
+msgid "Improved"
+msgstr "Amélioré"
+
 msgid "Italiano"
 msgstr "Italiano"
 
@@ -355,11 +407,19 @@ msgstr "juin"
 msgid "Keyboard shortcut to open the applet"
 msgstr "Raccourci clavier pour ouvrir l'applet"
 
+msgid "Keyboard shortcut, weather in words and monochrome icon in the panel."
+msgstr ""
+"Raccourci clavier, temps en toutes lettres et icône monochrome dans le "
+"panneau."
+
 msgid "Knots"
 msgstr "Nœuds"
 
 msgid "Language"
 msgstr "Langue"
+
+msgid "Latest version"
+msgstr "Dernière version"
 
 msgid "Latitude"
 msgstr "Latitude"
@@ -424,6 +484,9 @@ msgstr "Lundi"
 msgid "Monochrome icon in the panel"
 msgstr "Icône monochrome dans le panneau"
 
+msgid "More reliable, everywhere"
+msgstr "Plus fiable, partout"
+
 msgid "Mostly clear"
 msgstr "Peu nuageux"
 
@@ -461,6 +524,12 @@ msgstr "NE"
 
 msgid "NW"
 msgstr "NO"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "New name, Atlas Meteo, and new logo."
+msgstr "Nouveau nom, Atlas Meteo, et nouveau logo."
 
 msgid "Next 24 hours"
 msgstr "Prochaines 24 heures"
@@ -533,6 +602,9 @@ msgstr "oct."
 msgid "Official warnings"
 msgstr "Alertes officielles"
 
+msgid "Official warnings and your units"
+msgstr "Alertes officielles et unités au choix"
+
 msgid "Official warnings: loading…"
 msgstr "Alertes officielles : chargement…"
 
@@ -544,6 +616,9 @@ msgstr "Alertes officielles : non disponible pour ce pays"
 
 msgid "Official warnings: not available, retrying in a moment"
 msgstr "Alertes officielles : non disponible, nouvel essai dans un instant"
+
+msgid "Official weather warnings in Europe and the United States."
+msgstr "Alertes météo officielles en Europe et aux États-Unis."
 
 msgid "Official website ↗"
 msgstr "Site officiel ↗"
@@ -605,6 +680,9 @@ msgstr "Português"
 msgid "Pressure"
 msgstr "Pression"
 
+msgid "Previous versions"
+msgstr "Versions précédentes"
+
 msgid "Problems already reported"
 msgstr "Problèmes déjà signalés"
 
@@ -622,6 +700,14 @@ msgstr "Pluie dans l'heure : non disponible"
 
 msgid "Red warning"
 msgstr "Alerte rouge"
+
+msgid "Release notes"
+msgstr "Notes de version"
+
+msgid "Release notes: click the version number to see what has changed."
+msgstr ""
+"Notes de version : cliquez sur le numéro de version pour voir ce qui a "
+"changé."
 
 msgid "Remove “{place}” from favourites"
 msgstr "Retirer « {place} » des favoris"
@@ -697,6 +783,9 @@ msgstr "Indiquer l'arrivée de la pluie dans le panneau (☂ 14h25)"
 msgid "Showers"
 msgstr "Averses"
 
+msgid "Six languages"
+msgstr "Six langues"
+
 msgid "Snow and ice"
 msgstr "Neige et verglas"
 
@@ -766,6 +855,15 @@ msgstr ""
 "Le petit curseur en bas à droite des prévisions règle la taille de la "
 "fenêtre : compact, moyen ou complet."
 
+msgid "The window at your size"
+msgstr "La fenêtre à votre taille"
+
+msgid "The window closes properly when the applet is removed from the panel."
+msgstr "La fenêtre se ferme bien quand on retire l'applet du panneau."
+
+msgid "The world on a globe"
+msgstr "Le monde sur un globe"
+
 msgid ""
 "This is a model forecast, not a radar animation: a very local shower can be "
 "off by a few kilometres or minutes. Where no model computes 15-minute steps, "
@@ -775,6 +873,13 @@ msgstr ""
 "localisée peut être décalée de quelques kilomètres ou minutes. Là où aucun "
 "modèle ne calcule au quart d'heure, l'applet affiche « Non disponible ». "
 "Actualisation toutes les {n} min."
+
+msgid ""
+"Three window sizes: compact, medium and full, with the slider at the bottom "
+"right."
+msgstr ""
+"Trois tailles de fenêtre : compacte, moyenne et complète, avec le curseur en "
+"bas à droite."
 
 msgid "Thu"
 msgstr "Jeu."
@@ -1007,6 +1112,13 @@ msgstr ""
 "prévisions » affiche sa météo détaillée. Clic sur le globe : passer "
 "l'animation. ☆ à côté du nom ajoute le lieu aux favoris ; « Favoris » les "
 "affiche avec leur météo, ✕ pour en retirer un."
+
+msgid ""
+"“Report a problem” page: it prepares a report for GitHub, without your "
+"places or searches."
+msgstr ""
+"Page « Signaler un problème » : elle prépare un signalement pour GitHub, "
+"sans vos lieux ni vos recherches."
 
 msgid ""
 "▮▮▮▮▮ confidence index (green = reliable, orange/red = uncertain, grey = not "

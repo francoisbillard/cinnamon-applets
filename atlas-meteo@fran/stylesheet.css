@@ -251,6 +251,29 @@
 .m15-doc-text { font-size: 12px; color: #c3d0e2; }
 .m15-about-title { font-size: 26px; font-weight: bold; color: #ffffff; }
 .m15-about-version { font-size: 12px; color: #8fa3bf; }
+.m15-news-btn { border-radius: 5px; color: #4fc3f7; }
+.m15-news-btn:hover { background-color: rgba(79,195,247,0.22); }
+.m15-link-label { font-size: 12px; font-weight: bold; color: #4fc3f7; }
+.m15-news-hero {
+    background-gradient-direction: horizontal;
+    background-gradient-start: rgba(79,195,247,0.20);
+    background-gradient-end: rgba(255,183,77,0.14);
+    border: 1px solid rgba(79,195,247,0.35);
+    border-radius: 14px;
+    padding: 18px 22px;
+    spacing: 16px;
+}
+.m15-news-title { font-size: 22px; font-weight: bold; color: #ffffff; }
+.m15-news-badge { font-size: 9.5px; font-weight: bold; color: #1b2536; background-color: #ffb74d; border-radius: 8px; padding: 2px 8px; }
+.m15-news-date { font-size: 11.5px; color: #8fa3bf; }
+.m15-news-version { font-size: 17px; font-weight: bold; color: #ffffff; }
+.m15-news-sub { font-size: 14px; font-weight: bold; color: #e8eef7; }
+.m15-news-text { font-size: 12.5px; color: #c3d0e2; }
+.m15-news-tag { font-size: 9px; font-weight: bold; border-radius: 6px; padding: 2px 0; width: 84px; text-align: center; }
+.m15-news-new { color: #7fe0a0; background-color: rgba(76,208,125,0.18); }
+.m15-news-improved { color: #7fd3fa; background-color: rgba(79,195,247,0.18); }
+.m15-news-fixed { color: #ffc27a; background-color: rgba(255,167,64,0.18); }
+.m15-news-sep { height: 1px; background-color: rgba(255,255,255,0.08); }
 .m15-about-author { font-size: 13px; font-weight: bold; color: #ffb74d; padding-top: 4px; }
 .m15-about-desc { font-size: 13px; }
 .m15-report-text { font-family: monospace; font-size: 11px; color: #c3d0e2; }
