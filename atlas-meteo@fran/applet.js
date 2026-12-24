@@ -2354,7 +2354,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         }
         if (this._mapIntro || !this._origin) this._origin = [this.longitude, this.latitude, this.location_name];
         this._mapIntro = false;
-        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { try { global.stage.set_key_focus(entry); } catch (e) { } return GLib.SOURCE_REMOVE; });
+        // Jamais de focus sur un champ non affiché : détruit ensuite, il laisserait à la scène une référence morte,
+        // et Cinnamon planterait à l'ouverture suivante du menu.
+        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            if (this.menu.isOpen && this._entry === entry && entry.mapped) global.stage.set_key_focus(entry);
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     _updateMapHint() {
