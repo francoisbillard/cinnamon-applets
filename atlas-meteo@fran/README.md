@@ -60,7 +60,7 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 
 ## Requirements
 
-- The **Cinnamon** desktop, version 6.0 or later (Linux Mint 21.3 or later). Tested on Linux Mint 22.3 with Cinnamon 6.6.
+- The **Cinnamon** desktop, version 6.0 or later (Linux Mint 21.3 or later). Tested on Linux Mint 22.3 (Cinnamon 6.6) and 21.3 (Cinnamon 6.0).
 - An Internet connection.
 
 ## Installation

@@ -10,6 +10,7 @@ const NEWS = [
     { version: "1.9", date: "2026-12-24", title: N_("Every country on the map"), notes: [
         ["new", N_("Click anywhere on the globe to see the forecast there, in any country.")],
         ["improved", N_("The globe moves straight to the chosen city and zooms in on it.")],
+        ["fixed", N_("Texts no longer overlap when the page scrolls on a small screen.")],
     ] },
     { version: "1.8", date: "2026-12-24", title: N_("Tooltips"), notes: [
         ["new", N_("Hover over a weather icon or the confidence bars to see what they mean.")],

@@ -1737,12 +1737,24 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _fitScreen() {
+        let reserve = (c, px) => {                              // px = 0 : hauteur libre
+            let css = (c.style || "").replace(/;?\s*min-height:[^;]*;?/, "").trim();
+            if (px) css += (css && !css.endsWith(";") ? "; " : " ") + "min-height: " + px + "px;";
+            c.style = css.trim() || null;
+        };
+        for (let c of this._body.get_children()) reserve(c, 0);
         let max = this._pageHeight(), [, w] = this._body.get_preferred_width(-1);
         let [, nat] = this._body.get_preferred_height(w);       // à la largeur réelle : les textes sur plusieurs lignes comptent
         let small = nat / global.ui_scale > max;
         this._scroll.vscrollbar_policy = small ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
         this._scroll.style = small ? "height: " + max + "px;" : null;
         this._body.style = small ? "padding-right: 14px;" : null;
+        if (!small) return;
+        // une page qui défile ne reçoit que sa hauteur minimale, et ses textes se chevaucheraient : on réserve la hauteur naturelle
+        for (let c of this._body.get_children()) {
+            let [, h] = c.get_preferred_height(c.get_preferred_width(-1)[1]);
+            reserve(c, Math.ceil(h / global.ui_scale));
+        }
     }
 
     _renderForecastPage() {
@@ -3433,7 +3445,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     async _doSearch(q) {
         let seq = ++this._searchSeq;
         if (!this._results) return;
-        if (q.length < 2) { this._results.destroy_all_children(); this._searchResults = []; return; }
+        if (q.length < 2) { this._results.destroy_all_children(); this._searchResults = []; this._fitScreen(); return; }
         this._showSearching(q);
         let results = [];
         try {
@@ -3460,6 +3472,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._results.destroy_all_children();
         if (!results.length) this._results.add_child(label(_("No results for “{q}”", { q }), "m15-empty"));
         for (let r of results) this._results.add_child(this._placeItem(r, false));
+        this._fitScreen();
     }
 
     _chooseResult(r) { this._setLocation(r.name, r.sub, r.lat, r.lon, true); }
