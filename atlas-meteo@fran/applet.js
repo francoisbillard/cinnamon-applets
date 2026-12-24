@@ -652,6 +652,8 @@ function label(text, style) { return new St.Label({ text: text, style_class: sty
 /*  Applet                                                                   */
 /* ======================================================================== */
 
+const VIEW_WIDTHS = [0, 360, 488];      // largeur des vues compacte et moyenne
+
 class AtlasMeteoApplet extends Applet.TextIconApplet {
     constructor(metadata, orientation, panelHeight, instanceId) {
         super(orientation, panelHeight, instanceId);
@@ -699,6 +701,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.settings.bind("alerts-seen", "alerts_seen");
         this.settings.bind("show-alerts", "show_alerts", () => { this._refreshAlerts(); this._updatePanel(); this._renderIfOpen(); });
         this.settings.bind("globe-animation", "globe_animation");
+        this.settings.bind("view-level", "view_level", () => this._renderIfOpen());
         this.settings.bind("hotkey", "hotkey", () => this._bindHotkey());
         this._bindHotkey();
         for (let k of ["unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"])
@@ -1123,6 +1126,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         row.add_child(title);
         let when = label(this._alertPeriod(a), "m15-alert-when");
         when.y_align = Clutter.ActorAlign.CENTER;
+        when.visible = this._level() === 3;
         row.add_child(when);
         row.add_child(new St.Widget({ x_expand: true }));
         let more = label((list.length > 1 ? _("+ {n} more", { n: list.length - 1 }) + " · " : "") + _("Details") + " ›", "m15-alert-more");
@@ -1439,12 +1443,14 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let logo = this._icon("logo", "", 38);
         logo.y_align = Clutter.ActorAlign.START;
         header.add_child(logo);
+        this._logo = logo;
         let brand = new St.BoxLayout({ vertical: true, style_class: "m15-brand", y_align: Clutter.ActorAlign.START });
         this._brandLabels = [label(this._meta.name || "Atlas Meteo", "m15-brand-name"), label("v" + (this._meta.version || "1.0"), "m15-brand-version")];
         for (let l of this._brandLabels) brand.add_child(l);
         header.add_child(brand);
         this._brand = brand;
-        header.add_child(new St.Icon({ icon_name: "mark-location-symbolic", style_class: "m15-loc-icon", y_align: Clutter.ActorAlign.START }));
+        this._locIcon = new St.Icon({ icon_name: "mark-location-symbolic", style_class: "m15-loc-icon", y_align: Clutter.ActorAlign.START });
+        header.add_child(this._locIcon);
         let titles = new St.BoxLayout({ vertical: true });
         this._locName = label("", "m15-loc-name");
         this._locSub = label("", "m15-loc-sub");
@@ -1516,8 +1522,13 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._scroll.add_actor(this._body);
         this._root.add_child(this._scroll);
 
+        let foot = new St.BoxLayout({ style: "spacing: 8px;" });
         this._footer = label("", "m15-footer");
-        this._root.add_child(this._footer);
+        this._footer.y_align = Clutter.ActorAlign.CENTER;
+        foot.add_child(this._footer);
+        foot.add_child(new St.Widget({ x_expand: true }));
+        this._buildSizeSlider(foot);
+        this._root.add_child(foot);
     }
 
     _headerButton(iconName, text, cb) {
@@ -1534,12 +1545,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     // Dans une rangée horizontale imbriquée, St attribue parfois une largeur ~0 aux libellés
     // (requête largeur-pour-hauteur) : on impose leur largeur naturelle en min-width.
-    _fitLabel(lbl) {
+    _fitLabel(lbl, max) {
         lbl.style = null;
         lbl.ensure_style();
         lbl.clutter_text.queue_relayout();      // Cinnamon 6.0 garde sinon la largeur d'avant le style
         let [, nat] = lbl.get_preferred_width(-1);
-        lbl.style = "min-width: " + Math.ceil(nat) + "px;";
+        lbl.style = max && nat / global.ui_scale > max ? "width: " + max + "px;" : "min-width: " + Math.ceil(nat) + "px;";
     }
 
     _renderIfOpen() {
@@ -1591,16 +1602,27 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _renderHeader() {
-        this._brand.visible = this._pageWidth() >= 1000;       // sur un écran étroit, le logo suffit
+        let level = this._level();
+        this._brand.visible = level === 3 && this._pageWidth() >= 1000;       // sur un écran étroit, le logo suffit
+        this._logo.visible = this._locIcon.visible = level === 3;
+        this._starBtn.visible = this._refreshBtn.visible = level > 1;
+        this._favBtn._label.visible = this._mapBtn._label.visible = level === 3;
+        this._sizeBox.visible = this._page === "forecast";
+        this._sizeName.text = [_("Compact"), _("Medium"), _("Full")][level - 1];
+        this._sizeArea.queue_repaint();
         for (let l of this._brandLabels) this._fitLabel(l);
         this._locName.text = this.location_name || "";
-        this._fitLabel(this._locName);
+        // vues compactes : le nom et le sous-titre ne doivent pas élargir la fenêtre
+        let max = [0, 216, 220, 0][level];
+        this._locName.clutter_text.ellipsize = max ? Pango.EllipsizeMode.END : Pango.EllipsizeMode.NONE;
+        this._fitLabel(this._locName, max);
         let sub = this.location_sub ? this.location_sub + " · " : "";
         sub += Math.abs(this.latitude).toFixed(2) + "°" + (this.latitude >= 0 ? "N" : "S") + " " +
             Math.abs(this.longitude).toFixed(2) + "°" + (this.longitude >= 0 ? _("E") : _("W"));
         if (this._fc && this._fc.elevation !== undefined) sub += " · " + U.altitude(this._fc.elevation);
+        if (level < 3) sub = this.location_sub || "";
         this._locSub.text = sub;
-        this._fitLabel(this._locSub);
+        this._fitLabel(this._locSub, max && (level === 2 ? max + 34 : max));
 
         let fav = this._isFavorite();
         this._starBtn._icon.icon_name = fav ? "starred-symbolic" : "non-starred-symbolic";
@@ -1621,6 +1643,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let f = this._fc && this._fc.source === "metno"
             ? _("Backup: MET Norway, Open-Meteo is not responding (today = rest of the day)")
             : _("Data: Open-Meteo.com (Météo-France, ECMWF, DWD… models)");
+        if (level < 3) f = this._fc && this._fc.source === "metno" ? "MET Norway" : "Open-Meteo.com";
         if (this._fcTime) {
             let d = new Date(this._fcTime);
             f += " · " + _("Updated at {time}", { time: fmtHour(d.getHours() * 3600 + d.getMinutes() * 60, true) });
@@ -1674,19 +1697,120 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             this._body.add_child(box);
             return;
         }
-        let [cols, left, right] = this._columns(480, 556);
+        let level = this._level(), cols, left, right;
+        if (level === 3) [cols, left, right] = this._columns(480, 556);
+        else cols = left = new St.BoxLayout({ vertical: true, style_class: "m15-col", style: "width: " + VIEW_WIDTHS[level] + "px;" });
         let alerts = this._activeAlerts();
         if (alerts.length) {
-            let wrap = new St.BoxLayout({ vertical: true, style: "spacing: 12px;" });
+            let wrap = new St.BoxLayout({ vertical: true, style: "spacing: 12px;" + (level < 3 ? " width: " + VIEW_WIDTHS[level] + "px;" : "") });
             wrap.add_child(this._buildAlertBanner(alerts));
             wrap.add_child(cols);
             this._body.add_child(wrap);
         } else this._body.add_child(cols);
 
-        left.add_child(this._buildCurrentCard());
-        left.add_child(this._buildRainCard());
-        left.add_child(this._buildHourlyCard());
-        right.add_child(this._buildDailyCard());
+        left.add_child(this._buildCurrentCard(level === 1));
+        left.add_child(this._buildRainCard(level < 3));
+        if (level > 1) left.add_child(this._buildHourlyCard());
+        if (level < 3) left.add_child(this._buildDayStrip(level === 1 ? 5 : 7, level > 1));
+        else right.add_child(this._buildDailyCard());
+    }
+
+    /* ------------------------------------------------- taille de la fenêtre */
+
+    // 1 compact, 2 moyen, 3 complet. Seules les prévisions existent en plus petit.
+    _level() {
+        return this._page === "forecast" ? clamp(Math.round(this.view_level) || 3, 1, 3) : 3;
+    }
+
+    _setLevel(n) {
+        n = clamp(n, 1, 3);
+        if (n === this._level()) return;
+        this.view_level = n;
+        if (n === 1) this._selectedDay = 0;        // pas de détail heure par heure dans cette vue
+        this._favOpen = this._moreOpen = false;
+        this._render();
+    }
+
+    // Petit curseur à trois crans, discret, en bas à droite ; le nom de la vue apparaît au survol
+    _buildSizeSlider(foot) {
+        this._sizeBox = new St.BoxLayout({ style: "spacing: 7px;" });
+        let name = label("", "m15-footer");
+        name.y_align = Clutter.ActorAlign.CENTER;
+        name.opacity = 0;
+        this._sizeName = name;
+        let area = new St.DrawingArea({ width: 58 * global.ui_scale, height: 16 * global.ui_scale, reactive: true, y_align: Clutter.ActorAlign.CENTER });
+        let hover = false;
+        let show = () => {
+            name.opacity = hover ? 255 : 0;
+            area.queue_repaint();
+        };
+        let pick = ev => {
+            let [ok, x] = area.transform_stage_point(...ev.get_coords());
+            if (ok) this._setLevel(1 + clamp(Math.round((x / area.width) * 3 - 0.5), 0, 2));
+            show();
+        };
+        area.connect("repaint", a => this._paintSizeSlider(a, hover));
+        area.connect("enter-event", () => { hover = true; show(); return Clutter.EVENT_PROPAGATE; });
+        area.connect("leave-event", () => { hover = false; show(); return Clutter.EVENT_PROPAGATE; });
+        area.connect("button-press-event", (a, ev) => { pick(ev); return Clutter.EVENT_STOP; });
+        area.connect("motion-event", (a, ev) => {
+            if (ev.get_state() & Clutter.ModifierType.BUTTON1_MASK) pick(ev);
+            return Clutter.EVENT_PROPAGATE;
+        });
+        area.connect("scroll-event", (a, ev) => {
+            let d = ev.get_scroll_direction();
+            if (d === Clutter.ScrollDirection.UP) this._setLevel(this._level() + 1);
+            else if (d === Clutter.ScrollDirection.DOWN) this._setLevel(this._level() - 1);
+            show();
+            return Clutter.EVENT_STOP;
+        });
+        this._sizeArea = area;
+        this._sizeBox.add_child(name);
+        this._sizeBox.add_child(area);
+        foot.add_child(this._sizeBox);
+    }
+
+    _paintSizeSlider(area, hover) {
+        let cr = area.get_context();
+        try {
+            let [W, H] = area.get_surface_size(), s = global.ui_scale, y = H / 2, at = i => W * (i + 0.5) / 3;
+            let k = hover ? 1 : 0.55, sel = this._level() - 1;
+            cr.setLineWidth(2 * s);
+            cr.setSourceRGBA(0.56, 0.64, 0.75, 0.45 * k);
+            cr.moveTo(at(0), y); cr.lineTo(at(2), y); cr.stroke();
+            for (let i = 0; i < 3; i++) {
+                if (i === sel) cr.setSourceRGBA(0.31, 0.76, 0.97, hover ? 1 : 0.75);
+                else cr.setSourceRGBA(0.56, 0.64, 0.75, k);
+                cr.arc(at(i), y, (i === sel ? 4.5 : 2.2) * s, 0, 2 * Math.PI);
+                cr.fill();
+            }
+        } catch (e) { logErr("curseur " + e); }
+        cr.$dispose();
+    }
+
+    // Prochains jours en une rangée (vues compacte et moyenne)
+    _buildDayStrip(n, clickable) {
+        let d = this._fc.daily, card = this._card(null);
+        let row = new St.BoxLayout();
+        let w = Math.floor((VIEW_WIDTHS[this._level()] - 30) / n);
+        for (let i = 0; i < Math.min(n, d.time.length); i++) {
+            let date = new Date(parseLocal(d.time[i]) * 1000), wk = date.getUTCDay() % 6 === 0;
+            let col = new St.BoxLayout({ vertical: true, style: "spacing: 3px; padding: 4px 0; width: " + w + "px;" });
+            let add = c => { c.x_align = Clutter.ActorAlign.CENTER; col.add_child(c); };
+            add(label(i === 0 ? _("Today") : _(JOURS[date.getUTCDay()]) + " " + date.getUTCDate(), "m15-strip-day" + (wk && i ? " m15-day-weekend" : "")));
+            add(this._icon(wmoInfo(this._dayCode(i), 1).icon, "", 28));
+            add(label(U.t(d.temperature_2m_max[i]) + "°", "m15-strip-max"));
+            add(label(U.t(d.temperature_2m_min[i]) + "°", "m15-strip-min"));
+            let mm = d.precipitation_sum[i];
+            add(label(mm === null || mm === undefined ? _("n/a") : mm >= 0.1 ? U.r(mm) + " " + U.rUnit : "—", mm >= 0.1 ? "m15-strip-rain" : "m15-strip-min"));
+            if (!clickable) { row.add_child(col); continue; }
+            let btn = new St.Button({ child: col, style_class: "m15-day-btn", style: "padding: 0;", track_hover: true });
+            if (i === this._selectedDay) btn.add_style_class_name("m15-day-selected");
+            btn.connect("clicked", () => { this._selectedDay = this._selectedDay === i ? 0 : i; this._render(); });
+            row.add_child(btn);
+        }
+        card.add_child(row);
+        return card;
     }
 
     _card(title, accent) {
@@ -1710,7 +1834,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         return 0;
     }
 
-    _buildCurrentCard() {
+    _buildCurrentCard(compact) {
         let fc = this._fc, c = fc.current, d = fc.daily, h = fc.hourly;
         let info = wmoInfo(c.weather_code, c.is_day);
         let ok = v => v !== null && v !== undefined && !isNaN(v);
@@ -1731,6 +1855,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         mid.add_child(label((ok(c.apparent_temperature) ? _("Feels like {t}", { t: U.t(c.apparent_temperature) + "°" }) + " · " : "") +
             U.t(d.temperature_2m_min[0]) + "° / " + U.t(d.temperature_2m_max[0]) + "°", "m15-now-feel"));
         row.add_child(mid);
+        if (compact) { card.add_child(row); return card; }
 
         let hi = this._hourIndex();
         let wd = windDir(c.wind_direction_10m);
@@ -1766,17 +1891,22 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         return card;
     }
 
-    _buildRainCard() {
-        let card = this._card(_("Rain in the next hour"), true);
+    _buildRainCard(short) {
         let nc = this._nc;
+        // vues compactes : la phrase se suffit à elle-même, sauf « Non disponible »
+        let card = this._card(short && nc && !nc.unavailable ? null : _("Rain in the next hour"), true);
         let summary = label(nc ? nc.summary : _("Loading…"), "m15-rain-summary");
         if (nc && nc.slots.length) summary.add_style_class_name(nc.raining || nc.startAt ? "m15-rain-wet" : "m15-rain-dry");
+        summary.clutter_text.line_wrap = true;
         card.add_child(summary);
         if (nc && nc.unavailable) {
             summary.add_style_class_name("m15-rain-none");
+            if (short) return card;
             card.add_child(this._para(nc.unavailable, "m15-rain-note"));
             return card;
         }
+        // vues compactes : la courbe seulement s'il y a de la pluie à montrer
+        if (short && (this._level() === 1 || !nc || !(nc.raining || nc.startAt))) return card;
 
         let area = new St.DrawingArea({ width: 450, height: 112 });
         area.connect("repaint", a => this._paintRain(a));
@@ -1906,7 +2036,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
                 a: fr(conf.tmax[0]), b: fr(conf.tmax[1]), c: fr(conf.tmin[0]), d: fr(conf.tmin[1]), p: Math.round(conf.pRain * 100) });
             let det = label(txt, "m15-conf-detail");
             det.clutter_text.line_wrap = true;
-            line.add_child(det);
+            if (this._level() === 3) line.add_child(det);
             card.add_child(line);
         }
         let idx = this._hourlyRange();
@@ -2366,6 +2496,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         c2.add_child(label(_("HOW TO READ THE APPLET"), "m15-card-title"));
         c2.add_child(this._docBlock(_("Panel"), [
             _("Current icon and temperature. “☂ 14:25”: rain expected at that time within the coming hour; “☔”: it is raining. A notification can warn you that rain is coming (adjustable)."),
+        ]));
+        c2.add_child(this._docBlock(_("Window size"), [
+            _("The small slider at the bottom right of the forecast sets the window size: compact, medium or full."),
         ]));
         c2.add_child(this._docBlock(_("15-day list"), [
             _("Two icons: the day (sunrise → sunset) and, smaller, the following night (sunset → next sunrise). 💧 total precipitation expected over 24 h."),
@@ -3122,7 +3255,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         // aligner le menu sur le bord gauche du bouton « Favoris »
         let [bx] = this._favBtn.get_transformed_position();
         let [sx] = this._stack.get_transformed_position();
-        panel.translation_x = Math.max(0, Math.round(bx - sx));
+        let small = this._level() < 3;             // fenêtre étroite : calé à droite, comme le menu ⋮
+        panel.x_align = small ? Clutter.ActorAlign.END : Clutter.ActorAlign.START;
+        panel.translation_x = small ? -16 : Math.max(0, Math.round(bx - sx));
+        panel.style = small ? "width: 320px;" : null;
 
         let list = this._favList();
         if (!list.length) {
@@ -3159,7 +3295,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             del.connect("clicked", () => this._removeFavorite(f));
             row.add_child(del);
             panel.add_child(row);
-            this._fitLabel(n); if (sb) this._fitLabel(sb); this._fitLabel(t);
+            this._fitLabel(n, small && 170); if (sb) this._fitLabel(sb, small && 170); this._fitLabel(t);
         }
 
         // ajouter / retirer le lieu affiché
@@ -3174,7 +3310,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let add = new St.Button({ child: box, style_class: "m15-moremenu-item", track_hover: true, x_expand: true, x_fill: true });
         add.connect("clicked", () => this._toggleFavorite());
         panel.add_child(add);
-        this._fitLabel(l);
+        this._fitLabel(l, small && 240);
     }
 
     _toggleFavorite() {

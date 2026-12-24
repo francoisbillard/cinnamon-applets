@@ -24,6 +24,7 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 - **Confidence index** from 1 to 5: how well the 51 scenarios of the ECMWF ensemble agree.
 - **Animated globe**: it flies to the place you choose, shows the night in real time and the current weather of the main cities.
 - **Map of France**: click anywhere to get the forecast for that town.
+- **Three window sizes**: compact, medium or full, with the small slider at the bottom right of the forecast.
 - **Search and favourites**, with the current weather of each favourite.
 - **Units**: °C or °F; km/h, mph, m/s, knots or Beaufort; hPa, inHg or mmHg; mm or inches; 24-hour or AM/PM. They follow your region by default.
 - **Reliable**: refreshes as soon as the network is back, and falls back to MET Norway if Open-Meteo does not respond.

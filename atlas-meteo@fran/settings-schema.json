@@ -15,7 +15,7 @@
         "sec-panel": {
             "type": "section",
             "title": "Panel and notifications",
-            "keys": ["hotkey", "show-temp", "show-condition", "symbolic-icon", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
+            "keys": ["view-level", "hotkey", "show-temp", "show-condition", "symbolic-icon", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
         },
         "sec-units": {
             "type": "section",
@@ -64,6 +64,12 @@
         "type": "switch",
         "default": true,
         "description": "Animate the globe when opening the map and changing place"
+    },
+    "view-level": {
+        "type": "combobox",
+        "default": 3,
+        "description": "Window size",
+        "options": { "Compact": 1, "Medium": 2, "Full": 3 }
     },
     "hotkey": {
         "type": "keybinding",

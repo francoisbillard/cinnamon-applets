@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 12:15+0100\n"
+"POT-Creation-Date: 2026-12-24 13:08+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -141,6 +141,9 @@ msgstr "Cliquez pour les prévisions de ce point"
 
 msgid "Click the globe to skip the animation."
 msgstr "Cliquez sur le globe pour passer l'animation."
+
+msgid "Compact"
+msgstr "Compact"
 
 msgid "Confidence index"
 msgstr "Indice de confiance"
@@ -290,6 +293,9 @@ msgstr "Ven."
 msgid "Friday"
 msgstr "Vendredi"
 
+msgid "Full"
+msgstr "Complet"
+
 msgid "General"
 msgstr "Général"
 
@@ -396,6 +402,9 @@ msgstr "mars"
 
 msgid "May"
 msgstr "mai"
+
+msgid "Medium"
+msgstr "Moyen"
 
 msgid "Metric (mm, km)"
 msgstr "Métrique (mm, km)"
@@ -751,6 +760,13 @@ msgid "The model returned no data for the coming hour."
 msgstr "Le modèle n'a pas renvoyé de données pour l'heure qui vient."
 
 msgid ""
+"The small slider at the bottom right of the forecast sets the window size: "
+"compact, medium or full."
+msgstr ""
+"Le petit curseur en bas à droite des prévisions règle la taille de la "
+"fenêtre : compact, moyen ou complet."
+
+msgid ""
 "This is a model forecast, not a radar animation: a very local shower can be "
 "off by a few kilometres or minutes. Where no model computes 15-minute steps, "
 "the applet shows “Not available”. Updated every {n} min."
@@ -888,6 +904,9 @@ msgid ""
 msgstr ""
 "Vent : la flèche indique où va le vent (↗ = vent de sud-ouest). ▲ en "
 "orange : rafales de {speed} ou plus."
+
+msgid "Window size"
+msgstr "Taille de la fenêtre"
 
 msgid "Yellow warning"
 msgstr "Vigilance jaune"

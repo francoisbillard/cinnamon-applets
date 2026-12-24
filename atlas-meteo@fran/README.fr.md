@@ -33,6 +33,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **Menu des favoris** : le bouton « Favoris (n) ▾ » montre la météo actuelle de chaque favori. Un clic affiche le lieu, ✕ le retire.
 - **Unités au choix** : °C ou °F, km/h, mph, m/s, nœuds ou Beaufort, hPa, inHg ou mmHg, mm ou pouces, 24 h ou AM/PM. Par défaut, celles de votre région.
 - **Toujours à jour** : actualisation dès le retour du réseau ou à la sortie de veille, et prévisions de secours de MET Norway si Open-Meteo ne répond pas.
+- **Trois tailles de fenêtre** : compacte, moyenne ou complète, avec le petit curseur en bas à droite des prévisions (clic, glisser ou molette).
 - **Petits écrans** : la page défile quand elle dépasse la hauteur de l'écran.
 - **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Paramètres.
 
@@ -114,6 +115,7 @@ Le plus simple est de choisir le lieu depuis la recherche ou la carte de l'apple
 |---|---|
 | Nom affiché, sous-titre, latitude, longitude | Le lieu des prévisions (d'après le fuseau horaire au départ) |
 | Animer le globe terrestre | Jouer l'animation à l'ouverture de la carte et au changement de lieu |
+| Taille de la fenêtre | Compacte, moyenne ou complète (aussi réglable avec le curseur de la fenêtre) |
 | Raccourci clavier | Ouvrir la fenêtre au clavier (aucun par défaut) |
 | Température dans le panneau | Afficher ou masquer la température à côté de l'icône |
 | Temps en toutes lettres, icône monochrome | Deux options d'affichage du panneau |

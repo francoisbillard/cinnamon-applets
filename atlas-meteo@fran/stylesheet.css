@@ -192,6 +192,10 @@
 .m15-empty { font-size: 11.5px; color: #6c7f99; padding: 4px 10px; }
 
 /* ----- Divers ----- */
+.m15-strip-day { font-size: 11px; color: #c3d0e2; }
+.m15-strip-max { font-size: 13px; font-weight: bold; color: #ffffff; }
+.m15-strip-min { font-size: 11.5px; color: #8fa3bf; }
+.m15-strip-rain { font-size: 11px; color: #5db8f0; }
 .m15-footer { font-size: 10px; color: #5d708a; }
 .m15-message { font-size: 14px; color: #9fb2cc; padding: 40px; text-align: center; }
 .m15-error { color: #ff8a8a; }
