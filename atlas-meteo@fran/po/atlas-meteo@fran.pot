@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:44+0100\n"
+"POT-Creation-Date: 2026-12-24 14:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -380,6 +380,12 @@ msgstr ""
 msgid "Hover over a weather icon or the confidence bars to see what they mean."
 msgstr ""
 
+msgid ""
+"Hover over a weather icon or the confidence bars to see what they mean. In "
+"the full window, click the version number under the applet's name to read "
+"the release notes."
+msgstr ""
+
 msgid "Humidity"
 msgstr ""
 
@@ -617,6 +623,11 @@ msgstr ""
 msgid "Orange warning"
 msgstr ""
 
+msgid ""
+"Outside France, the place under the click is named after the nearest city in "
+"a list bundled with the applet, without any online request."
+msgstr ""
+
 msgid "Overcast"
 msgstr ""
 
@@ -796,6 +807,9 @@ msgid ""
 msgstr ""
 
 msgid "The model returned no data for the coming hour."
+msgstr ""
+
+msgid "The palette next to the slider changes the colour theme, on every page."
 msgstr ""
 
 msgid ""

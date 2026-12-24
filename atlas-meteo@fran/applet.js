@@ -2739,6 +2739,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         ]));
         c1.add_child(this._docBlock(_("Map and search"), [
             _("City temperatures: Open-Meteo. French town under the click: geo.api.gouv.fr. Search by name: Open-Meteo geocoding (GeoNames); by French postcode: geo.api.gouv.fr. Outlines: IGN via france-geojson (regions), Natural Earth (globe and world cities)."),
+            _("Outside France, the place under the click is named after the nearest city in a list bundled with the applet, without any online request."),
         ]));
 
         c2.add_child(label(_("HOW TO READ THE APPLET"), "m15-card-title"));
@@ -2747,6 +2748,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         ]));
         c2.add_child(this._docBlock(_("Window size"), [
             _("The small slider at the bottom right of the forecast sets the window size: compact, medium or full."),
+            _("The palette next to the slider changes the colour theme, on every page."),
+            _("Hover over a weather icon or the confidence bars to see what they mean. In the full window, click the version number under the applet's name to read the release notes."),
         ]));
         c2.add_child(this._docBlock(_("15-day list"), [
             _("Two icons: the day (sunrise → sunset) and, smaller, the following night (sunset → next sunrise). 💧 total precipitation expected over 24 h."),

@@ -34,13 +34,17 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 
 ## Screenshots
 
-**In the panel: orange warning, temperature, and rain expected at 6:30**
+**In the panel: orange warning, temperature, and umbrella because it is raining**
 
-![In the panel: orange warning, temperature, and rain expected at 6:30](screenshot-panel.png)
+![In the panel: orange warning, temperature, and umbrella because it is raining](screenshot-panel.png)
 
 **Official warnings for New York, with their full text**
 
 ![Official warnings for New York, with their full text](screenshot-warnings.png)
+
+**The compact window in the eight colour themes**
+
+![The compact window in the eight colour themes](screenshot-themes.png)
 
 **The globe in flight, with the night in real time**
 
@@ -75,7 +79,7 @@ To update, pull the repository, copy the folder again and restart Cinnamon. Your
 ## Settings
 
 On first launch, the place is guessed from your time zone, without any geolocation request. Search for your city to change it.
-Everything else is in *right-click → Configure*: units, language, keyboard shortcut, panel display, notifications, warnings, globe animation and update intervals.
+Everything else is in *right-click → Configure*: units, language, window size, colour theme, keyboard shortcut, panel display, notifications, warnings, globe animation and update intervals.
 
 ## Data sources
 
@@ -84,7 +88,7 @@ All free, without an API key:
 - **Forecast, rain in the next hour, confidence index, place search**: [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
 - **Backup forecast**: [MET Norway](https://api.met.no) (CC BY 4.0).
 - **Warnings**: [MeteoAlarm](https://meteoalarm.org) (EUMETNET, CC BY 4.0), DWD via [Bright Sky](https://brightsky.dev), [National Weather Service](https://www.weather.gov). Warning areas (`alertzones.json`) are simplified: very close to a boundary, the neighbouring area's warning may be shown.
-- **French towns**: [geo.api.gouv.fr](https://geo.api.gouv.fr).
+- **Place names**: [GeoNames](https://www.geonames.org) (CC BY 4.0), through Open-Meteo, and [geo.api.gouv.fr](https://geo.api.gouv.fr) for French towns. Outside France, a click on the map is named from a list of cities bundled with the applet.
 - **Maps**: [Natural Earth](https://www.naturalearthdata.com) (public domain) and [france-geojson](https://github.com/gregoiredavid/france-geojson) (IGN), prepared by `tools/build_meteo_assets.py`.
 
 The coordinates of the places shown and the text of your searches are sent to these services, nothing else.

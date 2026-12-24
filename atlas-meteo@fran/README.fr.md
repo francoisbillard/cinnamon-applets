@@ -39,17 +39,21 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **Huit thèmes de couleurs** : Nuit, Graphite, Noir, Aurore, Crépuscule, Lavande, Plein jour et Papier, avec l'icône palette à côté du curseur.
 - **Info-bulles** sur les icônes météo et les barres de confiance.
 - **Notes de version** : un clic sur le numéro de version montre ce qui a changé.
-- **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Paramètres.
+- **Menu ⋮** : À propos (crédits, licences), Sources des données et aide, Signaler un problème, Paramètres.
 
 ## Captures d'écran
 
-**Dans le panneau : alerte orange, température et pluie attendue**
+**Dans le panneau : alerte orange, température, et parapluie car il pleut**
 
-![Dans le panneau : alerte orange, température et pluie attendue](screenshot-panel.fr.png)
+![Dans le panneau : alerte orange, température, et parapluie car il pleut](screenshot-panel.fr.png)
 
 **Alertes officielles pour New York, avec leur texte complet**
 
 ![Alertes officielles pour New York, avec leur texte complet](screenshot-warnings.fr.png)
+
+**La fenêtre compacte dans les huit thèmes de couleurs**
+
+![La fenêtre compacte dans les huit thèmes de couleurs](screenshot-themes.fr.png)
 
 **Le globe en vol, avec la nuit en temps réel**
 
@@ -139,7 +143,7 @@ Toutes gratuites et sans clé d'API :
 - **Indice de confiance** : API d'ensemble d'Open-Meteo, modèle ECMWF IFS (51 scénarios).
 - **Prévisions de secours** : [MET Norway](https://api.met.no), CC BY 4.0.
 - **Alertes** : [MeteoAlarm](https://meteoalarm.org) (EUMETNET, CC BY 4.0), DWD via [Bright Sky](https://brightsky.dev), [National Weather Service](https://www.weather.gov). Les zones (`alertzones.json`) sont simplifiées : tout près d'une limite de zone, l'alerte voisine peut s'afficher.
-- **Recherche et géocodage** : Open-Meteo Geocoding et [geo.api.gouv.fr](https://geo.api.gouv.fr) (communes, codes postaux, clic sur la carte).
+- **Recherche et géocodage** : Open-Meteo Geocoding et [geo.api.gouv.fr](https://geo.api.gouv.fr) (communes, codes postaux, clic sur la carte en France). À l'étranger, un clic sur la carte prend le nom de la ville la plus proche dans une liste incluse dans l'applet.
 - **Contours des régions** : [gregoiredavid/france-geojson](https://github.com/gregoiredavid/france-geojson), simplifiés par `tools/build_meteo_assets.py` (à la racine du dépôt), qui dessine aussi les 14 icônes météo.
 - **Contours du globe et villes du monde** (`worldmap.json`, `worldcities.json`) : [Natural Earth](https://www.naturalearthdata.com), domaine public, préparés par le même script.
 

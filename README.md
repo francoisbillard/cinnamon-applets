@@ -43,8 +43,10 @@ Linux Mint, or any distribution running Cinnamon. The applets are developed and 
 bourse@fran/      Bourse applet
 jello@fran/       Jello applet
 atlas-meteo@fran/ Atlas Meteo applet
-tools/            build_meteo_assets.py: regenerates the map of France and the weather icons
-                  of atlas-meteo@fran (not needed to use the applet)
+tools/            For development only, not needed to use the applets:
+                  build_meteo_assets.py  maps, city lists, icons and logo of Atlas Meteo
+                  update_po.py           translations of Atlas Meteo
+                  package_spice.py       prepares an applet for the Cinnamon Spices catalogue
 ```
 
 ## Credits
