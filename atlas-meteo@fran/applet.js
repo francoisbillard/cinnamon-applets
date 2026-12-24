@@ -1363,6 +1363,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._stopGlobe();
         if (this._searchTimer) GLib.source_remove(this._searchTimer);
         this._searchTimer = 0;
+        // sans cela, la fenêtre ouverte resterait à l'écran et garderait le clavier
+        if (this.menu.isOpen) this.menu.close(false);
+        this.menu.destroy();
+        this._results = null;
         this.settings.finalize();
     }
 
