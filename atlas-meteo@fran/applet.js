@@ -1804,7 +1804,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     // Icône palette à côté du curseur, et son menu déroulant
     _buildThemeButton() {
-        let icon = new St.Icon({ gicon: new Gio.FileIcon({ file: Gio.File.new_for_path(this._dir + "/icons/palette-symbolic.svg") }), style_class: "m15-theme-icon" });
+        let icon = new St.Icon({ gicon: new Gio.FileIcon({ file: Gio.File.new_for_path(this._dir + "/icons/palette.svg") }), style_class: "m15-theme-icon" });
         let btn = new St.Button({ child: icon, style_class: "m15-theme-btn", track_hover: true, y_align: Clutter.ActorAlign.CENTER });
         btn.connect("clicked", () => {
             let open = !this._themeOpen;
