@@ -4,7 +4,7 @@
 
 [English](README.md) · **Français**
 
-**La météo de la France et du monde dans votre panneau Cinnamon : 15 jours de prévisions, la pluie dans l'heure, un globe animé et une carte interactive.**
+**La météo de la France et du monde dans votre panneau Cinnamon : 15 jours de prévisions, la pluie dans l'heure, un globe animé et des cartes cliquables de tous les pays.**
 
 Une applet pour Linux Mint Cinnamon, en français, allemand, anglais, espagnol, italien et portugais. Elle utilise les modèles de Météo-France (AROME) via Open-Meteo, sans compte ni clé d'API.
 
@@ -29,6 +29,7 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 - **Indice de confiance** de 1 à 5 pour chaque jour : l'accord entre les 51 scénarios du modèle d'ensemble ECMWF, sur les températures et la pluie. Le détail d'un jour montre les fourchettes de températures et la part de scénarios pluvieux.
 - **Carte de France** : régions colorées selon la température, et 22 villes avec leur météo en direct, plus celle du lieu choisi. Les étiquettes ne se chevauchent pas. Un clic n'importe où sur la carte donne les prévisions de la commune.
 - **Globe terrestre animé** : à l'ouverture de la carte, la Terre arrive, tourne et zoome jusqu'à votre pays. Un lieu choisi dans la recherche ou les favoris y est rejoint en vol, avec son pays en surbrillance et la nuit en temps réel. À l'arrivée dans un autre pays, ses grandes villes affichent leur météo du moment. Un clic passe l'animation, et un réglage la désactive.
+- **Cartes cliquables de tous les pays** : à l'arrivée, un clic n'importe où sur le globe, ou sur une ville, donne les prévisions de cet endroit.
 - **Recherche** par nom de ville ou code postal, et **favoris** (☆ à côté du nom du lieu).
 - **Menu des favoris** : le bouton « Favoris (n) ▾ » montre la météo actuelle de chaque favori. Un clic affiche le lieu, ✕ le retire.
 - **Unités au choix** : °C ou °F, km/h, mph, m/s, nœuds ou Beaufort, hPa, inHg ou mmHg, mm ou pouces, 24 h ou AM/PM. Par défaut, celles de votre région.
@@ -58,9 +59,9 @@ Le panneau affiche l'icône du temps et la température. Cliquez dessus pour ouv
 
 ![Météo du moment dans les grandes villes d'un pays](screenshot-country.fr.png)
 
-**Carte de France cliquable**
+**Carte de France détaillée**
 
-![Carte de France cliquable](screenshot-france.fr.png)
+![Carte de France détaillée](screenshot-france.fr.png)
 
 ## Prérequis
 

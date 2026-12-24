@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:37+0100\n"
+"POT-Creation-Date: 2026-12-24 13:44+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -24,24 +24,17 @@ msgid "15-day forecast"
 msgstr "Prévisions sur 15 jours"
 
 msgid ""
-"15-day forecast, rain in the next hour in 15-minute steps, confidence index, "
-"animated globe and map of France."
+"15-day forecast worldwide, rain in the next hour, confidence index, animated "
+"globe and clickable maps of every country."
 msgstr ""
-"Prévisions sur 15 jours, pluie dans l'heure au quart d'heure, indice de "
-"confiance, globe animé et carte de France."
+"Prévisions mondiales sur 15 jours, pluie dans l'heure, indice de confiance, "
+"globe animé et cartes cliquables de tous les pays."
 
 msgid ""
 "15-day forecast, rain in the next hour, confidence index and map of France."
 msgstr ""
 "Prévisions à 15 jours, pluie dans l'heure, indice de confiance et carte de "
 "France."
-
-msgid ""
-"15-day forecast, rain in the next hour, official weather warnings, animated "
-"globe and clickable map of France. No API key needed."
-msgstr ""
-"Prévisions sur 15 jours, pluie dans l'heure, alertes météo officielles, "
-"globe animé et carte de France cliquable. Sans clé d'API."
 
 msgid "15-day list"
 msgstr "Liste des 15 jours"
@@ -166,6 +159,11 @@ msgid ""
 msgstr ""
 "Cliquez sur un jour pour son détail heure par heure, les fourchettes des "
 "scénarios et la part de scénarios pluvieux."
+
+msgid "Click anywhere on the globe to see the forecast there, in any country."
+msgstr ""
+"Cliquez n'importe où sur le globe pour voir les prévisions de cet endroit, "
+"dans tous les pays."
 
 msgid "Click anywhere on the map, or on a city, to see its forecast."
 msgstr ""
@@ -296,6 +294,9 @@ msgstr ""
 "vigilance Météo-France par département. Allemagne : DWD via Bright Sky. "
 "États-Unis : National Weather Service. Ailleurs, l'applet affiche « non "
 "disponible ». Un « ⚠ » apparaît dans le panneau à partir du niveau orange."
+
+msgid "Every country on the map"
+msgstr "Tous les pays sur la carte"
 
 msgid "Extreme cold"
 msgstr "Grand froid"
@@ -561,6 +562,9 @@ msgstr "NE"
 msgid "NW"
 msgstr "NO"
 
+msgid "Near {place}"
+msgstr "Près de {place}"
+
 msgid "New"
 msgstr "Nouveau"
 
@@ -684,9 +688,6 @@ msgstr ""
 
 msgid "Orange warning"
 msgstr "Alerte orange"
-
-msgid "Outside French towns"
-msgstr "Hors commune française"
 
 msgid "Overcast"
 msgstr "Couvert"
@@ -1055,6 +1056,13 @@ msgstr ""
 msgid "Window size"
 msgstr "Taille de la fenêtre"
 
+msgid ""
+"Worldwide 15-day forecast, rain in the next hour, official weather warnings, "
+"animated globe and clickable maps of every country. No API key needed."
+msgstr ""
+"Prévisions mondiales sur 15 jours, pluie dans l'heure, alertes officielles, "
+"globe animé et cartes cliquables de tous les pays. Sans clé d'API."
+
 msgid "Yellow warning"
 msgstr "Vigilance jaune"
 
@@ -1117,9 +1125,6 @@ msgstr "en cours, jusqu'à {time}"
 
 msgid "shower possible around {time}"
 msgstr "averse possible vers {time}"
-
-msgid "the dark area shows where it is night right now."
-msgstr "la zone sombre indique la nuit en ce moment."
 
 msgid "tomorrow"
 msgstr "demain"

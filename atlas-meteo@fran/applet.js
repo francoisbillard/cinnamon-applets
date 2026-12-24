@@ -368,6 +368,23 @@ function paintLeads(cr, leads) {
     }
 }
 
+// Repère de visée sous la souris
+function paintAim(cr, x, y) {
+    cr.setSourceRGBA(0.31, 0.76, 0.97, 0.9);
+    cr.setLineWidth(1.5);
+    cr.arc(x, y, 7, 0, 2 * Math.PI); cr.stroke();
+    cr.moveTo(x - 12, y); cr.lineTo(x - 4, y);
+    cr.moveTo(x + 4, y); cr.lineTo(x + 12, y);
+    cr.moveTo(x, y - 12); cr.lineTo(x, y - 4);
+    cr.moveTo(x, y + 4); cr.lineTo(x, y + 12);
+    cr.stroke();
+}
+
+// « 35.68° N, 139.69° E »
+function coords(lon, lat) {
+    return Math.abs(lat).toFixed(2) + "° " + (lat >= 0 ? "N" : "S") + ", " + Math.abs(lon).toFixed(2) + "° " + (lon >= 0 ? _("E") : _("W"));
+}
+
 // Globe terrestre en projection orthographique. view = centre (lon, lat) et rayon R en pixels.
 class Globe {
     constructor(world, regions, w, h) {
@@ -472,6 +489,16 @@ class Globe {
     }
 
     project(lon, lat) { return this._project(unitVec(lon, lat), this._basis()); }
+
+    // [lon, lat] sous un pixel, ou null hors du globe
+    inv(px, py) {
+        let x = (px - this.w / 2) / this.view.R, y = (this.h / 2 - py) / this.view.R, z = 1 - x * x - y * y;
+        if (z < 0) return null;
+        let { e, n, o } = this._basis();
+        z = Math.sqrt(z);
+        let p = [0, 1, 2].map(i => x * e[i] + y * n[i] + z * o[i]);
+        return [Math.atan2(p[1], p[0]) / RAD, Math.asin(clamp(p[2], -1, 1)) / RAD];
+    }
 
     // o.fast : en mouvement, dessin allégé (l'applet tourne dans le processus de Cinnamon)
     // o : { country, pin: [lon, lat], from: [lon, lat], progress, name, pulse, sun }
@@ -2609,7 +2636,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let version = label(_("Version {v} · Cinnamon applet", { v: this._meta.version || "1.0" }) + " · " + UUID, "m15-about-version");
         info.add_child(version);
         info.add_child(label(_("By {name}", { name: "François Billard" }) + " · Made with Claude", "m15-about-author"));
-        info.add_child(label(_("15-day forecast, rain in the next hour in 15-minute steps, confidence index, animated globe and map of France."), "m15-doc-text m15-about-desc"));
+        info.add_child(label(_("15-day forecast worldwide, rain in the next hour, confidence index, animated globe and clickable maps of every country."), "m15-doc-text m15-about-desc"));
         info.add_child(label(_("No API key or account: only the coordinates of the places shown and the text of your searches are sent to the data services."), "m15-doc-text m15-about-desc"));
         for (let l of info.get_children()) {
             l.clutter_text.line_wrap = true;
@@ -2762,10 +2789,33 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let globe = this._loadGlobe();
         let garea = new St.DrawingArea({ width: MAP_W, height: MAP_H, reactive: true });
         garea.connect("repaint", a => this._paintGlobe(a));
-        garea.connect("button-release-event", () => { this._endFlight(); return Clutter.EVENT_STOP; });
+        garea.connect("button-release-event", (a, ev) => {
+            let [sx, sy] = ev.get_coords();
+            let [ok, x, y] = a.transform_stage_point(sx, sy);
+            if (this._flight) this._endFlight();
+            else if (ok) this._pickOnMap(x, y);
+            return Clutter.EVENT_STOP;
+        });
+        garea.connect("motion-event", (a, ev) => {
+            let [sx, sy] = ev.get_coords();
+            let [ok, x, y] = a.transform_stage_point(sx, sy);
+            if (ok) this._hoverGlobe(x, y);
+            return Clutter.EVENT_PROPAGATE;
+        });
+        garea.connect("leave-event", () => { this._hoverGlobe(); return Clutter.EVENT_PROPAGATE; });
         garea.connect("destroy", () => this._stopGlobe());
         frame.add_child(garea);
         this._globeArea = globe ? garea : null;
+        // repère sous la souris : petit calque à part, pour ne pas redessiner le globe à chaque mouvement
+        let aim = new St.DrawingArea({ width: 28, height: 28, reactive: false, visible: false });
+        aim.connect("repaint", a => {
+            let cr = a.get_context();
+            cr.translate(14, 14);
+            paintAim(cr, 0, 0);
+            cr.$dispose();
+        });
+        frame.add_child(aim);
+        this._globeAim = aim;
         let layer = new St.Widget({ layout_manager: new Clutter.FixedLayout(), width: MAP_W, height: MAP_H });
         layer.add_child(area);
         frame.add_child(layer);
@@ -2831,19 +2881,59 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     _updateMapHint() {
         if (!this._mapHint) return;
         if (this._globeArea && !this._atFrance) {
-            let c = this._globeDest && this._globe.world[this._globeDest.country];
+            let h = this._globeHover, c = h && this._countryAt(h[0], h[1]);
             this._mapHint.text = this._flight ? _("Click the globe to skip the animation.")
-                : this.location_name + (c ? " · " + localName(c) : "") + " · " + _("the dark area shows where it is night right now.");
+                : this._mapBusy ? _("Looking up the town…")
+                : h ? _("Click for the forecast at this point") + " · " + (c ? localName(c) + " · " : "") + coords(h[0], h[1])
+                : _("Click anywhere on the map, or on a city, to see its forecast.");
             return;
         }
         if (this._mapBusy) { this._mapHint.text = _("Looking up the town…"); return; }
         if (this._mapHover) {
             let [lon, lat] = this._proj.inv(this._mapHover[0], this._mapHover[1]);
-            this._mapHint.text = _("Click for the forecast at this point") + " · " + lat.toFixed(2) + "° N, " + lon.toFixed(2) + "° " + (lon >= 0 ? _("E") : _("W"));
+            this._mapHint.text = _("Click for the forecast at this point") + " · " + coords(lon, lat);
         } else this._mapHint.text = _("Click anywhere on the map, or on a city, to see its forecast.");
     }
 
     /* ------------------------------------------------------------------ globe */
+
+    _hoverGlobe(x, y) {
+        let p = x !== undefined && !this._flight && !this._mapBusy ? this._globe.inv(x, y) : null;
+        this._globeHover = p;
+        this._globeAim.visible = !!p;
+        if (p) this._globeAim.set_position(Math.round(x) - 14, Math.round(y) - 14);
+        this._updateMapHint();
+    }
+
+    _countryAt(lon, lat) {
+        let r = this._globe.find(lon, lat);
+        return r ? this._globe.world[r.country] : null;
+    }
+
+    // Nom d'un point hors des communes françaises : ville du monde la plus proche, sans aucune requête
+    _nameAt(lon, lat) {
+        let p = unitVec(lon, lat), best = -1, d = -2, cities = this._loadCities();
+        for (let i = 0; i < cities.length; i++) {
+            let q = dot(p, unitVec(cities[i][2], cities[i][1]));
+            if (q > d) { d = q; best = i; }
+        }
+        let km = Math.acos(clamp(d, -1, 1)) * 6371, c = this._globe && this._countryAt(lon, lat);
+        let city = best >= 0 && km < 150 ? this._cityName(best) : null;
+        return {
+            name: !city ? coords(lon, lat) : km < 12 ? city : _("Near {place}", { place: city }),
+            sub: c ? localName(c) : "",
+        };
+    }
+
+    _loadCities() {
+        if (!this._worldCities) this._worldCities = Files.json(this._dir + "/worldcities.json") || [];
+        return this._worldCities;
+    }
+
+    _cityName(i) {
+        let [fr, , , , en] = this._worldCities[i];
+        return I18n.language() === "fr" ? fr : placeNames().cities[i] || en || fr;
+    }
 
     _loadGlobe() {
         if (this._globe) return this._globe;
@@ -2948,6 +3038,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this._flight = { from, progress: 0, pulse: 0, u: 0, near: !!trace };
         this._atFrance = false;
         this._mapHover = null;
+        this._hoverGlobe();
         this._viewBtn.hide();
         this._renderGlobeBadges();              // en vol : retirée
         this._globeArea.show();
@@ -3123,15 +3214,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             }
             // curseur
             if (this._mapHover) {
-                let [hx, hy] = this._mapHover;
-                cr.setSourceRGBA(0.31, 0.76, 0.97, 0.9);
-                cr.setLineWidth(1.5);
-                cr.arc(hx, hy, 7, 0, 2 * Math.PI); cr.stroke();
-                cr.moveTo(hx - 12, hy); cr.lineTo(hx - 4, hy);
-                cr.moveTo(hx + 4, hy); cr.lineTo(hx + 12, hy);
-                cr.moveTo(hx, hy - 12); cr.lineTo(hx, hy - 4);
-                cr.moveTo(hx, hy + 4); cr.lineTo(hx, hy + 12);
-                cr.stroke();
+                paintAim(cr, this._mapHover[0], this._mapHover[1]);
             }
             // légende des températures
             let lx = 14, ly = H - 22, lw = 150;
@@ -3273,21 +3356,20 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     // Villes à montrer dans le cadrage d : celles du pays d'abord (capitale, puis population), espacées,
     // complétées par quelques voisines.
     _citiesInView(d) {
-        if (!this._worldCities) this._worldCities = Files.json(this._dir + "/worldcities.json") || [];
+        this._loadCities();
         let g = this._globe, saved = g.view, out = [];
         let code = d.country >= 0 ? g.world[d.country].code : null, names = {};
         for (let c of g.world) names[c.code] = localName(c);
         g.view = { lon: d.lon, lat: d.lat, R: d.R };
         let pick = (own, max) => {
             for (let i = 0; i < this._worldCities.length; i++) {
-                let [fr, lat, lon, cc, en] = this._worldCities[i];
-                let name = I18n.language() === "fr" ? fr : placeNames().cities[i] || en || fr;
+                let [, lat, lon, cc] = this._worldCities[i];
                 if (out.length >= max) return;
                 if ((cc === code) !== own) continue;
                 let [x, y, z] = g.project(lon, lat);
                 if (z <= 0 || x < 22 || x > MAP_W - 22 || y < 20 || y > MAP_H - 20) continue;
                 if (out.some(o => Math.abs(o.x - x) < 66 && Math.abs(o.y - y) < 44)) continue;
-                out.push({ name, lat, lon, sub: names[cc] || "", x, y });
+                out.push({ name: this._cityName(i), lat, lon, sub: names[cc] || "", x, y });
             }
         };
         pick(true, 14);
@@ -3319,15 +3401,26 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     async _pickOnMap(x, y) {
         if (this._mapBusy) return;
-        let [lon, lat] = this._proj.inv(x, y);
+        let onGlobe = this._globeArea && !this._atFrance;
+        let point = onGlobe ? this._globe.inv(x, y) : this._proj.inv(x, y);
+        if (!point) return;                     // à côté du globe
+        let [lon, lat] = point;
+        let country = this._globe && this._countryAt(lon, lat);
+        if (country && country.code !== "FRA") {        // nom trouvé sur place, aucune requête
+            let n = this._nameAt(lon, lat);
+            this._setLocation(n.name, n.sub, lat, lon);
+            return;
+        }
         this._mapBusy = true;
-        this._mapHover = [x, y];
+        if (onGlobe) this._globeAim.hide();
+        else this._mapHover = [x, y];
         this._updateMapHint();
         // spinner à l'endroit cliqué pendant la recherche de la commune
-        if (this._mapFrame) {
+        let parent = onGlobe ? this._globeArea.get_parent() : this._mapFrame;
+        if (parent) {
             let sp = makeSpinner(30, [1, 1, 1]);
             let halo = new St.Bin({ child: sp, style_class: "m15-map-spinner" });
-            this._mapFrame.add_child(halo);
+            parent.add_child(halo);
             halo.set_position(Math.round(x - 21), Math.round(y - 21));
         }
         let name = null, sub = "";
@@ -3345,8 +3438,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         } catch (e) { logErr("géocodage inverse " + e); }
         this._mapBusy = false;
         if (!name) {
-            name = "Point " + lat.toFixed(2) + "° N, " + Math.abs(lon).toFixed(2) + "° " + (lon >= 0 ? _("E") : _("W"));
-            sub = _("Outside French towns");
+            let n = this._nameAt(lon, lat);
+            name = n.name;
+            sub = n.sub;
         }
         this._setLocation(name, sub, lat, lon);
     }

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:37+0100\n"
+"POT-Creation-Date: 2026-12-24 13:44+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -24,24 +24,17 @@ msgid "15-day forecast"
 msgstr "Previsión a 15 días"
 
 msgid ""
-"15-day forecast, rain in the next hour in 15-minute steps, confidence index, "
-"animated globe and map of France."
+"15-day forecast worldwide, rain in the next hour, confidence index, animated "
+"globe and clickable maps of every country."
 msgstr ""
-"Previsión a 15 días, lluvia en la próxima hora cada 15 minutos, índice de "
-"confianza, globo animado y mapa de Francia."
+"Previsión mundial a 15 días, lluvia en la próxima hora, índice de confianza, "
+"globo animado y mapas interactivos de todos los países."
 
 msgid ""
 "15-day forecast, rain in the next hour, confidence index and map of France."
 msgstr ""
 "Previsión a 15 días, lluvia en la próxima hora, índice de confianza y mapa "
 "de Francia."
-
-msgid ""
-"15-day forecast, rain in the next hour, official weather warnings, animated "
-"globe and clickable map of France. No API key needed."
-msgstr ""
-"Previsión a 15 días, lluvia en la próxima hora, avisos meteorológicos "
-"oficiales, globo animado y mapa de Francia interactivo. Sin clave de API."
 
 msgid "15-day list"
 msgstr "Lista de 15 días"
@@ -161,6 +154,11 @@ msgid ""
 msgstr ""
 "Haga clic en un día para ver el detalle por horas, los intervalos de los "
 "escenarios y la proporción de escenarios lluviosos."
+
+msgid "Click anywhere on the globe to see the forecast there, in any country."
+msgstr ""
+"Haga clic en cualquier punto del globo para ver su previsión, en cualquier "
+"país."
 
 msgid "Click anywhere on the map, or on a city, to see its forecast."
 msgstr ""
@@ -292,6 +290,9 @@ msgstr ""
 "Bright Sky. Estados Unidos: National Weather Service. En el resto, la applet "
 "muestra «no disponible». Aparece un «⚠» en el panel a partir del nivel "
 "naranja."
+
+msgid "Every country on the map"
+msgstr "Todos los países en el mapa"
 
 msgid "Extreme cold"
 msgstr "Frío extremo"
@@ -553,6 +554,9 @@ msgstr "NE"
 msgid "NW"
 msgstr "NO"
 
+msgid "Near {place}"
+msgstr "Cerca de {place}"
+
 msgid "New"
 msgstr "Nuevo"
 
@@ -676,9 +680,6 @@ msgstr ""
 
 msgid "Orange warning"
 msgstr "Aviso naranja"
-
-msgid "Outside French towns"
-msgstr "Fuera de los municipios franceses"
 
 msgid "Overcast"
 msgstr "Cubierto"
@@ -1045,6 +1046,13 @@ msgstr ""
 msgid "Window size"
 msgstr "Tamaño de la ventana"
 
+msgid ""
+"Worldwide 15-day forecast, rain in the next hour, official weather warnings, "
+"animated globe and clickable maps of every country. No API key needed."
+msgstr ""
+"Previsión mundial a 15 días, lluvia en la próxima hora, avisos oficiales, "
+"globo animado y mapas interactivos de todos los países. Sin clave de API."
+
 msgid "Yellow warning"
 msgstr "Aviso amarillo"
 
@@ -1107,9 +1115,6 @@ msgstr "en curso, hasta {time}"
 
 msgid "shower possible around {time}"
 msgstr "chubasco posible hacia las {time}"
-
-msgid "the dark area shows where it is night right now."
-msgstr "la zona oscura indica dónde es de noche ahora."
 
 msgid "tomorrow"
 msgstr "mañana"

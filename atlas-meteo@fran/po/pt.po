@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:37+0100\n"
+"POT-Creation-Date: 2026-12-24 13:44+0100\n"
 "PO-Revision-Date: 2026-12-24 12:15+0100\n"
 "Last-Translator: François Billard\n"
 "Language-Team: none\n"
@@ -24,24 +24,17 @@ msgid "15-day forecast"
 msgstr "Previsão para 15 dias"
 
 msgid ""
-"15-day forecast, rain in the next hour in 15-minute steps, confidence index, "
-"animated globe and map of France."
+"15-day forecast worldwide, rain in the next hour, confidence index, animated "
+"globe and clickable maps of every country."
 msgstr ""
-"Previsão para 15 dias, chuva na próxima hora a cada 15 minutos, índice de "
-"confiança, globo animado e mapa da França."
+"Previsão mundial para 15 dias, chuva na próxima hora, índice de confiança, "
+"globo animado e mapas clicáveis de todos os países."
 
 msgid ""
 "15-day forecast, rain in the next hour, confidence index and map of France."
 msgstr ""
 "Previsão para 15 dias, chuva na próxima hora, índice de confiança e mapa da "
 "França."
-
-msgid ""
-"15-day forecast, rain in the next hour, official weather warnings, animated "
-"globe and clickable map of France. No API key needed."
-msgstr ""
-"Previsão para 15 dias, chuva na próxima hora, alertas meteorológicos "
-"oficiais, globo animado e mapa da França clicável. Sem chave de API."
 
 msgid "15-day list"
 msgstr "Lista de 15 dias"
@@ -158,6 +151,11 @@ msgid ""
 msgstr ""
 "Clique em um dia para ver os detalhes por hora, os intervalos dos cenários e "
 "a proporção de cenários chuvosos."
+
+msgid "Click anywhere on the globe to see the forecast there, in any country."
+msgstr ""
+"Clique em qualquer ponto do globo para ver a previsão desse local, em "
+"qualquer país."
 
 msgid "Click anywhere on the map, or on a city, to see its forecast."
 msgstr ""
@@ -286,6 +284,9 @@ msgstr ""
 "alertas da Météo-France por departamento. Alemanha: DWD via Bright Sky. "
 "Estados Unidos: National Weather Service. Em outros lugares, o applet mostra "
 "“não disponível”. Um “⚠” aparece no painel a partir do nível laranja."
+
+msgid "Every country on the map"
+msgstr "Todos os países no mapa"
 
 msgid "Extreme cold"
 msgstr "Frio extremo"
@@ -546,6 +547,9 @@ msgstr "NE"
 msgid "NW"
 msgstr "NO"
 
+msgid "Near {place}"
+msgstr "Perto de {place}"
+
 msgid "New"
 msgstr "Novo"
 
@@ -669,9 +673,6 @@ msgstr ""
 
 msgid "Orange warning"
 msgstr "Alerta laranja"
-
-msgid "Outside French towns"
-msgstr "Fora dos municípios franceses"
 
 msgid "Overcast"
 msgstr "Encoberto"
@@ -1033,6 +1034,13 @@ msgstr ""
 msgid "Window size"
 msgstr "Tamanho da janela"
 
+msgid ""
+"Worldwide 15-day forecast, rain in the next hour, official weather warnings, "
+"animated globe and clickable maps of every country. No API key needed."
+msgstr ""
+"Previsão mundial para 15 dias, chuva na próxima hora, avisos oficiais, globo "
+"animado e mapas clicáveis de todos os países. Sem chave de API."
+
 msgid "Yellow warning"
 msgstr "Alerta amarelo"
 
@@ -1095,9 +1103,6 @@ msgstr "em curso, até {time}"
 
 msgid "shower possible around {time}"
 msgstr "pancada possível por volta das {time}"
-
-msgid "the dark area shows where it is night right now."
-msgstr "a área escura mostra onde é noite agora."
 
 msgid "tomorrow"
 msgstr "amanhã"

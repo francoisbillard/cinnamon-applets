@@ -4,7 +4,7 @@
 
 **English** · [Français](README.fr.md)
 
-**Weather for the whole world in your Cinnamon panel: a 15-day forecast, rain in the next hour, official warnings, an animated globe and a clickable map of France.**
+**Weather for the whole world in your Cinnamon panel: a 15-day forecast, rain in the next hour, official warnings, an animated globe and clickable maps of every country.**
 
 An applet for the Cinnamon desktop (Linux Mint), in English, French, German, Italian, Portuguese and Spanish. No account, no API key.
 
@@ -23,7 +23,7 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 - **15 days**: day and night icons, rain, temperature bars, wind, and hour-by-hour details for each day.
 - **Confidence index** from 1 to 5: how well the 51 scenarios of the ECMWF ensemble agree.
 - **Animated globe**: it flies to the place you choose, shows the night in real time and the current weather of the main cities.
-- **Map of France**: click anywhere to get the forecast for that town.
+- **Clickable maps of every country**: click anywhere on the globe, or on a city, to get the forecast there. France also has its own map, with regions coloured by temperature.
 - **Three window sizes**: compact, medium or full, with the small slider at the bottom right of the forecast.
 - **Search and favourites**, with the current weather of each favourite.
 - **Eight colour themes**: Night, Graphite, Black, Aurora, Dusk, Lavender, Daylight and Paper, with the palette icon next to the slider.
@@ -50,9 +50,9 @@ The panel shows the weather icon and the temperature. Click it to open the full 
 
 ![Current weather of the main cities of a country](screenshot-country.png)
 
-**Clickable map of France**
+**Detailed map of France**
 
-![Clickable map of France](screenshot-france.png)
+![Detailed map of France](screenshot-france.png)
 
 ## Requirements
 
