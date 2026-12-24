@@ -4,53 +4,56 @@
  * Chaque ligne commence par son type : "new" (nouveau), "improved" (amélioré) ou "fixed" (corrigé).
  */
 
-const N_ = s => s;      // texte à traduire, traduit à l'affichage
+// Marque un texte traduit plus tard, à l'affichage. Ce nom est reconnu par l'outil de traduction du catalogue (xgettext).
+const gettext = s => s;
 
 const NEWS = [
-    { version: "1.9", date: "2026-12-24", title: N_("Every country on the map"), notes: [
-        ["new", N_("Click anywhere on the globe to see the forecast there, in any country.")],
-        ["improved", N_("The globe moves straight to the chosen city and zooms in on it.")],
-        ["improved", N_("No more umbrella in the panel when it is already raining: the weather icon shows it.")],
-        ["fixed", N_("Texts no longer overlap when the page scrolls on a small screen.")],
+    { version: "1.9", date: "2026-12-24", title: gettext("Every country on the map"), notes: [
+        ["new", gettext("Click anywhere on the globe to see the forecast there, in any country.")],
+        ["improved", gettext("The globe moves straight to the chosen city and zooms in on it.")],
+        ["improved", gettext("No more umbrella in the panel when it is already raining: the weather icon shows it.")],
+        ["fixed", gettext("Texts no longer overlap when the page scrolls on a small screen.")],
+        ["fixed", gettext("On first launch, the country of the suggested city is now shown.")],
+        ["fixed", gettext("Several copies of the applet can now use different units, themes or languages.")],
     ] },
-    { version: "1.8", date: "2026-12-24", title: N_("Tooltips"), notes: [
-        ["new", N_("Hover over a weather icon or the confidence bars to see what they mean.")],
+    { version: "1.8", date: "2026-12-24", title: gettext("Tooltips"), notes: [
+        ["new", gettext("Hover over a weather icon or the confidence bars to see what they mean.")],
     ] },
-    { version: "1.7", date: "2026-12-24", title: N_("Colour themes"), notes: [
-        ["new", N_("Eight colour themes, including two light ones: click the palette next to the size slider.")],
+    { version: "1.7", date: "2026-12-24", title: gettext("Colour themes"), notes: [
+        ["new", gettext("Eight colour themes, including two light ones: click the palette next to the size slider.")],
     ] },
-    { version: "1.6", date: "2026-12-24", title: N_("Release notes"), notes: [
-        ["new", N_("Release notes: click the version number to see what has changed.")],
-        ["improved", N_("Brighter size slider, easier to spot and to grab.")],
+    { version: "1.6", date: "2026-12-24", title: gettext("Release notes"), notes: [
+        ["new", gettext("Release notes: click the version number to see what has changed.")],
+        ["improved", gettext("Brighter size slider, easier to spot and to grab.")],
     ] },
-    { version: "1.5", date: "2026-12-24", title: N_("The window at your size"), notes: [
-        ["new", N_("Three window sizes: compact, medium and full, with the slider at the bottom right.")],
-        ["new", N_("Compact view: current weather, rain in the next hour and the next 5 days at a glance.")],
+    { version: "1.5", date: "2026-12-24", title: gettext("The window at your size"), notes: [
+        ["new", gettext("Three window sizes: compact, medium and full, with the slider at the bottom right.")],
+        ["new", gettext("Compact view: current weather, rain in the next hour and the next 5 days at a glance.")],
     ] },
-    { version: "1.4", date: "2026-12-24", title: N_("More reliable, everywhere"), notes: [
-        ["new", N_("“Report a problem” page: it prepares a report for GitHub, without your places or searches.")],
-        ["improved", N_("Better display on small screens and on Cinnamon 6.0.")],
-        ["fixed", N_("The window closes properly when the applet is removed from the panel.")],
+    { version: "1.4", date: "2026-12-24", title: gettext("More reliable, everywhere"), notes: [
+        ["new", gettext("“Report a problem” page: it prepares a report for GitHub, without your places or searches.")],
+        ["improved", gettext("Better display on small screens and on Cinnamon 6.0.")],
+        ["fixed", gettext("The window closes properly when the applet is removed from the panel.")],
     ] },
-    { version: "1.3", date: "2026-12-24", title: N_("Six languages"), notes: [
-        ["new", N_("German, Spanish, Italian and Portuguese, in addition to English and French.")],
-        ["fixed", N_("Cinnamon could crash when the map was closed right after being opened.")],
+    { version: "1.3", date: "2026-12-24", title: gettext("Six languages"), notes: [
+        ["new", gettext("German, Spanish, Italian and Portuguese, in addition to English and French.")],
+        ["fixed", gettext("Cinnamon could crash when the map was closed right after being opened.")],
     ] },
-    { version: "1.2", date: "2026-12-24", title: N_("Official warnings and your units"), notes: [
-        ["new", N_("Official weather warnings in Europe and the United States.")],
-        ["new", N_("Choice of units and time format, according to your region by default.")],
-        ["new", N_("Keyboard shortcut, weather in words and monochrome icon in the panel.")],
-        ["improved", N_("Backup forecast from MET Norway, and refresh as soon as the network is back.")],
+    { version: "1.2", date: "2026-12-24", title: gettext("Official warnings and your units"), notes: [
+        ["new", gettext("Official weather warnings in Europe and the United States.")],
+        ["new", gettext("Choice of units and time format, according to your region by default.")],
+        ["new", gettext("Keyboard shortcut, weather in words and monochrome icon in the panel.")],
+        ["improved", gettext("Backup forecast from MET Norway, and refresh as soon as the network is back.")],
     ] },
-    { version: "1.1", date: "2026-12-24", title: N_("The world on a globe"), notes: [
-        ["new", N_("Animated globe and weather of the main cities worldwide.")],
-        ["new", N_("New name, Atlas Meteo, and new logo.")],
+    { version: "1.1", date: "2026-12-24", title: gettext("The world on a globe"), notes: [
+        ["new", gettext("Animated globe and weather of the main cities worldwide.")],
+        ["new", gettext("New name, Atlas Meteo, and new logo.")],
     ] },
-    { version: "1.0", date: "2026-12-14", title: N_("First version"), notes: [
-        ["new", N_("15-day forecast, rain in the next hour, confidence index and map of France.")],
+    { version: "1.0", date: "2026-12-14", title: gettext("First version"), notes: [
+        ["new", gettext("15-day forecast, rain in the next hour, confidence index and map of France.")],
     ] },
 ];
 
-const TYPES = { new: N_("New"), improved: N_("Improved"), fixed: N_("Fixed") };
+const TYPES = { new: gettext("New"), improved: gettext("Improved"), fixed: gettext("Fixed") };
 
 module.exports = { NEWS, TYPES };

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: atlas-meteo@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:16+0100\n"
+"POT-Creation-Date: 2026-12-24 16:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -603,6 +603,9 @@ msgstr ""
 msgid "Official website ↗"
 msgstr ""
 
+msgid "On first launch, the country of the suggested city is now shown."
+msgstr ""
+
 msgid "Open on GitHub"
 msgstr ""
 
@@ -732,6 +735,11 @@ msgid "Sep"
 msgstr ""
 
 msgid "Service temporarily unreachable. Retrying automatically in a moment."
+msgstr ""
+
+msgid ""
+"Several copies of the applet can now use different units, themes or "
+"languages."
 msgstr ""
 
 msgid "Severe thunderstorms with hail"

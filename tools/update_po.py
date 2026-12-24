@@ -46,7 +46,7 @@ def main():
             extra.write("\n".join("_(%s);" % json.dumps(s, ensure_ascii=False) for s in settings_strings()))
             extra.flush()
             pot = "po/%s.pot" % UUID
-            subprocess.run(["xgettext", "--language=JavaScript", "--from-code=UTF-8", "--keyword=_", "--keyword=N_", "--no-location",
+            subprocess.run(["xgettext", "--language=JavaScript", "--from-code=UTF-8", "--keyword=_", "--keyword=gettext", "--no-location",
                             "--sort-output", "--package-name=" + UUID, "--output=" + pot, *sorted(glob.glob("*.js")), extra.name], check=True)
         for po in pos:
             subprocess.run(["msgmerge", "--quiet", "--update", "--backup=none", "--no-fuzzy-matching", po, pot], check=True)

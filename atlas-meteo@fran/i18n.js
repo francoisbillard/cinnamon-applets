@@ -48,8 +48,9 @@ function _(text, args) {
     let s = dict[text] || text;
     return args ? s.replace(/\{(\w+)\}/g, (m, k) => args[k] === undefined ? m : args[k]) : s;
 }
-const N_ = s => s;          // marque un texte à traduire plus tard
+// Marque un texte traduit plus tard, à l'affichage. Ce nom est reconnu par l'outil de traduction du catalogue (xgettext).
+const gettext = s => s;
 const language = () => lang;
 
-var exports_ = { find, use, parsePo, _, N_, language };
+var exports_ = { find, use, parsePo, _, gettext, language };
 if (typeof module !== "undefined") module.exports = exports_;

@@ -2,7 +2,7 @@
  * Atlas Meteo — applet Cinnamon
  *  - prévisions 15 jours + heure par heure (Open-Meteo, meilleur modèle disponible)
  *  - pluie dans l'heure au quart d'heure (Open-Meteo, modèles Météo-France AROME / AROME-PI)
- *  - carte de France interactive (clic = prévisions du lieu), recherche, favoris
+ *  - globe et cartes cliquables de tous les pays (carte détaillée pour la France), recherche, favoris
  */
 
 const Applet = imports.ui.applet;
@@ -26,36 +26,35 @@ const Report = require("./report.js");
 const Files = require("./files.js");
 const { THEMES } = require("./themes.js");
 const { NEWS, TYPES: NEWS_TYPES } = require("./news.js");
-const { _, N_ } = I18n;
+const { _, gettext } = I18n;
 
 const UUID = "atlas-meteo@fran";
-const UA = "Cinnamon-Atlas-Meteo/1.4";
 
 /* ======================================================================== */
 /*  Référentiels                                                             */
 /* ======================================================================== */
 
 const WMO = {
-    0: [N_("Clear sky"), "clear"], 1: [N_("Mostly clear"), "partly"], 2: [N_("Partly cloudy"), "partly"],
-    3: [N_("Overcast"), "cloudy"], 45: [N_("Fog"), "fog"], 48: [N_("Freezing fog"), "fog"],
-    51: [N_("Light drizzle"), "drizzle"], 53: [N_("Drizzle"), "drizzle"], 55: [N_("Heavy drizzle"), "drizzle"],
-    56: [N_("Freezing drizzle"), "sleet"], 57: [N_("Heavy freezing drizzle"), "sleet"],
-    61: [N_("Light rain"), "rain"], 63: [N_("Moderate rain"), "rain"], 65: [N_("Heavy rain"), "heavy-rain"],
-    66: [N_("Freezing rain"), "sleet"], 67: [N_("Heavy freezing rain"), "sleet"],
-    71: [N_("Light snow"), "snow"], 73: [N_("Moderate snow"), "snow"], 75: [N_("Heavy snow"), "snow"],
-    77: [N_("Snow grains"), "snow"], 80: [N_("Light showers"), "showers"], 81: [N_("Showers"), "showers"],
-    82: [N_("Violent showers"), "heavy-rain"], 85: [N_("Snow showers"), "snow"], 86: [N_("Heavy snow showers"), "snow"],
-    95: [N_("Thunderstorms"), "thunder"], 96: [N_("Thunderstorms with hail"), "thunder"], 99: [N_("Severe thunderstorms with hail"), "thunder"],
+    0: [gettext("Clear sky"), "clear"], 1: [gettext("Mostly clear"), "partly"], 2: [gettext("Partly cloudy"), "partly"],
+    3: [gettext("Overcast"), "cloudy"], 45: [gettext("Fog"), "fog"], 48: [gettext("Freezing fog"), "fog"],
+    51: [gettext("Light drizzle"), "drizzle"], 53: [gettext("Drizzle"), "drizzle"], 55: [gettext("Heavy drizzle"), "drizzle"],
+    56: [gettext("Freezing drizzle"), "sleet"], 57: [gettext("Heavy freezing drizzle"), "sleet"],
+    61: [gettext("Light rain"), "rain"], 63: [gettext("Moderate rain"), "rain"], 65: [gettext("Heavy rain"), "heavy-rain"],
+    66: [gettext("Freezing rain"), "sleet"], 67: [gettext("Heavy freezing rain"), "sleet"],
+    71: [gettext("Light snow"), "snow"], 73: [gettext("Moderate snow"), "snow"], 75: [gettext("Heavy snow"), "snow"],
+    77: [gettext("Snow grains"), "snow"], 80: [gettext("Light showers"), "showers"], 81: [gettext("Showers"), "showers"],
+    82: [gettext("Violent showers"), "heavy-rain"], 85: [gettext("Snow showers"), "snow"], 86: [gettext("Heavy snow showers"), "snow"],
+    95: [gettext("Thunderstorms"), "thunder"], 96: [gettext("Thunderstorms with hail"), "thunder"], 99: [gettext("Severe thunderstorms with hail"), "thunder"],
 };
 // Alertes officielles : couleurs communes aux services européens
 const ALERT_LEVELS = {
-    2: { name: N_("Yellow warning"), color: "#ffd54f" },
-    3: { name: N_("Orange warning"), color: "#ff9d3b" },
-    4: { name: N_("Red warning"), color: "#ff5a52" },
+    2: { name: gettext("Yellow warning"), color: "#ffd54f" },
+    3: { name: gettext("Orange warning"), color: "#ff9d3b" },
+    4: { name: gettext("Red warning"), color: "#ff5a52" },
 };
 const ALERT_TYPES = {
-    wind: N_("Wind"), snow: N_("Snow and ice"), storm: N_("Thunderstorms"), fog: N_("Fog"), heat: N_("Extreme heat"), cold: N_("Extreme cold"),
-    coast: N_("Sea and coast"), fire: N_("Wildfire"), avalanche: N_("Avalanches"), rain: N_("Heavy rainfall"), flood: N_("Flooding"), other: "",
+    wind: gettext("Wind"), snow: gettext("Snow and ice"), storm: gettext("Thunderstorms"), fog: gettext("Fog"), heat: gettext("Extreme heat"), cold: gettext("Extreme cold"),
+    coast: gettext("Sea and coast"), fire: gettext("Wildfire"), avalanche: gettext("Avalanches"), rain: gettext("Heavy rainfall"), flood: gettext("Flooding"), other: "",
 };
 // Icônes monochromes du thème du bureau, pour le panneau
 const SYMBOLIC = {
@@ -68,11 +67,11 @@ const SYMBOLIC = {
 };
 const DAY_NIGHT = { clear: 1, partly: 1, showers: 1 };
 
-const JOURS = [N_("Sun"), N_("Mon"), N_("Tue"), N_("Wed"), N_("Thu"), N_("Fri"), N_("Sat")];
-const JOURS_LONG = [N_("Sunday"), N_("Monday"), N_("Tuesday"), N_("Wednesday"), N_("Thursday"), N_("Friday"), N_("Saturday")];
-const MOIS = [N_("Jan"), N_("Feb"), N_("Mar"), N_("Apr"), N_("May"), N_("Jun"), N_("Jul"), N_("Aug"), N_("Sep"), N_("Oct"), N_("Nov"), N_("Dec")];
+const JOURS = [gettext("Sun"), gettext("Mon"), gettext("Tue"), gettext("Wed"), gettext("Thu"), gettext("Fri"), gettext("Sat")];
+const JOURS_LONG = [gettext("Sunday"), gettext("Monday"), gettext("Tuesday"), gettext("Wednesday"), gettext("Thursday"), gettext("Friday"), gettext("Saturday")];
+const MOIS = [gettext("Jan"), gettext("Feb"), gettext("Mar"), gettext("Apr"), gettext("May"), gettext("Jun"), gettext("Jul"), gettext("Aug"), gettext("Sep"), gettext("Oct"), gettext("Nov"), gettext("Dec")];
 const ARROWS = ["↓", "↙", "←", "↖", "↑", "↗", "→", "↘"]; // vent venant du N souffle vers le S
-const COMPASS = [N_("N"), N_("NE"), N_("E"), N_("SE"), N_("S"), N_("SW"), N_("W"), N_("NW")];
+const COMPASS = [gettext("N"), gettext("NE"), gettext("E"), gettext("SE"), gettext("S"), gettext("SW"), gettext("W"), gettext("NW")];
 
 // Villes affichées sur la carte (region = code région dont la ville colore le fond)
 const CITIES = [
@@ -727,12 +726,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (this.location_state !== "new" || this._resetIdle) return;
             this._resetIdle = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { this._resetIdle = 0; this._onReset(); return GLib.SOURCE_REMOVE; });
         });
-        this._initLocation();
+        this._regions = Files.json(this._dir + "/francemap.json") || [];
+        this._initLocation();                       // utilise le globe, donc les régions
         this._firstOpen = this.location_state === "guessed";
 
-        this._session = Http.newSession(UA, 20);
-
-        this._regions = Files.json(this._dir + "/francemap.json") || [];
+        this._session = Http.newSession("Cinnamon-Atlas-Meteo/" + this._meta.version, 20);
 
         this.menuManager = new PopupMenu.PopupMenuManager(this);
         this.menu = new Applet.AppletPopupMenu(this, orientation);
@@ -760,11 +758,20 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let found = await I18n.find(this._dir, this.language, Files.load);
         await Files.load(namesFile(found.lang));
         if (seq !== this._langSeq || this._removed) return;
+        this._lang = found;
         I18n.use(found);
         if (!refresh) return;
         this._applyUnits(true);
         this._refreshAlerts();         // textes officiels dans la nouvelle langue
         this._worldWx = {};
+    }
+
+    /* U, theme et la langue sont communs au fichier. Avec plusieurs exemplaires de l'applet aux réglages différents,
+       chacun remet les siens avant de produire un texte ou un dessin. */
+    _activate() {
+        if (this._units) U = this._units;
+        if (this._colors) theme = this._colors;
+        if (this._lang) I18n.use(this._lang);
     }
 
     _bindHotkey() {
@@ -774,7 +781,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _applyUnits(refresh) {
-        U = new Units({ temp: this.unit_temp, wind: this.unit_wind, pressure: this.unit_pressure,
+        this._activate();
+        U = this._units = new Units({ temp: this.unit_temp, wind: this.unit_wind, pressure: this.unit_pressure,
             distance: this.unit_distance, clock: this.clock_format }, measurementRegion(), this._desktop.get_boolean("clock-use-24h"));
         U.comma = new Intl.NumberFormat(I18n.language()).format(1.1)[1];
         if (!refresh) return;
@@ -798,7 +806,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let g = this._loadGlobe(), r = g && g.find(loc.lon, loc.lat);
             this._settingLocation = true;
             this.location_name = loc.name;
-            this.location_sub = r ? g.world[r.country].name : "";
+            this.location_sub = r ? localName(g.world[r.country]) : "";
             this.latitude = Math.round(loc.lat * 10000) / 10000;
             this.longitude = Math.round(loc.lon * 10000) / 10000;
         } catch (e) { logErr("lieu de départ " + e); }
@@ -859,7 +867,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         return JSON.parse(await this._getText(url));
     }
 
-    _getText(url) { return Http.getText(this._session, url); }
+    // Applet retirée du panneau : la promesse reste sans suite, et plus aucun code n'attend ni ne relance de requête
+    _getText(url) {
+        return new Promise((resolve, reject) => Http.getText(this._session, url)
+            .then(t => { if (!this._removed) resolve(t); }, e => { if (!this._removed) reject(e); }));
+    }
 
     _forecastURL() {
         let p = [
@@ -956,6 +968,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         try {
             let data = await this._fetchNowcast();
             if (key !== this._locKey()) return;
+            this._activate();
             this._outcome("nc", true);
             this._nc = data ? this._analyseNowcast(data) : none(
                 _("No 15-minute model covers this place. This forecast exists for France and its neighbours, Central Europe, the United States and southern Canada. Hourly precipitation is still shown below."));
@@ -1065,10 +1078,11 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         try {
             let g = this._loadGlobe(), r = g && g.find(this.longitude, this.latitude);
             let list = await fetchAlerts({
-                country: r ? g.world[r.country].code : "", lon: this.longitude, lat: this.latitude, lang: I18n.language(),
+                country: r ? g.world[r.country].code : "", lon: this.longitude, lat: this.latitude, lang: this._lang.lang,
                 text: url => this._getText(url), zones: () => Files.json(this._dir + "/alertzones.json"),
             });
             if (key !== this._locKey()) return;
+            this._activate();
             this._alerts = list;
             this._outcome("al", true);
             this._maybeNotifyAlerts();
@@ -1258,8 +1272,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
         let wet = s => rainLevel(s.mmh) > 0;
         // « Pluie faible », « Neige modérée »… puis la phrase complète
-        let words = (slot, level) => _((slot && slot.snow ? ["", N_("Light snow"), N_("Moderate snow"), N_("Heavy snow")]
-            : ["", N_("Light rain"), N_("Moderate rain"), N_("Heavy rain")])[level]);
+        let words = (slot, level) => _((slot && slot.snow ? ["", gettext("Light snow"), gettext("Moderate snow"), gettext("Heavy snow")]
+            : ["", gettext("Light rain"), gettext("Moderate rain"), gettext("Heavy rain")])[level]);
         let lvlOf = list => Math.max(0, ...list.map(x => rainLevel(x.mmh)));
         res.level = lvlOf(slots);
 
@@ -1273,7 +1287,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             if (first === -1) {
                 res.summary = _("No rain expected in the next hour");
                 let poss = slots.find(x => x.possible);
-                if (poss) res.summary += " · " + _(poss.raw > 0.5 ? N_("shower possible around {time}") : N_("drizzle possible around {time}"),
+                if (poss) res.summary += " · " + _(poss.raw > 0.5 ? gettext("shower possible around {time}") : gettext("drizzle possible around {time}"),
                     { time: fmtHour(Math.max(poss.start, nowLocal), true) });
             }
             else {
@@ -1362,6 +1376,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _updatePanel() {
         if (this._removed) return;
+        this._activate();
+        this._paintPanel();
+        for (let a of instances) if (a !== this && a._ready && a.menu.isOpen) a._activate();     // rend la main à la fenêtre ouverte
+    }
+
+    _paintPanel() {
         let fc = this._fc;
         if (!fc || !fc.current) {
             this.set_applet_label(this.show_temp && !this._isVertical() ? "–" : "");
@@ -1443,8 +1463,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     _onLocationEdited() {
         if (this._settingLocation || this.location_state === "new") return;   // "new" : voir _onReset
         this.location_state = "set";
-        this._fc = null; this._nc = null; this._ens = null;
-        this._refreshAll();
+        this._later("edit", 1, () => {               // les flèches des paramètres changent la valeur en rafale
+            this._fc = null; this._nc = null; this._ens = null;
+            this._refreshAll();
+        });
     }
 
     // stay : rester sur la page de la carte et y faire voler le globe jusqu'au lieu
@@ -1611,6 +1633,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _renderIfOpen() {
         if (!this.menu.isOpen) return;
+        this._activate();
         if (this._page !== "forecast") {     // ne pas perdre la saisie en cours / pages statiques
             this._renderHeader();
             this._renderPlaceCard();
@@ -1623,6 +1646,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _render() {
         try {
+            this._activate();
             this._hideTip();
             this._renderHeader();
             this._renderFavPanel();
@@ -1908,7 +1932,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
 
     _applyTheme() {
         let id = THEMES[this.color_theme] ? this.color_theme : "night";
-        theme = THEMES[id];
+        theme = this._colors = THEMES[id];
         if (!this._stack) return;
         this._stack.style_class = "m15-t-" + id;
         if (!this._ready || !this.menu.isOpen) return;
@@ -2522,7 +2546,9 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
     }
 
     _openURL(url) {
-        try { Gio.AppInfo.launch_default_for_uri(url, null); } catch (e) { logErr(String(e)); }
+        Gio.AppInfo.launch_default_for_uri_async(url, null, null, (o, res) => {
+            try { Gio.AppInfo.launch_default_for_uri_finish(res); } catch (e) { logErr(String(e)); }
+        });
         this.menu.close(false);
     }
 
@@ -3368,11 +3394,12 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         if (!point) return;                     // à côté du globe
         let [lon, lat] = point;
         let country = this._globe && this._countryAt(lon, lat);
-        if (country && country.code !== "FRA") {        // nom trouvé sur place, aucune requête
+        if (this._globe && (!country || country.code !== "FRA")) {      // nom trouvé sur place, aucune requête
             let n = this._nameAt(lon, lat);
             this._setLocation(n.name, n.sub, lat, lon);
             return;
         }
+        let key = this._locKey(), halo = null;
         this._mapBusy = true;
         if (onGlobe) this._globeAim.hide();
         else this._mapHover = [x, y];
@@ -3381,7 +3408,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         let parent = onGlobe ? this._globeArea.get_parent() : this._mapFrame;
         if (parent) {
             let sp = makeSpinner(30, [1, 1, 1]);
-            let halo = new St.Bin({ child: sp, style_class: "m15-map-spinner" });
+            halo = new St.Bin({ child: sp, style_class: "m15-map-spinner" });
+            halo.connect("destroy", () => { halo = null; });
             parent.add_child(halo);
             halo.set_position(Math.round(x - 21), Math.round(y - 21));
         }
@@ -3399,6 +3427,8 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             }
         } catch (e) { logErr("géocodage inverse " + e); }
         this._mapBusy = false;
+        if (halo) halo.destroy();
+        if (key !== this._locKey() || this._page !== "map") { this._updateMapHint(); return; }     // autre choix fait entre-temps
         if (!name) {
             let n = this._nameAt(lon, lat);
             name = n.name;
