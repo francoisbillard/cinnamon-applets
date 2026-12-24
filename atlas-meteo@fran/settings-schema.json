@@ -15,7 +15,7 @@
         "sec-panel": {
             "type": "section",
             "title": "Panneau et alertes",
-            "keys": ["hotkey", "show-temp", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
+            "keys": ["hotkey", "show-temp", "show-condition", "symbolic-icon", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
         },
         "sec-units": {
             "type": "section",
@@ -74,6 +74,16 @@
         "type": "switch",
         "default": true,
         "description": "Afficher la température dans le panneau"
+    },
+    "show-condition": {
+        "type": "switch",
+        "default": false,
+        "description": "Afficher le temps en toutes lettres dans le panneau (« Couvert »)"
+    },
+    "symbolic-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Icône monochrome dans le panneau"
     },
     "show-rain-hint": {
         "type": "switch",

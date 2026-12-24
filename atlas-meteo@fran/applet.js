@@ -50,6 +50,15 @@ const ALERT_TYPES = {
     wind: "Vent", snow: "Neige et verglas", storm: "Orages", fog: "Brouillard", heat: "Forte chaleur", cold: "Grand froid",
     coast: "Mer et littoral", fire: "Feux de forêt", avalanche: "Avalanches", rain: "Fortes pluies", flood: "Inondation", other: "",
 };
+// Icônes monochromes du thème du bureau, pour le panneau
+const SYMBOLIC = {
+    "clear-day": "weather-clear-symbolic", "clear-night": "weather-clear-night-symbolic",
+    "partly-day": "weather-few-clouds-symbolic", "partly-night": "weather-few-clouds-night-symbolic",
+    cloudy: "weather-overcast-symbolic", fog: "weather-fog-symbolic", drizzle: "weather-showers-scattered-symbolic",
+    rain: "weather-showers-symbolic", "heavy-rain": "weather-showers-symbolic", "showers-day": "weather-showers-scattered-symbolic",
+    "showers-night": "weather-showers-scattered-symbolic", sleet: "weather-snow-symbolic", snow: "weather-snow-symbolic",
+    thunder: "weather-storm-symbolic",
+};
 const DAY_NIGHT = { clear: 1, partly: 1, showers: 1 };
 
 const JOURS = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
@@ -628,7 +637,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         this.settings = new Settings.AppletSettings(this, UUID, instanceId);
         for (let k of ["location-name", "location-sub", "latitude", "longitude", "favorites", "location-state"])
             this.settings.bind(k, k.replace(/-/g, "_"));
-        for (let k of ["show-temp", "show-rain-hint"])
+        for (let k of ["show-temp", "show-rain-hint", "show-condition", "symbolic-icon"])
             this.settings.bind(k, k.replace(/-/g, "_"), () => this._updatePanel());
         this.settings.bind("rain-notify", "rain_notify");
         this.settings.bind("alert-notify", "alert_notify");
@@ -1240,8 +1249,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         }
         let c = fc.current;
         let info = wmoInfo(c.weather_code, c.is_day);
-        this.set_applet_icon_path(this._iconPath(info.icon));
+        if (this.symbolic_icon) this.set_applet_icon_symbolic_name(SYMBOLIC[info.icon] || "weather-overcast-symbolic");
+        else this.set_applet_icon_path(this._iconPath(info.icon));
         let txt = this.show_temp ? U.t(c.temperature_2m) + "°" : "";
+        if (this.show_condition) txt += (txt ? " " : "") + info.desc;
         let nc = this._nc;
         if (this.show_rain_hint && nc && nc.slots.length) {
             if (nc.raining) txt += (txt ? " " : "") + "☔";
