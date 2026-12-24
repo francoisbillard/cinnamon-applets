@@ -1015,8 +1015,10 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
         }
     }
 
+    // Recalculé toutes les 3 h : le modèle ne change que quelques fois par jour, et cette requête pèse lourd dans le quota d'Open-Meteo
     async _refreshEnsemble() {
         let key = this._locKey();
+        if (this._ens && this._ensKey === key && Date.now() - this._ensTime < 3 * 3600 * 1000) return;
         try {
             let url = "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=" + this.latitude.toFixed(4) +
                 "&longitude=" + this.longitude.toFixed(4) + "&models=ecmwf_ifs025&forecast_days=16&timezone=auto" +
@@ -1024,12 +1026,14 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             let data = await this._getJSON(url);
             if (key !== this._locKey()) return;
             this._ens = this._analyseEnsemble(data.daily);
+            this._ensKey = key;
+            this._ensTime = Date.now();
             this._outcome("ens", true);
         } catch (e) {
             if (key !== this._locKey()) return;
             logErr("ensemble " + e);
             this._outcome("ens", false, () => this._refreshEnsemble());
-            this._ens = null;
+            if (this._ensKey !== key) this._ens = null;         // sinon, garder l'indice déjà calculé pour ce lieu
         }
         this._renderIfOpen();
     }
@@ -2726,7 +2730,7 @@ class AtlasMeteoApplet extends Applet.TextIconApplet {
             St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);
             b.label = _("Copied ✓");
         });
-        button(_("Problems already reported"), () => this._openURL(Report.ISSUES));
+        button(_("Problems already reported"), () => this._openURL(Report.REPORTED));
         wrap.add_child(row);
         this._body.add_child(wrap);
     }

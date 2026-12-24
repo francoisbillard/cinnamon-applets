@@ -7,7 +7,8 @@
 const GLib = imports.gi.GLib;
 const Files = require("./files.js");
 
-const ISSUES = "https://github.com/francoisbillard/cinnamon-applets/issues";
+const ISSUES = "https://github.com/francoisbillard/cinnamon-applets/issues";      // remplacé par celui du catalogue dans son paquet (tools/package_spice.py)
+const REPORTED = ISSUES + "?q=" + encodeURIComponent("is:issue atlas-meteo@fran");
 const MAX = 8;                  // dernières erreurs gardées en mémoire
 let errors = [];
 
@@ -62,8 +63,8 @@ function details(info, privateTexts, now) {
 
 function issueUrl(text) {
     let body = "**What happens?**\n\n\n\n**How to reproduce it**\n\n1. \n2. \n\n**What did you expect?**\n\n\n\n" +
-        "**Technical information**\n\n```\n" + text + "\n```\n";
+        "**Technical information**\n\n```\n" + text + "\n```\n\n@francoisbillard\n";          // prévient l'auteur, comme le demande le catalogue
     return ISSUES + "/new?title=" + encodeURIComponent("atlas-meteo@fran: ") + "&body=" + encodeURIComponent(body);
 }
 
-module.exports = { ISSUES, SYSTEM_FILES, remember, forget, clean, details, issueUrl };
+module.exports = { REPORTED, SYSTEM_FILES, remember, forget, clean, details, issueUrl };

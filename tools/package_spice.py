@@ -17,6 +17,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 AUTHOR = "francoisbillard"                      # compte GitHub
 TOP = re.compile(r"(README|CHANGELOG)[\w.]*\.md$|screenshot[\w.-]*\.(png|gif)$")      # page du catalogue ; le reste va dans l'applet
 CATALOGUE = "https://github.com/linuxmint/cinnamon-spices-applets/%s/master/%s/"
+ISSUES = ("https://github.com/%s/cinnamon-applets/issues" % AUTHOR, "https://github.com/linuxmint/cinnamon-spices-applets/issues")
 INSTALL = {
     "README.md": "Open **System Settings → Applets → Download**, search for **{name}** and install it, then add it to the panel from the **Manage** tab.\n",
     "README.fr.md": "Ouvrez **Paramètres système → Applets → Télécharger**, cherchez **{name}** et installez-la, puis ajoutez-la au panneau depuis l'onglet **Gérer**.\n",
@@ -53,6 +54,11 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         if rel in INSTALL:
             open(out, "w", encoding="utf-8").write(readme(open(f, encoding="utf-8").read(), rel, uuid, applet))
+        elif rel == "report.js":                      # les signalements du catalogue vont dans son propre dépôt
+            code = open(f, encoding="utf-8").read()
+            if code.count(ISSUES[0]) != 1:
+                sys.exit("adresse des signalements introuvable dans " + f)
+            open(out, "w", encoding="utf-8").write(code.replace(*ISSUES))
         else:
             shutil.copyfile(f, out)
     with open(os.path.join(dest, "info.json"), "w", encoding="utf-8") as f:
