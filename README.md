@@ -1,11 +1,12 @@
 # Cinnamon applets
 
-Three applets for the **Cinnamon** desktop (Linux Mint), by François Billard.
+Four applets for the **Cinnamon** desktop (Linux Mint), by François Billard.
 
 | | Applet | What it does |
 |---|---|---|
 | 🟩 | [**Jello**](jello@fran/) | A wobbly jelly cube in your panel. Grab it, throw it, shake it, flip its glass box: gravity always wins. A tribute to the SGI/IRIX jelly cube demo. |
 | 🌦️ | [**Atlas Meteo**](atlas-meteo@fran/) | 15-day weather on an animated globe: worldwide forecasts, official warnings, rain in the next hour, and clickable maps of every country. In six languages. |
+| 🟠 | [**Clinnamon**](clinnamon@fran/) | Your Claude plan usage at a glance, a Claude Code chat, and a panel that changes colour when Claude is working, waiting for you or done. In English and French. |
 | 📈 | [**Bourse**](bourse@fran/) | Stock prices in your panel, from ISIN codes or Yahoo tickers. Interface in French. |
 
 Each applet is a folder named after its UUID. That folder is the applet itself: it is what gets installed. Open it to see a screenshot, the full feature list and the settings.
@@ -22,7 +23,7 @@ mkdir -p ~/.local/share/cinnamon/applets
 cp -r cinnamon-applets/jello@fran ~/.local/share/cinnamon/applets/
 ```
 
-Without git, in a single command (replace `jello@fran` with `atlas-meteo@fran` or `bourse@fran`):
+Without git, in a single command (replace `jello@fran` with `atlas-meteo@fran`, `clinnamon@fran` or `bourse@fran`):
 
 ```bash
 APPLET=jello@fran; mkdir -p ~/.local/share/cinnamon/applets && \
@@ -35,7 +36,7 @@ If it does not show up in the list, restart Cinnamon with <kbd>Alt</kbd>+<kbd>F2
 
 ## Requirements
 
-Linux Mint, or any distribution running Cinnamon. The applets are developed and tested on Linux Mint 22.3 with Cinnamon 6.6. They need nothing else: no API key, no extra package.
+Linux Mint, or any distribution running Cinnamon. The applets are developed and tested on Linux Mint 22.3 with Cinnamon 6.6. They need nothing else: no API key, no extra package. The exception is Clinnamon, which works with the Claude Code already installed and signed in on your computer.
 
 ## Repository layout
 
@@ -43,6 +44,7 @@ Linux Mint, or any distribution running Cinnamon. The applets are developed and 
 bourse@fran/      Bourse applet
 jello@fran/       Jello applet
 atlas-meteo@fran/ Atlas Meteo applet
+clinnamon@fran/   Clinnamon applet
 tools/            For development only, not needed to use the applets:
                   build_meteo_assets.py  maps, city lists, icons and logo of Atlas Meteo
                   update_po.py           translations of Atlas Meteo
