@@ -10,7 +10,7 @@ An applet for the Cinnamon desktop (Linux Mint), in thirteen languages. It uses 
 
 *An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks.*
 
-![Clinnamon open on its two tabs: Usage, with the session and weekly limits, and Chat, with a reply about a script](screenshot.png)
+![Clinnamon open on its two tabs: Usage, with the session and weekly limits, and Chat, with a reply about a script](screenshot.png?v=1.9.1-graphite)
 
 **Three things you will not want to give up:**
 
@@ -24,18 +24,18 @@ The panel itself shows two rings and two percentages: your 5-hour session (outer
 
 You start a task in a terminal, switch to something else, and find out ten minutes later that Claude had been waiting for a “yes” since minute two. Not any more: **the panel changes colour**.
 
-![The applet in the panel: at rest, blue while Claude works, pulsing orange when it waits for an answer, green when it has finished, red when a reply failed](screenshot-activity.gif)
+![The applet in the panel: at rest, blue while Claude works, pulsing orange when it waits for an answer, green when it has finished, red when a reply failed](screenshot-activity.gif?v=1.9.1-graphite)
 
 - **Every Claude Code session on the computer** is covered, in terminals and editors, as well as the applet's own chats.
 - **Nothing to set up**: no hook, no change to your Claude Code settings, and none of your plan is used.
 
 **Which one is waiting?** Open the window: each terminal session has its own line, with its name and state. **One click brings its terminal to the front.**
 
-![Three Claude Code sessions listed at the top of the window: one waits for an answer, one has finished, one is working](screenshot-sessions.png)
+![Three Claude Code sessions listed at the top of the window: one waits for an answer, one has finished, one is working](screenshot-sessions.png?v=1.9.1-graphite)
 
 **Just curious?** Hover over the applet: your limits, the time left before they reset, and what each session is doing.
 
-![The tooltip above the panel: session, weekly and Fable limits with their reset times, then three sessions with their state](screenshot-tooltip.png)
+![The tooltip above the panel: session, weekly and Fable limits with their reset times, then three sessions with their state](screenshot-tooltip.png?v=1.9.1-graphite)
 
 **Rather have notifications?** System notifications have a *Go there* button that leads to the right window. Choose colours, notifications, both or nothing, and your own colour for each state, in *Settings → Activity*.
 
@@ -43,7 +43,7 @@ You start a task in a terminal, switch to something else, and find out ten minut
 
 Stop typing the same instructions again and again. Write them once, give them a name, and apply them to any conversation.
 
-![Left: the list of system prompts. Right: the prompt editor](screenshot-prompts.png)
+![Left: the list of system prompts. Right: the prompt editor](screenshot-prompts.png?v=1.9.1-graphite)
 
 **Three prompts are provided to start with. They are only a beginning: edit them, delete them, and add as many of your own as you like.**
 
@@ -63,7 +63,7 @@ Then make your own: a proofreader, a code reviewer, a tutor for your children, t
 
 Take a conversation, or your usage, out of the panel and leave it on the desktop. Open as many windows as you like.
 
-![Three detached windows: the usage in blue, a translator chat in grey, a coding chat in purple](screenshot-windows.png)
+![Three detached windows: the usage in blue, a translator chat in grey, a coding chat in purple](screenshot-windows.png?v=1.9.1-graphite)
 
 - **Each window is independent**: its own conversation, model, system prompt, working folder and colour theme.
 - **Always at hand**: they stay above your other windows, and can be moved and resized.
@@ -81,7 +81,7 @@ Take a conversation, or your usage, out of the panel and leave it on the desktop
 
 ### Chat with Claude Code
 
-![Left: the conversation history of a folder. Right: the model selector, with the versions of Opus](screenshot-chat.png)
+![Left: the conversation history of a folder. Right: the model selector, with the versions of Opus](screenshot-chat.png?v=1.9.1-graphite)
 
 - **Replies as they are written**, with tables, code blocks and a Copy button.
 - **Conversation history**, folder by folder, including the conversations started in a terminal.
@@ -92,7 +92,7 @@ Take a conversation, or your usage, out of the panel and leave it on the desktop
 
 ### Twelve themes
 
-![The chat in the twelve colour themes](screenshot-themes.png)
+![The chat in the twelve colour themes](screenshot-themes.png?v=1.9.1-graphite)
 
 Midnight, Ocean, Forest, Violet, Rose, Ember, Sunset, Nord, Graphite, High contrast, Light and Paper.
 

@@ -10,7 +10,7 @@ Une applet pour le bureau Cinnamon (Linux Mint), en treize langues. Elle utilise
 
 *Projet indépendant, sans lien avec Anthropic ni approbation de sa part. « Claude » et « Claude Code » sont des marques d'Anthropic.*
 
-![Clinnamon ouverte sur ses deux onglets : Usage, avec les limites de session et de semaine, et Chat, avec une réponse à propos d'un script](screenshot.fr.png)
+![Clinnamon ouverte sur ses deux onglets : Usage, avec les limites de session et de semaine, et Chat, avec une réponse à propos d'un script](screenshot.fr.png?v=1.9.1-graphite)
 
 **Trois fonctions dont vous ne voudrez plus vous passer :**
 
@@ -24,18 +24,18 @@ Le panneau, lui, affiche deux anneaux et deux pourcentages : votre session de 5 
 
 Vous lancez une tâche dans un terminal, vous passez à autre chose, et vous découvrez dix minutes plus tard que Claude attendait un « oui » depuis la deuxième minute. C'est fini : **le panneau change de couleur**.
 
-![L'applet dans le panneau : au repos, bleue quand Claude travaille, orange et clignotante quand il attend une réponse, verte quand il a fini, rouge quand une réponse a échoué](screenshot-activity.fr.gif)
+![L'applet dans le panneau : au repos, bleue quand Claude travaille, orange et clignotante quand il attend une réponse, verte quand il a fini, rouge quand une réponse a échoué](screenshot-activity.fr.gif?v=1.9.1-graphite)
 
 - **Toutes les sessions Claude Code de l'ordinateur** sont suivies, dans les terminaux et les éditeurs, ainsi que les chats de l'applet.
 - **Rien à configurer** : aucun *hook*, aucun changement dans vos réglages Claude Code, et rien n'est décompté de votre forfait.
 
 **Laquelle attend ?** Ouvrez la fenêtre : chaque session de terminal a sa ligne, avec son nom et son état. **Un clic met son terminal au premier plan.**
 
-![Trois sessions Claude Code en haut de la fenêtre : l'une attend une réponse, une autre a fini, la dernière travaille](screenshot-sessions.fr.png)
+![Trois sessions Claude Code en haut de la fenêtre : l'une attend une réponse, une autre a fini, la dernière travaille](screenshot-sessions.fr.png?v=1.9.1-graphite)
 
 **Simple coup d'œil ?** Passez la souris sur l'applet : vos limites, le temps avant leur réinitialisation, et ce que fait chaque session.
 
-![L'infobulle au-dessus du panneau : limites de session, de semaine et de Fable avec leur réinitialisation, puis trois sessions avec leur état](screenshot-tooltip.fr.png)
+![L'infobulle au-dessus du panneau : limites de session, de semaine et de Fable avec leur réinitialisation, puis trois sessions avec leur état](screenshot-tooltip.fr.png?v=1.9.1-graphite)
 
 **Vous préférez les notifications ?** Celles du système ont un bouton *Y aller* qui mène à la bonne fenêtre. Choisissez les couleurs, les notifications, les deux ou rien, et votre couleur pour chaque état, dans *Réglages → Activité*.
 
@@ -43,7 +43,7 @@ Vous lancez une tâche dans un terminal, vous passez à autre chose, et vous dé
 
 Ne tapez plus sans cesse les mêmes consignes. Écrivez-les une fois, donnez-leur un nom, et appliquez-les à n'importe quelle conversation.
 
-![À gauche, la liste des prompts système. À droite, l'éditeur de prompt](screenshot-prompts.fr.png)
+![À gauche, la liste des prompts système. À droite, l'éditeur de prompt](screenshot-prompts.fr.png?v=1.9.1-graphite)
 
 **Trois prompts sont fournis par défaut. Ce n'est qu'un début : modifiez-les, supprimez-les, et ajoutez autant des vôtres que vous voulez.**
 
@@ -63,7 +63,7 @@ Créez ensuite les vôtres : un relecteur, un réviseur de code, un professeur p
 
 Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le bureau. Ouvrez autant de fenêtres que vous voulez.
 
-![Trois fenêtres détachées : l'utilisation en bleu, un chat traducteur en gris, un chat de programmation en violet](screenshot-windows.fr.png)
+![Trois fenêtres détachées : l'utilisation en bleu, un chat traducteur en gris, un chat de programmation en violet](screenshot-windows.fr.png?v=1.9.1-graphite)
 
 - **Chaque fenêtre est indépendante** : sa conversation, son modèle, son prompt système, son dossier de travail et son thème.
 - **Toujours sous la main** : elles restent au-dessus des autres fenêtres, se déplacent et se redimensionnent.
@@ -81,7 +81,7 @@ Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le b
 
 ### Discuter avec Claude Code
 
-![À gauche, l'historique des conversations d'un dossier. À droite, le choix du modèle, avec les versions d'Opus](screenshot-chat.fr.png)
+![À gauche, l'historique des conversations d'un dossier. À droite, le choix du modèle, avec les versions d'Opus](screenshot-chat.fr.png?v=1.9.1-graphite)
 
 - **Réponses affichées au fil de l'écriture**, avec tableaux, blocs de code et bouton Copier.
 - **Historique des conversations**, dossier par dossier, y compris celles commencées dans un terminal.
@@ -92,7 +92,7 @@ Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le b
 
 ### Douze thèmes
 
-![Le chat dans les douze thèmes de couleur](screenshot-themes.png)
+![Le chat dans les douze thèmes de couleur](screenshot-themes.png?v=1.9.1-graphite)
 
 Minuit, Océan, Forêt, Violet, Rose, Braise, Couchant, Nord, Graphite, Contraste élevé, Clair et Papier.
 
