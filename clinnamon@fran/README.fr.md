@@ -4,7 +4,7 @@
 
 [English](README.md) · **Français**
 
-**Votre forfait Claude d'un coup d'œil, et un chat Claude Code, dans votre panneau Cinnamon.**
+**Voyez quand Claude Code vous attend, discutez avec lui et gardez un œil sur votre forfait Claude, depuis votre panneau Cinnamon.**
 
 Une applet pour le bureau Cinnamon (Linux Mint), en douze langues. Elle utilise la connexion du Claude Code déjà présent sur votre ordinateur : aucune clé à copier, aucun mot de passe à saisir.
 
@@ -12,21 +12,61 @@ Une applet pour le bureau Cinnamon (Linux Mint), en douze langues. Elle utilise 
 
 ![Clinnamon ouverte sur ses deux onglets : Usage, avec les limites de session et de semaine, et Chat, avec une réponse à propos d'un script](screenshot.fr.png)
 
-Le panneau affiche deux anneaux et deux pourcentages : votre session de 5 heures (anneau extérieur) et votre semaine (anneau intérieur). Un clic ouvre la fenêtre.
+**Trois fonctions dont vous ne voudrez plus vous passer :**
 
-## Le panneau vous dit ce que fait Claude
+1. 🔔 [**Savoir quand un Claude Code vous attend**](#-savoir-quand-un-claude-code-vous-attend), même dans un terminal caché derrière dix fenêtres.
+2. 🎯 [**Des prompts système en un clic**](#-des-prompts-système-en-un-clic) : un traducteur, un relecteur, un assistant qui répond par oui ou non.
+3. 🪟 [**Des fenêtres qui se détachent**](#-des-fenêtres-qui-se-détachent) : plusieurs chats Claude côte à côte sur votre bureau.
+
+Le panneau, lui, affiche deux anneaux et deux pourcentages : votre session de 5 heures (anneau extérieur) et votre semaine (anneau intérieur). Un clic dessus ouvre la fenêtre.
+
+## 🔔 Savoir quand un Claude Code vous attend
+
+Vous lancez une tâche dans un terminal, vous passez à autre chose, et vous découvrez dix minutes plus tard que Claude attendait un « oui » depuis la deuxième minute. C'est fini : **le panneau change de couleur**.
 
 ![L'applet dans le panneau : au repos, bleue quand Claude travaille, orange et clignotante quand il attend une réponse, verte quand il a fini, rouge quand une réponse a échoué](screenshot-activity.fr.gif)
 
-Cela concerne les chats de l'applet **et toutes les sessions Claude Code de l'ordinateur**, terminaux et éditeurs compris. Lancez une tâche, faites autre chose, et revenez quand la couleur change.
+- **Toutes les sessions Claude Code de l'ordinateur** sont suivies, dans les terminaux et les éditeurs, ainsi que les chats de l'applet.
+- **Rien à configurer** : aucun *hook*, aucun changement dans vos réglages Claude Code, et rien n'est décompté de votre forfait.
 
-**Passez la souris sur l'applet** pour avoir le détail sans rien ouvrir : vos limites, le temps avant leur réinitialisation, et ce que fait chaque session.
+**Laquelle attend ?** Ouvrez la fenêtre : chaque session de terminal a sa ligne, avec son nom et son état. **Un clic met son terminal au premier plan.**
+
+![Trois sessions Claude Code en haut de la fenêtre : l'une attend une réponse, une autre a fini, la dernière travaille](screenshot-sessions.fr.png)
+
+**Simple coup d'œil ?** Passez la souris sur l'applet : vos limites, le temps avant leur réinitialisation, et ce que fait chaque session.
 
 ![L'infobulle au-dessus du panneau : limites de session, de semaine et de Fable avec leur réinitialisation, puis trois sessions avec leur état](screenshot-tooltip.fr.png)
 
-Vous préférez les notifications ? Choisissez les couleurs, les notifications système, les deux ou rien, ainsi que vos propres couleurs, dans *Réglages → Activité*.
+**Vous préférez les notifications ?** Celles du système ont un bouton *Y aller* qui mène à la bonne fenêtre. Choisissez les couleurs, les notifications, les deux ou rien, et votre couleur pour chaque état, dans *Réglages → Activité*.
 
-## Fonctions
+## 🎯 Des prompts système en un clic
+
+Ne tapez plus sans cesse les mêmes consignes. Écrivez-les une fois, donnez-leur un nom, et appliquez-les à n'importe quelle conversation.
+
+![À gauche, la liste des prompts système. À droite, l'éditeur de prompt](screenshot-prompts.fr.png)
+
+| Prompt | Ce que vous écrivez une seule fois |
+|---|---|
+| **Réponse courte** | Réponds par oui ou non si la question le permet, sinon en une phrase. |
+| **Traducteur** | Traduis tout ce que je t'envoie en anglais, ou en français si c'est déjà de l'anglais. |
+| **Relecteur** | Corrige l'orthographe et la grammaire sans changer le style, puis liste tes corrections. |
+
+- **Changez quand vous voulez**, même au milieu d'une conversation : le prompt s'applique dès le message suivant.
+- **Un prompt par conversation** : un traducteur dans une fenêtre, un assistant de programmation dans une autre.
+- **Un prompt par défaut**, marqué d'une étoile, pour chaque nouvelle conversation.
+
+## 🪟 Des fenêtres qui se détachent
+
+Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le bureau. Ouvrez autant de fenêtres que vous voulez.
+
+![Trois fenêtres détachées : l'utilisation en gris, un chat traducteur en bleu, un chat de programmation en violet](screenshot-windows.fr.png)
+
+- **Chaque fenêtre est indépendante** : sa conversation, son modèle, son prompt système, son dossier de travail et son thème.
+- **Toujours sous la main** : elles restent au-dessus des autres fenêtres, se déplacent et se redimensionnent.
+- **Déposez-y des fichiers** pour les joindre à votre message.
+- **Elles reviennent à leur place** à la prochaine ouverture de session ; les conversations précédentes sont dans l'historique.
+
+## Et aussi
 
 ### Votre forfait
 
@@ -34,12 +74,6 @@ Vous préférez les notifications ? Choisissez les couleurs, les notifications s
 - **Repère de rythme régulier** sur chaque barre : au-delà, vous consommez votre forfait plus vite qu'il ne se recharge.
 - **Limites par modèle**, répartition de la semaine, et crédits supplémentaires si votre forfait en a.
 - **Alertes** à 75 % et 90 %, réglables.
-
-### Vos terminaux
-
-![Trois sessions Claude Code en haut de la fenêtre : l'une attend une réponse, une autre a fini, la dernière travaille](screenshot-sessions.fr.png)
-
-Quand une session d'un terminal a besoin de vous, la fenêtre la nomme. Un clic met son terminal au premier plan.
 
 ### Discuter avec Claude Code
 
@@ -51,18 +85,6 @@ Quand une session d'un terminal a besoin de vous, la fenêtre la nomme. Un clic 
 - **Images et fichiers** : collez une image, joignez des fichiers, ou déposez-les sur une fenêtre détachée.
 - **Sélection du texte à la souris**, collé d'un clic du milieu comme partout sous Linux.
 - **Droits toujours visibles** : jaune en lecture seule (par défaut), orange si Claude peut modifier des fichiers, rouge pour l'accès complet.
-
-### Prompts système
-
-![À gauche, la liste des prompts système. À droite, l'éditeur de prompt](screenshot-prompts.fr.png)
-
-Écrivez une consigne une fois (« réponds par oui ou non », « traduis tout ce que j'envoie »), donnez-lui un nom, et appliquez-la à une conversation d'un clic. L'étoile en choisit une par défaut.
-
-### Fenêtres détachées
-
-![Trois fenêtres détachées : l'utilisation en gris, un chat traducteur en bleu, un chat de programmation en violet](screenshot-windows.fr.png)
-
-Placez l'utilisation ou une conversation dans sa propre fenêtre sur le bureau, autant que vous voulez. Chacune a son modèle, son prompt, son dossier et son thème. Les fenêtres reviennent à leur place à la prochaine ouverture de session ; les conversations précédentes sont dans l'historique.
 
 ### Douze thèmes
 

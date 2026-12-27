@@ -4,7 +4,7 @@
 
 **English** · [Français](README.fr.md)
 
-**Your Claude plan at a glance, and a Claude Code chat, right in your Cinnamon panel.**
+**See when Claude Code needs you, chat with it, and keep an eye on your Claude plan, right from your Cinnamon panel.**
 
 An applet for the Cinnamon desktop (Linux Mint), in twelve languages. It uses the sign-in of the Claude Code already on your computer: no key to copy, no password to type.
 
@@ -12,21 +12,61 @@ An applet for the Cinnamon desktop (Linux Mint), in twelve languages. It uses th
 
 ![Clinnamon open on its two tabs: Usage, with the session and weekly limits, and Chat, with a reply about a script](screenshot.png)
 
-The panel shows two rings and two percentages: your 5-hour session (outer ring) and your week (inner ring). Click them to open the window.
+**Three things you will not want to give up:**
 
-## The panel tells you what Claude is doing
+1. 🔔 [**Know when a Claude Code needs you**](#-know-when-a-claude-code-needs-you), even in a terminal hidden behind ten windows.
+2. 🎯 [**System prompts in one click**](#-system-prompts-in-one-click): a translator, a proofreader, a yes-or-no assistant.
+3. 🪟 [**Windows that detach**](#-windows-that-detach): several Claude chats side by side on your desktop.
+
+The panel itself shows two rings and two percentages: your 5-hour session (outer ring) and your week (inner ring). Click them to open the window.
+
+## 🔔 Know when a Claude Code needs you
+
+You start a task in a terminal, switch to something else, and find out ten minutes later that Claude had been waiting for a “yes” since minute two. Not any more: **the panel changes colour**.
 
 ![The applet in the panel: at rest, blue while Claude works, pulsing orange when it waits for an answer, green when it has finished, red when a reply failed](screenshot-activity.gif)
 
-This covers the applet's chats **and every Claude Code session on the computer**, terminals and editors included. Start a task, do something else, and look up when the colour changes.
+- **Every Claude Code session on the computer** is covered, in terminals and editors, as well as the applet's own chats.
+- **Nothing to set up**: no hook, no change to your Claude Code settings, and none of your plan is used.
 
-**Hover over the applet** for the details, without opening anything: your limits, the time left before they reset, and what each session is doing.
+**Which one is waiting?** Open the window: each terminal session has its own line, with its name and state. **One click brings its terminal to the front.**
+
+![Three Claude Code sessions listed at the top of the window: one waits for an answer, one has finished, one is working](screenshot-sessions.png)
+
+**Just curious?** Hover over the applet: your limits, the time left before they reset, and what each session is doing.
 
 ![The tooltip above the panel: session, weekly and Fable limits with their reset times, then three sessions with their state](screenshot-tooltip.png)
 
-Prefer notifications? Choose colours, system notifications, both or nothing, and pick your own colours, in *Settings → Activity*.
+**Rather have notifications?** System notifications have a *Go there* button that leads to the right window. Choose colours, notifications, both or nothing, and your own colour for each state, in *Settings → Activity*.
 
-## Features
+## 🎯 System prompts in one click
+
+Stop typing the same instructions again and again. Write them once, give them a name, and apply them to any conversation.
+
+![Left: the list of system prompts. Right: the prompt editor](screenshot-prompts.png)
+
+| Prompt | What you write once |
+|---|---|
+| **Short answer** | Answer yes or no when the question allows it, otherwise in one sentence. |
+| **Translator** | Translate everything I send into French, or into English if it is already in French. |
+| **Proofreader** | Correct spelling and grammar without changing the style, then list what you changed. |
+
+- **Switch at any time**, even in the middle of a conversation: it applies from the next message.
+- **One prompt per conversation**: a translator in one window, a coding assistant in another.
+- **A default prompt**, marked with a star, for every new conversation.
+
+## 🪟 Windows that detach
+
+Take a conversation, or your usage, out of the panel and leave it on the desktop. Open as many windows as you like.
+
+![Three detached windows: the usage in grey, a translator chat in blue, a coding chat in purple](screenshot-windows.png)
+
+- **Each window is independent**: its own conversation, model, system prompt, working folder and colour theme.
+- **Always at hand**: they stay above your other windows, and can be moved and resized.
+- **Drop files on them** to attach them to your message.
+- **They come back in place** at the next login; earlier conversations are in the history.
+
+## And also
 
 ### Your plan
 
@@ -34,12 +74,6 @@ Prefer notifications? Choose colours, system notifications, both or nothing, and
 - **Steady-pace marker** on each bar: beyond it, you are using your plan faster than it refills.
 - **Limits per model**, this week's breakdown, and extra credits when your plan has them.
 - **Alerts** at 75 % and 90 %, adjustable.
-
-### Your terminals
-
-![Three Claude Code sessions listed at the top of the window: one waits for an answer, one has finished, one is working](screenshot-sessions.png)
-
-When a session in a terminal needs you, the window names it. Click it to bring its terminal to the front.
 
 ### Chat with Claude Code
 
@@ -51,18 +85,6 @@ When a session in a terminal needs you, the window names it. Click it to bring i
 - **Images and files**: paste a picture, attach files, or drop them on a detached window.
 - **Text selection with the mouse**, pasted with a middle click as anywhere else on Linux.
 - **Permissions always in sight**: yellow for read-only (the default), orange when Claude may edit files, red for full access.
-
-### System prompts
-
-![Left: the list of system prompts. Right: the prompt editor](screenshot-prompts.png)
-
-Write an instruction once (“answer yes or no”, “translate everything I send”), name it, and apply it to any conversation with one click. The star makes one the default.
-
-### Detached windows
-
-![Three detached windows: the usage in grey, a translator chat in blue, a coding chat in purple](screenshot-windows.png)
-
-Move the usage or a conversation to its own window on the desktop, as many as you like. Each has its own model, prompt, folder and theme. The windows come back in place at the next login; earlier conversations are in the history.
 
 ### Twelve themes
 
