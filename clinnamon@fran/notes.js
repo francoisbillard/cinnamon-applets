@@ -5,6 +5,14 @@
 
 const NOTES = [
     {
+        "version": "1.9.4", "date": "2026-12-27", "title": "A window that keeps its size",
+        "changes": [
+            ["Fixed", "Opening About or the release notes no longer resizes the window: long texts scroll."],
+            ["Changed", "About and the first-launch presentation are now a single page."],
+            ["Improved", "Click the name or the version number again to go back to where you were."]
+        ]
+    },
+    {
         "version": "1.9.3", "date": "2026-12-27", "title": "The pace, explained",
         "changes": [
             ["New", "Point at the small vertical mark of a usage bar: a card compares the time elapsed with what you have used, and tells where the current pace leads."]

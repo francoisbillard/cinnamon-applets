@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.4 — A window that keeps its size
+
+*2026-12-27*
+
+- **Fixed**: Opening About or the release notes no longer resizes the window: long texts scroll.
+- **Changed**: About and the first-launch presentation are now a single page.
+- **Improved**: Click the name or the version number again to go back to where you were.
+
 ## 1.9.3 — The pace, explained
 
 *2026-12-27*

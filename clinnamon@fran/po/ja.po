@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clinnamon@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:59+0100\n"
+"POT-Creation-Date: 2026-12-27 12:07+0100\n"
 "PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Clinnamon author\n"
 "Language-Team: Japanese\n"
@@ -153,112 +153,112 @@ msgstr ""
 "Claude アカウントで Claude Code にサインインします。ブラウザーの指示に従って"
 "ください。"
 
-#: applet.js:839 applet.js:878
+#: applet.js:840 applet.js:879
 msgid "Current session"
 msgstr "現在のセッション"
 
-#: applet.js:839 applet.js:878
+#: applet.js:840 applet.js:879
 msgid "Rolling 5-hour window"
 msgstr "5時間ごとの使用枠"
 
-#: applet.js:840 applet.js:879
+#: applet.js:841 applet.js:880
 msgid "Weekly"
 msgstr "週間"
 
-#: applet.js:840 applet.js:879
+#: applet.js:841 applet.js:880
 msgid "All models"
 msgstr "すべてのモデル"
 
-#: applet.js:841 applet.js:880 applet.js:881 applet.js:882
+#: applet.js:842 applet.js:881 applet.js:882 applet.js:883
 #, javascript-format
 msgid "Weekly — %s"
 msgstr "週間 — %s"
 
-#: applet.js:841
+#: applet.js:842
 msgid "model"
 msgstr "モデル"
 
-#: applet.js:841 applet.js:880 applet.js:881
+#: applet.js:842 applet.js:881 applet.js:882
 #, javascript-format
 msgid "Separate limit for %s"
 msgstr "%s 専用の上限"
 
-#: applet.js:882
+#: applet.js:883
 msgid "connected apps"
 msgstr "連携アプリ"
 
-#: applet.js:902
+#: applet.js:903
 msgid "enabled"
 msgstr "有効"
 
-#: applet.js:929
+#: applet.js:930
 #, javascript-format
 msgid "%s: %s used"
 msgstr "%s: %s 使用済み"
 
-#: applet.js:930
+#: applet.js:931
 #, javascript-format
 msgid "resets %s (in %s)"
 msgstr "%s にリセット (残り %s)"
 
-#: applet.js:931
+#: applet.js:932
 msgid "Claude: limit almost reached"
 msgstr "Claude: まもなく上限に達します"
 
-#: applet.js:931
+#: applet.js:932
 msgid "Claude: high usage"
 msgstr "Claude: 使用量が多くなっています"
 
-#: applet.js:950
+#: applet.js:951
 msgid "About Clinnamon"
 msgstr "Clinnamon について"
 
-#: applet.js:969 window.js:64
+#: applet.js:970 window.js:64
 msgid ""
 "Update the usage percentages now (otherwise automatic every few minutes)"
 msgstr "使用率を今すぐ更新 (通常は数分ごとに自動更新)"
 
-#: applet.js:971
+#: applet.js:972
 msgid "Open the usage page on claude.ai"
 msgstr "claude.ai の使用量ページを開く"
 
-#: applet.js:974
+#: applet.js:975
 msgid "Detach into a floating window (the conversation moves into it)"
 msgstr "フローティングウィンドウに切り離す (会話もそこへ移動します)"
 
-#: applet.js:975
+#: applet.js:976
 msgid "Applet settings"
 msgstr "アプレットの設定"
 
-#: applet.js:984
+#: applet.js:985
 msgid "Usage"
 msgstr "使用量"
 
-#: applet.js:984 chat.js:947 chat.js:983
+#: applet.js:985 chat.js:947 chat.js:983
 msgid "Chat"
 msgstr "チャット"
 
-#: applet.js:986
+#: applet.js:987
 msgid "Your plan's limits: session, week, breakdown"
 msgstr "プランの上限: セッション、週間、内訳"
 
-#: applet.js:986
+#: applet.js:987
 msgid "Chat with Claude Code on your plan"
 msgstr "ご利用のプランで Claude Code とチャット"
 
-#: applet.js:1082 chat.js:848
+#: applet.js:1083 chat.js:848
 msgid "Choose the working folder"
 msgstr "作業フォルダーを選択"
 
-#: applet.js:1082
+#: applet.js:1083
 msgid "Attach files"
 msgstr "ファイルを添付"
 
-#: applet.js:1099
+#: applet.js:1100
 msgid "Short answer"
 msgstr "短い回答"
 
-#: applet.js:1100
+#: applet.js:1101
 msgid ""
 "Answer yes or no when the question allows it, otherwise in one sentence. No "
 "introduction and no explanation unless I ask for one."
@@ -266,11 +266,11 @@ msgstr ""
 "「はい」か「いいえ」で答えられる質問にはそのどちらかで、それ以外は一文で答え"
 "てください。こちらから求めない限り、前置きや説明は不要です。"
 
-#: applet.js:1102
+#: applet.js:1103
 msgid "Translator"
 msgstr "翻訳者"
 
-#: applet.js:1103
+#: applet.js:1104
 msgid ""
 "Translate everything I send into English, or into French if it is already in "
 "English. Give only the translation."
@@ -278,11 +278,11 @@ msgstr ""
 "送った文章をすべて日本語に翻訳してください。すでに日本語の場合は英語に翻訳し"
 "てください。訳文だけを答えてください。"
 
-#: applet.js:1104
+#: applet.js:1105
 msgid "Expert"
 msgstr "専門家"
 
-#: applet.js:1105
+#: applet.js:1106
 msgid ""
 "Answer as an expert: be precise and complete, and give the reliability of "
 "your answer as a percentage. Consider the alternatives and point out the "
@@ -292,69 +292,65 @@ msgstr ""
 "別の選択肢も検討し、私の質問やあなたの回答に欠けているかもしれない盲点を指摘"
 "してください。"
 
-#: applet.js:1183 usage.js:171
+#: applet.js:1271 applet.js:1339
+msgid "Close"
+msgstr "閉じる"
+
+#: applet.js:1299 usage.js:171
 msgid "Welcome to Clinnamon"
 msgstr "Clinnamon へようこそ"
 
-#: applet.js:1184
+#: applet.js:1300
 msgid "Your Claude plan, right in the Cinnamon panel."
 msgstr "Claude プランを Cinnamon のパネルに。"
 
-#: applet.js:1190
+#: applet.js:1301
+#, javascript-format
+msgid "Version %s"
+msgstr "バージョン %s"
+
+#: applet.js:1301
+#, javascript-format
+msgid "Created by %s"
+msgstr "作者: %s"
+
+#: applet.js:1307
 msgid "Usage at a glance"
 msgstr "使用量がひと目でわかる"
 
-#: applet.js:1191
+#: applet.js:1308
 msgid ""
-"The ring and the percentages in the panel show how much of your 5-hour "
-"session and of your weekly limit you have used. Click them, in the panel, to "
-"open this window: the Usage tab gives the details (limits per model, reset "
-"times, what uses your plan)."
-msgstr ""
-"パネルのリングとパーセント表示は、5時間のセッションと週間上限をどれだけ使った"
-"かを示します。パネル上のリングや数値をクリックするとこのウィンドウが開き、"
-"「使用量」タブで詳細（モデルごとの上限、リセット時刻、プランの使用内訳）を確"
-"認できます。"
+"Click the ring in the panel: limits, reset times and what uses your plan."
+msgstr "パネルのリングをクリックすると、上限、リセット時刻、プランの消費内訳を表示します。"
 
-#: applet.js:1192 chat.js:1905
+#: applet.js:1309 chat.js:1905
 msgid "Chat with Claude Code"
 msgstr "Claude Code とチャット"
 
-#: applet.js:1193
+#: applet.js:1310
 msgid ""
-"Ask questions, paste images, drop files, and resume past conversations "
-"folder by folder. Replies count against your plan, like Claude Code in a "
-"terminal."
-msgstr ""
-"質問する、画像を貼り付ける、ファイルをドロップする、過去の会話をフォルダーご"
-"とに再開する、といったことができます。端末の Claude Code と同様に、返信はプラ"
-"ンの使用量に含まれます。"
+"Questions, images, files, past conversations. Replies count against your "
+"plan."
+msgstr "質問、画像、ファイル、過去の会話。返信はプランの使用量に含まれます。"
 
-#: applet.js:1194
+#: applet.js:1311
 msgid "Floating windows"
 msgstr "フローティングウィンドウ"
 
-#: applet.js:1195
+#: applet.js:1312
 msgid ""
-"Detach the usage or a conversation into windows on the desktop, as many as "
-"you like, each with its own theme."
-msgstr ""
-"使用量や会話を、デスクトップ上のウィンドウとしていくつでも切り離せます。テー"
-"マはウィンドウごとに設定できます。"
+"Detach the usage or chats, as many as you like, each with its own theme."
+msgstr "使用量やチャットをいくつでも切り離せます。テーマはウィンドウごとに選べます。"
 
-#: applet.js:1196
+#: applet.js:1313
 msgid "No password, no key"
 msgstr "パスワードもキーも不要"
 
-#: applet.js:1197
-msgid ""
-"It reuses the Claude Code sign-in already on this computer and only talks to "
-"Anthropic. An independent project, not made by Anthropic."
-msgstr ""
-"このコンピューターにある Claude Code のサインインを利用し、Anthropic とのみ通"
-"信します。Anthropic 製ではない、独立したプロジェクトです。"
+#: applet.js:1314
+msgid "Uses the Claude Code sign-in of this computer. Only talks to Anthropic."
+msgstr "このコンピューターの Claude Code のサインインを使用し、Anthropic とのみ通信します。"
 
-#: applet.js:1213
+#: applet.js:1326
 msgid ""
 "You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
 "The next screen helps you set it up."
@@ -362,61 +358,37 @@ msgstr ""
 "Pro、Max、Team、Enterprise のいずれかのプランでサインインした Claude Code が"
 "必要です。次の画面で設定をご案内します。"
 
-#: applet.js:1214
+#: applet.js:1327
 msgid "Claude Code is set up: you are ready to go."
 msgstr "Claude Code は設定済みです。すぐに始められます。"
 
-#: applet.js:1219
-msgid "Get started"
-msgstr "始める"
+#: applet.js:1329
+msgid "Source code and help"
+msgstr "ソースコードとヘルプ"
 
-#: applet.js:1220
-msgid "Close this presentation (it can be shown again from the settings)"
-msgstr "この紹介を閉じる (設定から再表示できます)"
+#: applet.js:1329
+msgid "Opens the project's page on GitHub"
+msgstr "GitHub のプロジェクトページを開きます"
 
-#: applet.js:1223
-msgid "Settings"
-msgstr "設定"
+#: applet.js:1330
+msgid "Report a problem"
+msgstr "問題を報告"
 
-#: applet.js:1224
-msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
-msgstr "パネルの表示、通知、テーマ、チャットで Claude Code に許可する操作"
+#: applet.js:1330
+msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
+msgstr "GitHub の報告一覧を開きます。アプレット自体は何も送信しません。"
 
-#: applet.js:1296 applet.js:1336
-msgid "Close"
-msgstr "閉じる"
-
-#: applet.js:1311
-#, javascript-format
-msgid "Version %s"
-msgstr "バージョン %s"
-
-#: applet.js:1312
-#, javascript-format
-msgid "Created by %s"
-msgstr "作者: %s"
-
-#: applet.js:1316
-msgid ""
-"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
-"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
-"its local sign-in."
-msgstr ""
-"Claude プランの使用量 (5時間のセッション、週間上限、モデルごとの上限) をひと"
-"目で確認でき、Claude Code とのチャットもパネルから行えます。Claude Code 用: "
-"ローカルのサインインを使用します。"
-
-#: applet.js:1317
+#: applet.js:1333
 msgid ""
 "Made with Claude: developed with its help, designed and tested by the author."
 msgstr ""
 "Claude とともに制作：Claude の支援で開発し、作者が設計とテストを行いました。"
 
-#: applet.js:1318
+#: applet.js:1334
 msgid "Free software under the MIT licence."
 msgstr "MIT ライセンスのフリーソフトウェアです。"
 
-#: applet.js:1319
+#: applet.js:1335
 msgid ""
 "An independent project, not affiliated with or endorsed by Anthropic. "
 "“Claude” and “Claude Code” are Anthropic's trademarks."
@@ -424,31 +396,19 @@ msgstr ""
 "Anthropic とは提携しておらず、承認も受けていない独立したプロジェクトです。"
 "「Claude」と「Claude Code」は Anthropic の商標です。"
 
-#: applet.js:1332
-msgid "Source code and help"
-msgstr "ソースコードとヘルプ"
+#: applet.js:1339
+msgid "Get started"
+msgstr "始める"
 
-#: applet.js:1332
-msgid "Opens the project's page on GitHub"
-msgstr "GitHub のプロジェクトページを開きます"
+#: applet.js:1341
+msgid "Settings"
+msgstr "設定"
 
-#: applet.js:1333
-msgid "Report a problem"
-msgstr "問題を報告"
+#: applet.js:1341
+msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
+msgstr "パネルの表示、通知、テーマ、チャットで Claude Code に許可する操作"
 
-#: applet.js:1333
-msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
-msgstr "GitHub の報告一覧を開きます。アプレット自体は何も送信しません。"
-
-#: applet.js:1338
-msgid "Presentation"
-msgstr "紹介"
-
-#: applet.js:1338
-msgid "Show the introduction again"
-msgstr "紹介をもう一度表示"
-
-#: applet.js:1451
+#: applet.js:1455
 #, javascript-format
 msgid "%s plan"
 msgstr "%s プラン"
@@ -954,7 +914,9 @@ msgstr "使用量"
 msgid ""
 "If you make Claude work too much, the bar passes the mark: you may be "
 "blocked before the reset."
-msgstr "Claude を働かせすぎると、バーが目印を追い越し、リセット前に使えなくなるおそれがあります。"
+msgstr ""
+"Claude を働かせすぎると、バーが目印を追い越し、リセット前に使えなくなるおそれ"
+"があります。"
 
 #: usage.js:110
 #, javascript-format
@@ -1178,6 +1140,16 @@ msgstr "Claude Code チャット"
 #: window.js:343
 msgid "Drop to attach"
 msgstr "ドロップして添付"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
+"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
+"its local sign-in."
+msgstr ""
+"Claude プランの使用量 (5時間のセッション、週間上限、モデルごとの上限) をひと"
+"目で確認でき、Claude Code とのチャットもパネルから行えます。Claude Code 用: "
+"ローカルのサインインを使用します。"
 
 #. settings-schema.json / metadata.json
 msgid "General"
@@ -1417,10 +1389,6 @@ msgid ""
 "and of each window."
 msgstr ""
 "ポップアップと各ウィンドウの右下にある小さな丸いボタンからも変更できます。"
-
-#. settings-schema.json / metadata.json
-msgid "Opens the popup on the short presentation shown at first launch"
-msgstr "初回起動時に表示された短い紹介をポップアップで開きます"
 
 #. settings-schema.json / metadata.json
 msgid "Version, author and licence"

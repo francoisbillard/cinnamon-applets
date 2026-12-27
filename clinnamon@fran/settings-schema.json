@@ -103,7 +103,6 @@
             "keys": [
                 "about-text",
                 "show-about",
-                "show-intro",
                 "open-project",
                 "open-report",
                 "about-legal"
@@ -313,12 +312,6 @@
     "windows": {
         "type": "generic",
         "default": []
-    },
-    "show-intro": {
-        "type": "button",
-        "description": "Show the introduction again",
-        "callback": "showIntro",
-        "tooltip": "Opens the popup on the short presentation shown at first launch"
     },
     "prompts": {
         "type": "generic",

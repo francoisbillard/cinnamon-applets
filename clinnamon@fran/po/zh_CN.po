@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clinnamon@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:59+0100\n"
+"POT-Creation-Date: 2026-12-27 12:07+0100\n"
 "PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Clinnamon author\n"
 "Language-Team: Simplified Chinese\n"
@@ -143,112 +143,112 @@ msgid ""
 "browser."
 msgstr "使用您的 Claude 账户登录 Claude Code：请按照浏览器中的提示操作。"
 
-#: applet.js:839 applet.js:878
+#: applet.js:840 applet.js:879
 msgid "Current session"
 msgstr "当前会话"
 
-#: applet.js:839 applet.js:878
+#: applet.js:840 applet.js:879
 msgid "Rolling 5-hour window"
 msgstr "5 小时滚动窗口"
 
-#: applet.js:840 applet.js:879
+#: applet.js:841 applet.js:880
 msgid "Weekly"
 msgstr "每周"
 
-#: applet.js:840 applet.js:879
+#: applet.js:841 applet.js:880
 msgid "All models"
 msgstr "所有模型"
 
-#: applet.js:841 applet.js:880 applet.js:881 applet.js:882
+#: applet.js:842 applet.js:881 applet.js:882 applet.js:883
 #, javascript-format
 msgid "Weekly — %s"
 msgstr "每周 — %s"
 
-#: applet.js:841
+#: applet.js:842
 msgid "model"
 msgstr "模型"
 
-#: applet.js:841 applet.js:880 applet.js:881
+#: applet.js:842 applet.js:881 applet.js:882
 #, javascript-format
 msgid "Separate limit for %s"
 msgstr "%s 的单独限额"
 
-#: applet.js:882
+#: applet.js:883
 msgid "connected apps"
 msgstr "已连接的应用"
 
-#: applet.js:902
+#: applet.js:903
 msgid "enabled"
 msgstr "已启用"
 
-#: applet.js:929
+#: applet.js:930
 #, javascript-format
 msgid "%s: %s used"
 msgstr "%s：已使用 %s"
 
-#: applet.js:930
+#: applet.js:931
 #, javascript-format
 msgid "resets %s (in %s)"
 msgstr "%s 重置（%s后）"
 
-#: applet.js:931
+#: applet.js:932
 msgid "Claude: limit almost reached"
 msgstr "Claude：即将达到限额"
 
-#: applet.js:931
+#: applet.js:932
 msgid "Claude: high usage"
 msgstr "Claude：用量较高"
 
-#: applet.js:950
+#: applet.js:951
 msgid "About Clinnamon"
 msgstr "关于 Clinnamon"
 
-#: applet.js:969 window.js:64
+#: applet.js:970 window.js:64
 msgid ""
 "Update the usage percentages now (otherwise automatic every few minutes)"
 msgstr "立即更新用量百分比（否则每隔几分钟自动更新）"
 
-#: applet.js:971
+#: applet.js:972
 msgid "Open the usage page on claude.ai"
 msgstr "打开 claude.ai 上的用量页面"
 
-#: applet.js:974
+#: applet.js:975
 msgid "Detach into a floating window (the conversation moves into it)"
 msgstr "分离为浮动窗口（对话会移入其中）"
 
-#: applet.js:975
+#: applet.js:976
 msgid "Applet settings"
 msgstr "小程序设置"
 
-#: applet.js:984
+#: applet.js:985
 msgid "Usage"
 msgstr "用量"
 
-#: applet.js:984 chat.js:947 chat.js:983
+#: applet.js:985 chat.js:947 chat.js:983
 msgid "Chat"
 msgstr "聊天"
 
-#: applet.js:986
+#: applet.js:987
 msgid "Your plan's limits: session, week, breakdown"
 msgstr "您的套餐限额：会话、每周、明细"
 
-#: applet.js:986
+#: applet.js:987
 msgid "Chat with Claude Code on your plan"
 msgstr "使用您的套餐与 Claude Code 聊天"
 
-#: applet.js:1082 chat.js:848
+#: applet.js:1083 chat.js:848
 msgid "Choose the working folder"
 msgstr "选择工作文件夹"
 
-#: applet.js:1082
+#: applet.js:1083
 msgid "Attach files"
 msgstr "添加附件"
 
-#: applet.js:1099
+#: applet.js:1100
 msgid "Short answer"
 msgstr "简短回答"
 
-#: applet.js:1100
+#: applet.js:1101
 msgid ""
 "Answer yes or no when the question allows it, otherwise in one sentence. No "
 "introduction and no explanation unless I ask for one."
@@ -256,22 +256,22 @@ msgstr ""
 "如果问题可以用“是”或“否”回答，就这样回答，否则用一句话回答。除非我要求，否则"
 "不要开场白，也不要解释。"
 
-#: applet.js:1102
+#: applet.js:1103
 msgid "Translator"
 msgstr "翻译"
 
-#: applet.js:1103
+#: applet.js:1104
 msgid ""
 "Translate everything I send into English, or into French if it is already in "
 "English. Give only the translation."
 msgstr ""
 "把我发送的所有内容翻译成中文；如果已经是中文，则翻译成英文。只给出译文。"
 
-#: applet.js:1104
+#: applet.js:1105
 msgid "Expert"
 msgstr "专家"
 
-#: applet.js:1105
+#: applet.js:1106
 msgid ""
 "Answer as an expert: be precise and complete, and give the reliability of "
 "your answer as a percentage. Consider the alternatives and point out the "
@@ -280,65 +280,65 @@ msgstr ""
 "以专家的身份回答：准确、完整，并用百分比说明回答的可靠程度。考虑其他方案，并"
 "指出盲点：我的问题或你的回答中可能遗漏的内容。"
 
-#: applet.js:1183 usage.js:171
+#: applet.js:1271 applet.js:1339
+msgid "Close"
+msgstr "关闭"
+
+#: applet.js:1299 usage.js:171
 msgid "Welcome to Clinnamon"
 msgstr "欢迎使用 Clinnamon"
 
-#: applet.js:1184
+#: applet.js:1300
 msgid "Your Claude plan, right in the Cinnamon panel."
 msgstr "您的 Claude 套餐，就在 Cinnamon 面板中。"
 
-#: applet.js:1190
+#: applet.js:1301
+#, javascript-format
+msgid "Version %s"
+msgstr "版本 %s"
+
+#: applet.js:1301
+#, javascript-format
+msgid "Created by %s"
+msgstr "作者：%s"
+
+#: applet.js:1307
 msgid "Usage at a glance"
 msgstr "用量一目了然"
 
-#: applet.js:1191
+#: applet.js:1308
 msgid ""
-"The ring and the percentages in the panel show how much of your 5-hour "
-"session and of your weekly limit you have used. Click them, in the panel, to "
-"open this window: the Usage tab gives the details (limits per model, reset "
-"times, what uses your plan)."
-msgstr ""
-"面板中的圆环和百分比显示您的 5 小时会话和每周限额已使用多少。点击面板上的圆环"
-"或百分比即可打开此窗口：“用量”标签页显示详细信息（各模型限额、重置时间以及套"
-"餐的使用去向）。"
+"Click the ring in the panel: limits, reset times and what uses your plan."
+msgstr "点击面板上的圆环：查看限额、重置时间以及套餐的消耗情况。"
 
-#: applet.js:1192 chat.js:1905
+#: applet.js:1309 chat.js:1905
 msgid "Chat with Claude Code"
 msgstr "与 Claude Code 聊天"
 
-#: applet.js:1193
+#: applet.js:1310
 msgid ""
-"Ask questions, paste images, drop files, and resume past conversations "
-"folder by folder. Replies count against your plan, like Claude Code in a "
-"terminal."
-msgstr ""
-"提问、粘贴图片、拖放文件，并按文件夹继续以往的对话。与终端中的 Claude Code 一"
-"样，回复会计入您的套餐用量。"
+"Questions, images, files, past conversations. Replies count against your "
+"plan."
+msgstr "提问、图片、文件、历史对话。回复会计入您的套餐用量。"
 
-#: applet.js:1194
+#: applet.js:1311
 msgid "Floating windows"
 msgstr "浮动窗口"
 
-#: applet.js:1195
+#: applet.js:1312
 msgid ""
-"Detach the usage or a conversation into windows on the desktop, as many as "
-"you like, each with its own theme."
-msgstr "将用量或对话分离为桌面上的窗口，数量不限，每个窗口都可以有自己的主题。"
+"Detach the usage or chats, as many as you like, each with its own theme."
+msgstr "可分离用量或聊天窗口，数量不限，每个窗口都有自己的主题。"
 
-#: applet.js:1196
+#: applet.js:1313
 msgid "No password, no key"
 msgstr "无需密码，无需密钥"
 
-#: applet.js:1197
-msgid ""
-"It reuses the Claude Code sign-in already on this computer and only talks to "
-"Anthropic. An independent project, not made by Anthropic."
-msgstr ""
-"它使用此电脑上已有的 Claude Code 登录，并且只与 Anthropic 通信。这是一个独立"
-"项目，并非由 Anthropic 开发。"
+#: applet.js:1314
+msgid "Uses the Claude Code sign-in of this computer. Only talks to Anthropic."
+msgstr "使用此电脑上的 Claude Code 登录，只与 Anthropic 通信。"
 
-#: applet.js:1213
+#: applet.js:1326
 msgid ""
 "You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
 "The next screen helps you set it up."
@@ -346,59 +346,36 @@ msgstr ""
 "您需要安装 Claude Code，并使用 Pro、Max、Team 或 Enterprise 套餐登录。下一个"
 "界面将帮助您完成设置。"
 
-#: applet.js:1214
+#: applet.js:1327
 msgid "Claude Code is set up: you are ready to go."
 msgstr "Claude Code 已设置完毕，可以开始使用了。"
 
-#: applet.js:1219
-msgid "Get started"
-msgstr "开始使用"
+#: applet.js:1329
+msgid "Source code and help"
+msgstr "源代码与帮助"
 
-#: applet.js:1220
-msgid "Close this presentation (it can be shown again from the settings)"
-msgstr "关闭此介绍（可在设置中再次显示）"
+#: applet.js:1329
+msgid "Opens the project's page on GitHub"
+msgstr "打开 GitHub 上的项目页面"
 
-#: applet.js:1223
-msgid "Settings"
-msgstr "设置"
+#: applet.js:1330
+msgid "Report a problem"
+msgstr "报告问题"
 
-#: applet.js:1224
-msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
-msgstr "面板显示、提醒、主题，以及聊天中允许 Claude Code 执行的操作"
+#: applet.js:1330
+msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
+msgstr "打开 GitHub 上的问题列表。小程序本身不发送任何内容。"
 
-#: applet.js:1296 applet.js:1336
-msgid "Close"
-msgstr "关闭"
-
-#: applet.js:1311
-#, javascript-format
-msgid "Version %s"
-msgstr "版本 %s"
-
-#: applet.js:1312
-#, javascript-format
-msgid "Created by %s"
-msgstr "作者：%s"
-
-#: applet.js:1316
-msgid ""
-"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
-"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
-"its local sign-in."
-msgstr ""
-"Claude 套餐用量一目了然（5 小时会话、每周及各模型限额），还可与 Claude Code "
-"聊天，全部就在面板中。适用于 Claude Code：使用其本地登录。"
-
-#: applet.js:1317
+#: applet.js:1333
 msgid ""
 "Made with Claude: developed with its help, designed and tested by the author."
 msgstr "与 Claude 共同制作：在其协助下开发，由作者设计和测试。"
 
-#: applet.js:1318
+#: applet.js:1334
 msgid "Free software under the MIT licence."
 msgstr "采用 MIT 许可证的自由软件。"
 
-#: applet.js:1319
+#: applet.js:1335
 msgid ""
 "An independent project, not affiliated with or endorsed by Anthropic. "
 "“Claude” and “Claude Code” are Anthropic's trademarks."
@@ -406,31 +383,19 @@ msgstr ""
 "独立项目，与 Anthropic 无关联，也未获其认可。“Claude”和“Claude Code”是 "
 "Anthropic 的商标。"
 
-#: applet.js:1332
-msgid "Source code and help"
-msgstr "源代码与帮助"
+#: applet.js:1339
+msgid "Get started"
+msgstr "开始使用"
 
-#: applet.js:1332
-msgid "Opens the project's page on GitHub"
-msgstr "打开 GitHub 上的项目页面"
+#: applet.js:1341
+msgid "Settings"
+msgstr "设置"
 
-#: applet.js:1333
-msgid "Report a problem"
-msgstr "报告问题"
+#: applet.js:1341
+msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
+msgstr "面板显示、提醒、主题，以及聊天中允许 Claude Code 执行的操作"
 
-#: applet.js:1333
-msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
-msgstr "打开 GitHub 上的问题列表。小程序本身不发送任何内容。"
-
-#: applet.js:1338
-msgid "Presentation"
-msgstr "功能介绍"
-
-#: applet.js:1338
-msgid "Show the introduction again"
-msgstr "再次显示介绍"
-
-#: applet.js:1451
+#: applet.js:1455
 #, javascript-format
 msgid "%s plan"
 msgstr "%s 套餐"
@@ -1148,6 +1113,15 @@ msgid "Drop to attach"
 msgstr "拖放以添加附件"
 
 #. settings-schema.json / metadata.json
+msgid ""
+"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
+"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
+"its local sign-in."
+msgstr ""
+"Claude 套餐用量一目了然（5 小时会话、每周及各模型限额），还可与 Claude Code "
+"聊天，全部就在面板中。适用于 Claude Code：使用其本地登录。"
+
+#. settings-schema.json / metadata.json
 msgid "General"
 msgstr "常规"
 
@@ -1374,10 +1348,6 @@ msgid ""
 "Also available from the small round button at the bottom right of the popup "
 "and of each window."
 msgstr "也可通过弹出窗口和每个窗口右下角的小圆形按钮更改。"
-
-#. settings-schema.json / metadata.json
-msgid "Opens the popup on the short presentation shown at first launch"
-msgstr "在弹出窗口中打开首次启动时显示的简短介绍"
 
 #. settings-schema.json / metadata.json
 msgid "Version, author and licence"

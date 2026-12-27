@@ -148,6 +148,9 @@
 .cu-light .cu-note-changed { color: #4a5266; background-color: rgba(60,70,95,0.12); }
 /* first-launch presentation */
 .cu-intro { spacing: 12px; padding: 16px 16px 12px 16px; }
+.cu-page-body { spacing: 12px; }
+.cu-about-card { spacing: 11px; }
+.cu-about-legal { font-size: 10.5px; }
 .cu-intro-head { spacing: 3px; padding-bottom: 2px; }
 .cu-intro-title { font-size: 17px; font-weight: bold; color: #ffffff; }
 .cu-intro-sub { font-size: 12px; color: #c3c9da; }

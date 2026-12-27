@@ -818,8 +818,9 @@ class ClinnamonApplet extends Applet.Applet {
     _onOpen() {
         this._usage.render();
         this._render();
-        if (!this.intro_seen) this._showIntro();
+        if (!this.intro_seen) this._showAbout();
         if (this._intro) {
+            this._fitPage();
             // the popup takes the keyboard focus as it opens: hand it to "Get started" after
             GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
                 if (this._introGo && this.menu.isOpen) this._introGo.grab_key_focus();
@@ -949,7 +950,7 @@ class ClinnamonApplet extends Applet.Applet {
         brandBox.add_child(this._brand);
         U.tip(brandBox, _("About Clinnamon"));
         brandBox.connect("button-release-event", (actor, e) => {
-            if (e.get_button() === 1) this._showAbout();
+            if (e.get_button() === 1) this._togglePage("about");
             return Clutter.EVENT_STOP;
         });
         let line = new St.BoxLayout();
@@ -959,7 +960,7 @@ class ClinnamonApplet extends Applet.Applet {
         let sub = new St.BoxLayout();
         let version = new St.Button({ label: "v" + this._version, style_class: "cu-plan cu-version", can_focus: true });
         U.tip(version, "Release notes");
-        version.connect("clicked", () => this._showNotes());
+        version.connect("clicked", () => this._togglePage("notes"));
         sub.add_child(version);
         this._planLabel = label("", "cu-plan");
         sub.add_child(this._planLabel);
@@ -1034,14 +1035,14 @@ class ClinnamonApplet extends Applet.Applet {
         await U.setLanguage(this._dir, this.language);
         if (this._removed) return;
         this.menu.close(false);
-        let saved = this._chat.snapshot(), intro = !!this._intro;
+        let saved = this._chat.snapshot(), page = this._intro && this._pageKind;
         this._chat.destroy();
         this._root.destroy_all_children();
         this._intro = this._introGo = null;
         this._alertSig = null;
         this._buildMenu();
         this._chat.restore(saved);
-        if (intro) this._showIntro();
+        if (page) this._togglePage(page);
         this._windows = this._windows.map(w => {
             let state = w.state, chat = w.kind === "chat" ? w.view.snapshot() : null;
             w.destroy();
@@ -1167,81 +1168,63 @@ class ClinnamonApplet extends Applet.Applet {
         this._usageScroll.vscrollbar_policy = tall ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
     }
 
-    /* ------------------------------------------------------------ first-launch presentation */
+    /* ------------------------------------------------------------ pages: About, release notes */
 
-    /* settings button "Show the introduction again" */
-    showIntro() {
-        if (!this._chat) return;   // still starting
-        this._showIntro();
-        if (!this.menu.isOpen) this.menu.open();
-    }
-
-    _showIntro() {
-        if (this._intro) return;
+    /* A page in place of the tabs (About, release notes). The window keeps its
+       size: the body scrolls if it is too tall. first: the button that gets the focus */
+    _showPage(head, body, buttons, first) {
         let box = new St.BoxLayout({ vertical: true, style_class: "cu-intro" });
-        let head = new St.BoxLayout({ vertical: true, style_class: "cu-intro-head" });
-        head.add_child(label(_("Welcome to Clinnamon"), "cu-intro-title"));
-        let sub = label(_("Your Claude plan, right in the Cinnamon panel."), "cu-intro-sub");
-        sub.clutter_text.line_wrap = true;
-        head.add_child(sub);
         box.add_child(head);
-
-        let items = [
-            [null, "cu-ring-symbolic", _("Usage at a glance"),
-             _("The ring and the percentages in the panel show how much of your 5-hour session and of your weekly limit you have used. Click them, in the panel, to open this window: the Usage tab gives the details (limits per model, reset times, what uses your plan).")],
-            [null, "user-available-symbolic", _("Chat with Claude Code"),
-             _("Ask questions, paste images, drop files, and resume past conversations folder by folder. Replies count against your plan, like Claude Code in a terminal.")],
-            [null, "cu-pop-out-symbolic", _("Floating windows"),
-             _("Detach the usage or a conversation into windows on the desktop, as many as you like, each with its own theme.")],
-            [null, "security-high-symbolic", _("No password, no key"),
-             _("It reuses the Claude Code sign-in already on this computer and only talks to Anthropic. An independent project, not made by Anthropic.")],
-        ];
-        for (let [, icon, title, text] of items) {
-            let row = new St.BoxLayout({ style_class: "cu-intro-row" });
-            let ic = new St.Icon({ icon_name: icon, style_class: "cu-intro-icon", y_align: Clutter.ActorAlign.START });
-            row.add_child(ic);
-            let col = new St.BoxLayout({ vertical: true, x_expand: true });
-            col.add_child(label(title, "cu-intro-item"));
-            let t = label(text, "cu-intro-text");
-            t.clutter_text.line_wrap = true;
-            col.add_child(t);
-            row.add_child(col);
-            box.add_child(row);
-        }
-
-        let req = label(this._setup
-            ? _("You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. The next screen helps you set it up.")
-            : _("Claude Code is set up: you are ready to go."), "cu-intro-note");
-        req.clutter_text.line_wrap = true;
-        box.add_child(req);
-
-        let buttons = new St.BoxLayout({ style_class: "cu-welcome-buttons" });
-        let go = new St.Button({ style_class: "cu-welcome-btn", can_focus: true, label: _("Get started") });
-        U.tip(go, _("Close this presentation (it can be shown again from the settings)"));
-        go.connect("clicked", () => this._closeIntro());
-        buttons.add_child(go);
-        let tune = new St.Button({ style_class: "cu-copy", label: _("Settings"), y_align: Clutter.ActorAlign.CENTER });
-        U.tip(tune, _("Panel display, alerts, theme, and what Claude Code may do in the chat"));
-        tune.connect("clicked", () => { this._closeIntro(); this.menu.close(); this.configureApplet(); });
-        buttons.add_child(tune);
+        let scroll = new St.ScrollView({ clip_to_allocation: true, x_expand: true, y_expand: true,
+                                         hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.AUTOMATIC });
+        scroll.add_actor(body);
+        box.add_child(scroll);
         box.add_child(buttons);
-
-        this._showPage(box, go);
-    }
-
-    /* A page in place of the tabs (presentation, About); first: the button that gets the focus */
-    _showPage(box, first) {
         this._intro = box;
+        this._pageKind = null;
+        this._pageScroll = scroll;
+        this._pageBody = body;
         this._root.insert_child_above(box, this._tabsBox);
         // focus the page before hiding the tabs: if the focused field of the
         // chat disappeared, the popup would see the focus leave and close
         this._introGo = first;
         if (this.menu.isOpen) first.grab_key_focus();
-        for (let a of [this._tabsBox, this._usageScroll, this._chat.actor, this._controls.panel, this._controls.actor])
-            a.visible = false;
+        this._fitPage();
     }
 
-    /* settings buttons of the About page */
+    /* The name and the version number work as switches: a second click goes back to the tab. */
+    _togglePage(kind) {
+        let same = this._intro && this._pageKind === kind;
+        if (this._intro) this._closeIntro();
+        if (same) return;
+        if (kind === "about") this._showAbout(); else this._showNotes();
+    }
+
+    /* Gives the page the height of all it replaces. */
+    _fitPage() {
+        let replaced = [this._tabsBox, this._usageScroll, this._controls.actor];
+        // shown, hence styled, to be measured (see _showTab)
+        for (let a of [...replaced, this._chat.actor]) a.visible = true;
+        this._applyPopupSize(this.popup_size);
+        let inner = this._usageScroll.width, gap = this._root.get_theme_node().get_length("spacing");
+        if (this._alerts.visible) replaced.push(this._alerts);
+        let height = replaced.reduce((sum, a) => sum + a.get_preferred_height(inner)[1] + gap, -gap);
+        for (let a of [...replaced, this._chat.actor, this._controls.panel]) a.visible = false;
+
+        let page = this._intro, scroll = this._pageScroll;
+        page.set_height(-1);
+        let node = page.get_theme_node(), width = node.adjust_for_width(inner);
+        let around = page.get_children().filter(c => c !== scroll)
+            .reduce((sum, c) => sum + c.get_preferred_height(width)[1] + node.get_length("spacing"), 0);
+        let room = height - node.get_padding(St.Side.TOP) - node.get_padding(St.Side.BOTTOM) - around;
+        // the bar takes room even when it is not needed (see _fitUsage)
+        let tall = this._pageBody.get_preferred_height(width)[1] > room;
+        scroll.vscrollbar_policy = tall ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
+        scroll.set_height(Math.floor(room));
+        page.set_height(height);
+    }
+
+    /* settings button of the About page */
     showAbout() {
         if (!this._chat) return;   // still starting
         if (this._intro) this._closeIntro();
@@ -1255,11 +1238,9 @@ class ClinnamonApplet extends Applet.Applet {
     /* Release notes (notes.js), always in English. */
     _showNotes() {
         if (this._intro) this._closeIntro();
-        let box = new St.BoxLayout({ vertical: true, style_class: "cu-intro" });
         let head = new St.BoxLayout({ vertical: true, style_class: "cu-intro-head" });
         head.add_child(label("Release notes", "cu-intro-title"));
         head.add_child(label("What changed in Clinnamon, version by version", "cu-intro-sub"));
-        box.add_child(head);
 
         let list = new St.BoxLayout({ vertical: true, style_class: "cu-notes" });
         let day = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -1286,58 +1267,81 @@ class ClinnamonApplet extends Applet.Applet {
             }
             list.add_child(card);
         }
-        let scroll = new St.ScrollView({ clip_to_allocation: true, x_expand: true, hscrollbar_policy: St.PolicyType.NEVER,
-                                         vscrollbar_policy: St.PolicyType.AUTOMATIC });
-        scroll.add_actor(list);
-        scroll.height = Math.max(260, this._usageRoom - 90);   // the window keeps its size
-        box.add_child(scroll);
-
         let buttons = new St.BoxLayout({ style_class: "cu-welcome-buttons" });
         let close = new St.Button({ style_class: "cu-welcome-btn", can_focus: true, label: _("Close") });
         close.connect("clicked", () => this._closeIntro());
         buttons.add_child(close);
-        box.add_child(buttons);
-        this._showPage(box, close);
+        this._showPage(head, list, buttons, close);
+        this._pageKind = "notes";
     }
 
+    /* What the applet does, and who makes it. Also the welcome of the first launch. */
     _showAbout() {
         if (this._intro) return;
-        let box = new St.BoxLayout({ vertical: true, style_class: "cu-intro" });
-        let head = new St.BoxLayout({ style_class: "cu-intro-row" });
-        head.add_child(new St.Icon({ gicon: new Gio.FileIcon({ file: Gio.File.new_for_path(this._dir + "/icon.png") }),
-                                     icon_size: 56, y_align: Clutter.ActorAlign.CENTER }));
-        let names = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER, style_class: "cu-intro-head" });
-        names.add_child(label("Clinnamon", "cu-intro-title"));
-        names.add_child(label(fmt(_("Version %s"), this._version), "cu-intro-sub"));
-        names.add_child(label(fmt(_("Created by %s"), "François Billard"), "cu-intro-sub"));
-        head.add_child(names);
-        box.add_child(head);
-        for (let text of [
-            _("Your Claude plan usage at a glance (5-hour session, weekly and per-model limits) and a Claude Code chat, right in the panel. For Claude Code: uses its local sign-in."),
-            _("Made with Claude: developed with its help, designed and tested by the author."),
-            _("Free software under the MIT licence."),
-            _("An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks."),
-        ]) {
-            let t = label(text, "cu-intro-text");
-            t.clutter_text.line_wrap = true;
-            box.add_child(t);
-        }
-        let button = (text, tip, style, run) => {
-            let b = new St.Button({ style_class: style, can_focus: true, label: text, y_align: Clutter.ActorAlign.CENTER });
+        let first = !this.intro_seen;
+        let text = (t, cls) => {
+            let l = label(t, cls);
+            l.clutter_text.line_wrap = true;
+            l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+            return l;
+        };
+        let button = (t, tip, style, run) => {
+            let b = new St.Button({ style_class: style, can_focus: true, label: t, y_align: Clutter.ActorAlign.CENTER });
             if (tip) U.tip(b, tip);
             b.connect("clicked", run);
             return b;
         };
+
+        let head = new St.BoxLayout({ style_class: "cu-intro-row" });
+        head.add_child(new St.Icon({ gicon: new Gio.FileIcon({ file: Gio.File.new_for_path(this._dir + "/icon.png") }),
+                                     icon_size: 52, y_align: Clutter.ActorAlign.CENTER }));
+        let names = new St.BoxLayout({ vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER, style_class: "cu-intro-head" });
+        names.add_child(label(first ? _("Welcome to Clinnamon") : "Clinnamon", "cu-intro-title"));
+        names.add_child(text(_("Your Claude plan, right in the Cinnamon panel."), "cu-intro-sub"));
+        names.add_child(label(fmt(_("Version %s"), this._version) + " · " + fmt(_("Created by %s"), "François Billard"), "cu-muted"));
+        head.add_child(names);
+
+        let body = new St.BoxLayout({ vertical: true, style_class: "cu-page-body" });
+        let card = new St.BoxLayout({ vertical: true, style_class: "cu-card cu-about-card" });
+        for (let [icon, title, info] of [
+            ["cu-ring-symbolic", _("Usage at a glance"),
+             _("Click the ring in the panel: limits, reset times and what uses your plan.")],
+            ["user-available-symbolic", _("Chat with Claude Code"),
+             _("Questions, images, files, past conversations. Replies count against your plan.")],
+            ["cu-pop-out-symbolic", _("Floating windows"),
+             _("Detach the usage or chats, as many as you like, each with its own theme.")],
+            ["security-high-symbolic", _("No password, no key"),
+             _("Uses the Claude Code sign-in of this computer. Only talks to Anthropic.")],
+        ]) {
+            let row = new St.BoxLayout({ style_class: "cu-intro-row" });
+            row.add_child(new St.Icon({ icon_name: icon, style_class: "cu-intro-icon", y_align: Clutter.ActorAlign.START }));
+            let col = new St.BoxLayout({ vertical: true, x_expand: true });
+            col.add_child(label(title, "cu-intro-item"));
+            col.add_child(text(info, "cu-intro-text"));
+            row.add_child(col);
+            card.add_child(row);
+        }
+        body.add_child(card);
+        body.add_child(text(this._setup
+            ? _("You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. The next screen helps you set it up.")
+            : "✓ " + _("Claude Code is set up: you are ready to go."), "cu-intro-text"));
         let links = new St.BoxLayout({ style_class: "cu-welcome-buttons" });
         links.add_child(button(_("Source code and help"), _("Opens the project's page on GitHub"), "cu-model-chip", () => this.openProject()));
         links.add_child(button(_("Report a problem"), _("Opens the list of reports on GitHub. The applet itself sends nothing."), "cu-model-chip", () => this.openReport()));
-        box.add_child(links);
+        body.add_child(links);
+        body.add_child(text([
+            _("Made with Claude: developed with its help, designed and tested by the author."),
+            _("Free software under the MIT licence."),
+            _("An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks."),
+        ].join(" "), "cu-about-legal cu-muted"));
+
         let buttons = new St.BoxLayout({ style_class: "cu-welcome-buttons" });
-        let close = button(_("Close"), null, "cu-welcome-btn", () => this._closeIntro());
-        buttons.add_child(close);
-        buttons.add_child(button(_("Presentation"), _("Show the introduction again"), "cu-copy", () => { this._closeIntro(); this._showIntro(); }));
-        box.add_child(buttons);
-        this._showPage(box, close);
+        let main = button(first ? _("Get started") : _("Close"), null, "cu-welcome-btn", () => this._closeIntro());
+        buttons.add_child(main);
+        buttons.add_child(button(_("Settings"), _("Panel display, alerts, theme, and what Claude Code may do in the chat"), "cu-copy",
+                                 () => { this._closeIntro(); this.menu.close(); this.configureApplet(); }));
+        this._showPage(head, body, buttons, main);
+        this._pageKind = "about";
     }
 
     _closeIntro() {
