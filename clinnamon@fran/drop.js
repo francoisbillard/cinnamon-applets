@@ -9,7 +9,11 @@
 
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
-const U = require('./util');
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const U = local("util");
 const { UUID } = U;
 
 class DropHelper {
@@ -70,3 +74,5 @@ class DropHelper {
         GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => { try { p.force_exit(); } catch (e) { } return GLib.SOURCE_REMOVE; });
     }
 }
+
+var exports_ = { DropHelper };

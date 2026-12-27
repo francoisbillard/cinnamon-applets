@@ -10,8 +10,11 @@ const GLib = imports.gi.GLib;
 
 const UUID = "clinnamon@fran";
 
-const I18n = require('./i18n');
-// one by one: Cinnamon's require() exports only plain declarations
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const I18n = local("i18n");
 const _ = I18n._;
 const setLanguage = I18n.setLanguage;
 const getLocale = I18n.getLocale;
@@ -21,7 +24,7 @@ const isRtl = I18n.isRtl;
 /* "%s of %s"; a translation that needs another order writes %2$s … %1$s */
 function fmt(s, ...args) { let i = 0; return s.replace(/%(?:(\d)\$)?s/g, (m, n) => isolate(String(args[n ? n - 1 : i++]))); }
 
-/* In a right-to-left sentence, keeps a value such as "42 k" or "~/folder" in one piece. */
+/* In a right-to-left sentence, keeps a value such as "42 k" or a path in one piece. */
 function isolate(s) { return isRtl() ? "\u2068" + s + "\u2069" : s; }
 
 /* ------------------------------------------------------------------ themes */
@@ -157,6 +160,8 @@ function findClaude() {
         [home + "/.local/bin/claude", home + "/.claude/local/claude", "/usr/local/bin/claude"]
             .find(p => GLib.file_test(p, GLib.FileTest.IS_EXECUTABLE)) || null;
 }
+
+function isDir(path) { return GLib.file_test(path, GLib.FileTest.IS_DIR); }
 
 /* Run a shell script in the user's terminal (Cinnamon's default terminal setting),
    keeping the window open at the end so its output can be read. */
@@ -400,3 +405,8 @@ function _themeNamesForXgettext() {
     return [_("Midnight"), _("Ocean"), _("Forest"), _("Violet"), _("Rose"), _("Ember"), _("Sunset"),
             _("Nord"), _("Graphite"), _("High contrast"), _("Light"), _("Paper")];
 }
+
+var exports_ = { _, applyThemeClass, bar, brandPieces, capitalize, decSep, expandHome, findClaude, fmt,
+                 fmtDuration, fmtMoney, fmtPct, fmtTime, fmtTokens, fmtWhen, iconButton, isDir, isRtl,
+                 label, LEVEL_COLORS, num, openTerminal, setDirection, setLanguage, SIZE, sizeFor, theme,
+                 THEMES, tip, UUID, WindowControls };

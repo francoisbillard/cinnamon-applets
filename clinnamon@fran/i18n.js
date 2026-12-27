@@ -5,8 +5,13 @@
  */
 
 const GLib = imports.gi.GLib;
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const Files = local("files");
 
-let dict = {}, rtl = false, locale;   // locale: undefined = the system's own formats
+let dict = {}, rtl = false, asked = 0, locale;   // locale: undefined = the system's own formats
 
 function parsePo(text) {
     let out = {}, id = null, str = null, inStr = false, fuzzy = false, skip = false;
@@ -23,24 +28,24 @@ function parsePo(text) {
 }
 
 /* pref: "auto" (the system's language) or the name of a file in po/, or "en". */
-function setLanguage(dir, pref) {
-    dict = {};
-    rtl = false;
-    let auto = !pref || pref === "auto";
-    locale = auto ? undefined : { en: "en-GB", pt: "pt-BR", ar: "ar-u-nu-latn" }[pref] || pref.replace("_", "-");
+async function setLanguage(dir, pref) {
+    let auto = !pref || pref === "auto", mine = ++asked;
+    let found = {}, lang = "en";
     for (let name of auto ? GLib.get_language_names() : [pref]) {
         name = name.split(".")[0].split("@")[0];
-        if (name === "C" || name.split("_")[0] === "en") return;
-        for (let n of [name, name.split("_")[0]]) {
-            let file = dir + "/po/" + n + ".po";
-            if (!GLib.file_test(file, GLib.FileTest.EXISTS)) continue;
-            try {
-                dict = parsePo(new TextDecoder().decode(GLib.file_get_contents(file)[1]));
-                rtl = n === "ar";
-                return;
-            } catch (e) { global.logError("clinnamon@fran: " + n + ".po: " + e); }
+        if (name === "C" || name.split("_")[0] === "en") break;
+        for (let n of new Set([name, name.split("_")[0]])) {
+            let text = await Files.readText(dir + "/po/" + n + ".po").catch(() => null);   // no such translation
+            if (text === null) continue;
+            try { found = parsePo(text); lang = n; break; }
+            catch (e) { global.logError("clinnamon@fran: " + n + ".po: " + e); }
         }
+        if (lang !== "en") break;
     }
+    if (mine !== asked) return;   // another language was chosen meanwhile
+    dict = found;
+    rtl = lang === "ar";
+    locale = auto ? undefined : { en: "en-GB", pt: "pt-BR", ar: "ar-u-nu-latn" }[pref] || pref.replace("_", "-");
 }
 
 function _(s) { return dict[s] || s; }
@@ -52,3 +57,5 @@ function setDirection(actor) {
     actor.set_text_direction(rtl ? TextDirection.RTL : TextDirection.LTR);
 }
 function isRtl() { return rtl; }
+
+var exports_ = { _, getLocale, isRtl, setDirection, setLanguage };

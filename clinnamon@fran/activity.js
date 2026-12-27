@@ -18,7 +18,12 @@ const Cairo = imports.cairo;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 
-const U = require('./util');
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const U = local("util");
+const Files = local("files");
 
 const SETTLE_MS = 200;     // a state change writes the file more than once
 const POLL_SECONDS = 20;   // catches what the folder cannot tell (a killed session)
@@ -238,6 +243,21 @@ class ActivityMonitor {
         });
     }
 
+    /* The processes a session runs in, itself first: they lead to its window. */
+    async _findParents(key, pid) {
+        let pids = [];
+        try {
+            while (pid > 1 && pids.length < 20) {
+                pids.push(pid);
+                // "pid (name) state parent …": the name may itself contain parentheses
+                let stat = await Files.readText("/proc/" + pid + "/stat");
+                pid = parseInt(stat.slice(stat.lastIndexOf(")") + 2).split(" ")[1]);
+            }
+        } catch (e) { }   // it has just ended
+        let s = this._sessions.get(key);
+        if (s) s.parents = pids;
+    }
+
     _update(list) {
         let changed = false, seen = new Set();
         for (let d of list) {
@@ -256,7 +276,8 @@ class ActivityMonitor {
             let name = d.cwd ? GLib.path_get_basename(d.cwd) : d.name || String(d.pid);
             let title = d.name || "";
             if (old && old.state === state && old.name === name && old.title === title) continue;
-            this._sessions.set(key, { name, title, pid: d.pid, state, since: old && old.state === state ? old.since : Date.now() });
+            this._sessions.set(key, { name, title, pid: d.pid, parents: old && old.parents, state, since: old && old.state === state ? old.since : Date.now() });
+            if (!old) this._findParents(key, d.pid);
             if (state || (old && old.state)) changed = true;
         }
         for (let [key, s] of this._sessions) {
@@ -267,3 +288,6 @@ class ActivityMonitor {
         if (changed) this._onChange();
     }
 }
+
+var exports_ = { ActivityMonitor, COLOURS, cssColour, endsWithQuestion, lit, mix, paintPulse, paintSweep,
+                 parseColour, SWEEP_FRAME_MS, textOn };

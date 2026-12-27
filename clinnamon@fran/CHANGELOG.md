@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.2 — Smoother, ready for Cinnamon 6.8
+
+*2026-12-27*
+
+- **Improved**: Files are read and written in the background: opening a long history no longer holds up the desktop.
+- **Improved**: The list of conversations opens at once and fills in; a message waits for its attachments.
+- **Changed**: Prepared for Cinnamon 6.8, which changes the way applets load their files.
+
 ## 1.9.1 — Arabic and starter prompts
 
 *2026-12-27*

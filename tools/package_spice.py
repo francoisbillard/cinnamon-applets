@@ -28,7 +28,7 @@ def readme(text, name, uuid, applet):
     """Le catalogue interdit de faire installer depuis ailleurs, et son site n'affiche que les images à l'adresse complète."""
     raw, page = (CATALOGUE % (kind, uuid.replace("@", "%40")) for kind in ("raw", "blob"))
     text = re.sub(r"(?ms)^(## Installation)\n.*?(?=^## )", lambda m: m[1] + "\n\n" + INSTALL[name].format(name=applet) + "\n", text)
-    text = re.sub(r'(\]\(|src=")(icons/)', lambda m: m[1] + raw + "files/" + uuid + "/" + m[2], text)
+    text = re.sub(r'(\]\(|src=")(icons/|icon\.png)', lambda m: m[1] + raw + "files/" + uuid + "/" + m[2], text)
     text = re.sub(r"(\]\()(screenshot)", lambda m: m[1] + raw + m[2], text)
     text = text.replace("](LICENSE)", "](" + page + "files/" + uuid + "/LICENSE)")
     return re.sub(r"\]\((README[\w.]*\.md)\)", lambda m: "](" + page + m[1] + ")", text)
@@ -59,6 +59,20 @@ def main():
             if code.count(ISSUES[0]) != 1:
                 sys.exit("adresse des signalements introuvable dans " + f)
             open(out, "w", encoding="utf-8").write(code.replace(*ISSUES))
+        elif rel.endswith(".js"):                     # pas de lien vers une autre source que le catalogue
+            code = open(f, encoding="utf-8").read()
+            page = "https://github.com/%s/cinnamon-applets/tree/main/%s" % (AUTHOR, uuid)
+            code = code.replace(page, CATALOGUE.replace("%s/master", "tree/master", 1) % uuid.replace("@", "%40")).replace(*ISSUES)
+            open(out, "w", encoding="utf-8").write(code)
+        elif rel == "metadata.json":
+            meta = json.load(open(f, encoding="utf-8"))
+            if meta.get("website", "").startswith("https://github.com/%s/" % AUTHOR):
+                meta["website"] = "https://cinnamon-spices.linuxmint.com"
+                with open(out, "w", encoding="utf-8") as o:
+                    json.dump(meta, o, indent=4, ensure_ascii=False)
+                    o.write("\n")
+            else:
+                shutil.copyfile(f, out)
         else:
             shutil.copyfile(f, out)
     with open(os.path.join(dest, "info.json"), "w", encoding="utf-8") as f:

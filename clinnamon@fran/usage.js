@@ -6,7 +6,11 @@
 const St = imports.gi.St;
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
-const U = require('./util');
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const U = local("util");
 const { _, fmt, label, num, fmtPct, fmtWhen, fmtDuration, fmtTime, capitalize } = U;
 
 class UsageView {
@@ -207,3 +211,5 @@ class UsageView {
         return box;
     }
 }
+
+var exports_ = { UsageView };

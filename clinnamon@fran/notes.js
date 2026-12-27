@@ -5,6 +5,14 @@
 
 const NOTES = [
     {
+        "version": "1.9.2", "date": "2026-12-27", "title": "Smoother, ready for Cinnamon 6.8",
+        "changes": [
+            ["Improved", "Files are read and written in the background: opening a long history no longer holds up the desktop."],
+            ["Improved", "The list of conversations opens at once and fills in; a message waits for its attachments."],
+            ["Changed", "Prepared for Cinnamon 6.8, which changes the way applets load their files."]
+        ]
+    },
+    {
         "version": "1.9.1", "date": "2026-12-27", "title": "Arabic and starter prompts",
         "changes": [
             ["New", "Arabic, with the whole window laid out from right to left."],
@@ -94,3 +102,5 @@ const NOTES = [
         ]
     }
 ];
+
+var exports_ = { NOTES };

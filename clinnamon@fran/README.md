@@ -114,6 +114,13 @@ cp -r cinnamon-applets/clinnamon@fran ~/.local/share/cinnamon/applets/
 Then right-click the panel, choose **Applets**, select **Clinnamon** and click **+**.
 If it is not in the list, restart Cinnamon: <kbd>Alt</kbd>+<kbd>F2</kbd>, then `r` and <kbd>Enter</kbd>.
 
+The settings window needs a compiled file for each language. For French, from the folder where you ran the first command (needs the `gettext` package):
+
+```bash
+mkdir -p ~/.local/share/locale/fr/LC_MESSAGES
+msgfmt -o ~/.local/share/locale/fr/LC_MESSAGES/clinnamon@fran.mo cinnamon-applets/clinnamon@fran/po/fr.po
+```
+
 To update, pull the repository, copy the folder again and restart Cinnamon. Your settings and prompts are kept. The changes of each version are in the [changelog](CHANGELOG.md), and in the applet: click the version number.
 
 ## Settings
@@ -150,12 +157,7 @@ English, French, German, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), R
 
 English and French are maintained by the author. The others were written with Claude and have not been proofread by native speakers yet: corrections are welcome. To add a language, copy `po/clinnamon@fran.pot` to `po/<language>.po` and translate it.
 
-The settings window always follows the system language, and needs a compiled file after an installation by hand. For French, from the repository:
-
-```bash
-mkdir -p ~/.local/share/locale/fr/LC_MESSAGES
-msgfmt -o ~/.local/share/locale/fr/LC_MESSAGES/clinnamon@fran.mo clinnamon@fran/po/fr.po
-```
+The settings window always follows the system language.
 
 ## Credits and licence
 

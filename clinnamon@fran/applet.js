@@ -30,13 +30,18 @@ const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const Pango = imports.gi.Pango;
 const Soup = imports.gi.Soup;
-const U = require('./util');
-const Usage = require('./usage');
-const Chat = require('./chat');
-const Win = require('./window');
-const Drop = require('./drop');
-const Activity = require('./activity');
-const { NOTES } = require('./notes');
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const U = local("util");
+const Usage = local("usage");
+const Chat = local("chat");
+const Win = local("window");
+const Drop = local("drop");
+const Activity = local("activity");
+const Files = local("files");
+const { NOTES } = local("notes");
 const MessageTray = imports.ui.messageTray;
 const { _, fmt, UUID, label, num, fmtPct, fmtMoney, fmtDuration, fmtWhen, expandHome, capitalize } = U;
 
@@ -74,7 +79,6 @@ class ClinnamonApplet extends Applet.Applet {
         this._windows = [];
         this._dir = metadata.path;
         this.settings.bind("language", "language", () => this._applyLanguage());
-        U.setLanguage(this._dir, this.language);
         this.settings.bind("panel-mode", "panel_mode", () => this._updatePanel());
         this.settings.bind("show-ring", "show_ring", () => this._updatePanel());
         this.settings.bind("show-reset", "show_reset", () => this._updatePanel());
@@ -93,7 +97,6 @@ class ClinnamonApplet extends Applet.Applet {
         this.settings.bind("default-prompt", "default_prompt");
         this.settings.bind("prompts-seeded", "prompts_seeded");
         this.settings.bind("seen-models", "seen_models");
-        this._seedPrompts();
         for (let k of ["chat-tools", "chat-model", "chat-directory"])
             this.settings.bind(k, k.replace(/-/g, "_"), () => {
                 if (this._chat) this._chat.updateContext();
@@ -124,9 +127,16 @@ class ClinnamonApplet extends Applet.Applet {
             if (open) this._renderAlerts();
         });
 
-        this._loadModels();   // before the chats are built: they list the versions
+        this._start().catch(e => global.logError(UUID + ": " + e + "\n" + e.stack));
+    }
+
+    /* The rest needs files: the texts of the language, the list of models (the chats show
+       the versions) and the last figures. Read in the background, a few milliseconds. */
+    async _start() {
+        await Promise.all([U.setLanguage(this._dir, this.language), this._loadModels(), this._loadCache()]);
+        if (this._removed) return;
+        this._seedPrompts();
         this._buildMenu();
-        this._loadCache();
         this._updatePanel();
         this._render();
         this._watchCredentials();
@@ -394,14 +404,9 @@ class ClinnamonApplet extends Applet.Applet {
        Claude Code sets to the name of the session, tells them apart. */
     _sessionWindow(s) {
         let wins = global.get_window_actors().map(a => a.get_meta_window()).filter(w => w && !w.is_skip_taskbar());
-        for (let pid = s.pid, n = 0; pid > 1 && n < 20; n++) {
+        for (let pid of s.parents || [s.pid]) {
             let own = wins.filter(w => w.get_pid() === pid);
             if (own.length) return own.find(w => s.title && (w.get_title() || "").includes(s.title)) || own[0];
-            try {
-                // "pid (name) state parent …": the name may itself contain parentheses
-                let stat = new TextDecoder().decode(GLib.file_get_contents("/proc/" + pid + "/stat")[1]);
-                pid = parseInt(stat.slice(stat.lastIndexOf(")") + 2).split(" ")[1]);
-            } catch (e) { return null; }
         }
         return null;
     }
@@ -556,9 +561,9 @@ class ClinnamonApplet extends Applet.Applet {
                 if (this._credTimer) GLib.source_remove(this._credTimer);
                 this._credTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
                     this._credTimer = 0;
-                    let cred = null;
-                    try { cred = this._readToken(); } catch (e) { }   // being written, or signed out
-                    if (cred && !cred.expired && cred.token !== this._lastToken) this._refresh();
+                    this._readToken().then(cred => {
+                        if (!cred.expired && cred.token !== this._lastToken) this._refresh();
+                    }, () => { });   // being written, or signed out
                     return GLib.SOURCE_REMOVE;
                 });
             });
@@ -576,18 +581,18 @@ class ClinnamonApplet extends Applet.Applet {
         }
     }
 
-    /* Returns { token, expired } or throws a user-facing Error. */
-    _readToken() {
+    /* Resolves to { token, expired } or throws a user-facing Error. */
+    async _readToken() {
         let path = this._credentialsPath();
-        let bytes;
-        try { bytes = GLib.file_get_contents(path)[1]; }
+        let text;
+        try { text = await Files.readText(path); }
         catch (e) {
             let err = new Error(fmt(_("Claude Code credentials not found (%s). Install Claude Code and sign in with “claude”, then /login."), path));
             err.setup = U.findClaude() ? "signin" : "install";
             throw err;
         }
         let o;
-        try { o = JSON.parse(new TextDecoder().decode(bytes)).claudeAiOauth; }
+        try { o = JSON.parse(text).claudeAiOauth; }
         catch (e) { throw new Error(fmt(_("Unreadable credentials file (%s)."), path)); }
         if (!o || !o.accessToken)
             throw Object.assign(new Error(_("No Claude subscription sign-in found. Claude Code may be using an API key: run “claude”, then /login and choose your Claude account.")), { setup: "signin" });
@@ -595,12 +600,15 @@ class ClinnamonApplet extends Applet.Applet {
         return { token: o.accessToken, expired: !!(o.expiresAt && o.expiresAt < Date.now() + 30e3) };
     }
 
-    _refresh(afterRenew) {
+    async _refresh(afterRenew) {
         if (this._removed || this._loading || this._renewing) return;
-        let cred;
-        try { cred = this._readToken(); }
-        catch (e) { this._setSetup(e.setup || null); this._fail(e.message); return; }
-        this._setSetup(null);
+        this._loading = true;
+        let cred, error;
+        try { cred = await this._readToken(); } catch (e) { error = e; }
+        this._loading = false;
+        if (this._removed) return;
+        this._setSetup(error ? error.setup || null : null);
+        if (error) { this._fail(error.message); return; }
 
         if (cred.expired) {
             if (!afterRenew && this._renew()) return;
@@ -659,13 +667,7 @@ class ClinnamonApplet extends Applet.Applet {
         return GLib.build_filenamev([GLib.get_user_cache_dir(), UUID, "usage.json"]);
     }
 
-    _saveCache(bytes) {
-        try {
-            let path = this._cachePath();
-            GLib.mkdir_with_parents(GLib.path_get_dirname(path), 0o700);
-            GLib.file_set_contents(path, bytes.get_data());
-        } catch (e) { }
-    }
+    _saveCache(bytes) { Files.write(this._cachePath(), bytes).catch(() => { }); }
 
     /* Model list for the chat's version menus (GET /v1/models), refreshed once a
        day and kept on disk. Only ids and names: no secrets. */
@@ -673,17 +675,16 @@ class ClinnamonApplet extends Applet.Applet {
         return GLib.build_filenamev([GLib.get_user_cache_dir(), UUID, "models.json"]);
     }
 
-    _loadModels() {
+    async _loadModels() {
         this._models = [];
         this._modelsAt = 0;
         try {
-            let file = Gio.File.new_for_path(this._modelsPath());
-            let info = file.query_info("time::modified", Gio.FileQueryInfoFlags.NONE, null);
-            let [ok, data] = file.load_contents(null);
-            let list = JSON.parse(new TextDecoder().decode(data));
+            let path = this._modelsPath();
+            let info = await Files.info(path, "time::modified");
+            let list = JSON.parse(await Files.readText(path));
             if (Array.isArray(list)) {
                 this._models = list;
-                this._modelsAt = info.get_attribute_uint64("time::modified") * 1000;
+                this._modelsAt = Files.modified(info);
             }
         } catch (e) { }
     }
@@ -707,9 +708,7 @@ class ClinnamonApplet extends Applet.Applet {
                 if (!list.length) return;
                 this._models = list;
                 this._modelsAt = Date.now();
-                let path = this._modelsPath();
-                GLib.mkdir_with_parents(GLib.path_get_dirname(path), 0o700);
-                GLib.file_set_contents(path, JSON.stringify(list));
+                Files.write(this._modelsPath(), new TextEncoder().encode(JSON.stringify(list))).catch(() => { });
                 for (let v of this._chatViews()) v.refreshModels();
             } catch (e) {
                 global.logError(UUID + ": models: " + e.message);
@@ -723,14 +722,12 @@ class ClinnamonApplet extends Applet.Applet {
         return out;
     }
 
-    _loadCache() {
+    async _loadCache() {
         try {
-            let file = Gio.File.new_for_path(this._cachePath());
-            let info = file.query_info("time::modified", Gio.FileQueryInfoFlags.NONE, null);
-            let mtime = info.get_attribute_uint64("time::modified") * 1000;
+            let path = this._cachePath();
+            let mtime = Files.modified(await Files.info(path, "time::modified"));
             if (Date.now() - mtime > 6 * 3600e3) return;
-            let [ok, data] = file.load_contents(null);
-            this._data = JSON.parse(new TextDecoder().decode(data));
+            this._data = JSON.parse(await Files.readText(path));
             this._fetchedAt = new Date(mtime);
         } catch (e) { }
     }
@@ -788,9 +785,7 @@ class ClinnamonApplet extends Applet.Applet {
             this._setupTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
                 if (!this._setup) { this._setupTimer = 0; return GLib.SOURCE_REMOVE; }
                 let kindNow = U.findClaude() ? "signin" : "install";
-                let ok = false;
-                try { this._readToken(); ok = true; } catch (e) { }
-                if (ok) { this._setupTimer = 0; this._refresh(); return GLib.SOURCE_REMOVE; }
+                this._readToken().then(() => { if (this._setup) this._refresh(); }, () => { });
                 if (kindNow !== this._setup && this._setup !== null) { this._setup = kindNow; this._render(); }
                 return GLib.SOURCE_CONTINUE;
             });
@@ -1025,7 +1020,8 @@ class ClinnamonApplet extends Applet.Applet {
 
     /* The language was changed in the settings: build everything again with the new texts.
        Conversations are reopened where they were, so a reply being written must end first. */
-    _applyLanguage() {
+    async _applyLanguage() {
+        if (!this._chat) return;   // still starting
         if (this._langTimer) { GLib.source_remove(this._langTimer); this._langTimer = 0; }
         if (this._chatViews().some(v => v.busy)) {
             this._langTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
@@ -1035,7 +1031,8 @@ class ClinnamonApplet extends Applet.Applet {
             });
             return;
         }
-        U.setLanguage(this._dir, this.language);
+        await U.setLanguage(this._dir, this.language);
+        if (this._removed) return;
         this.menu.close(false);
         let saved = this._chat.snapshot(), intro = !!this._intro;
         this._chat.destroy();
@@ -1174,6 +1171,7 @@ class ClinnamonApplet extends Applet.Applet {
 
     /* settings button "Show the introduction again" */
     showIntro() {
+        if (!this._chat) return;   // still starting
         this._showIntro();
         if (!this.menu.isOpen) this.menu.open();
     }
@@ -1245,6 +1243,7 @@ class ClinnamonApplet extends Applet.Applet {
 
     /* settings buttons of the About page */
     showAbout() {
+        if (!this._chat) return;   // still starting
         if (this._intro) this._closeIntro();
         this._showAbout();
         if (!this.menu.isOpen) this.menu.open();
@@ -1386,6 +1385,7 @@ class ClinnamonApplet extends Applet.Applet {
     }
 
     _setTheme(key) {
+        if (!this._controls) return;   // still starting
         if (!U.THEMES[key]) key = "midnight";
         if (this.theme !== key) this.theme = key;   // saved setting; the bound callback lands here again
         U.applyThemeClass(this._root, key);
@@ -1494,6 +1494,7 @@ class ClinnamonApplet extends Applet.Applet {
     }
 
     on_applet_clicked() {
+        if (!this._chat) return;   // still starting
         if (!this.menu.isOpen) {
             // the popup's own chat has something new: show it
             let own = "chat-" + this._chat.viewId;

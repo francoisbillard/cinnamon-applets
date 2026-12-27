@@ -17,9 +17,14 @@ const Pango = imports.gi.Pango;
 const Meta = imports.gi.Meta;
 const GdkPixbuf = imports.gi.GdkPixbuf;
 
-const U = require('./util');
-const History = require('./history');
-const Activity = require('./activity');
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const U = local("util");
+const History = local("history");
+const Files = local("files");
+const Activity = local("activity");
 const { _, fmt, UUID } = U;
 
 /* Model choices offered by the selector. "" = the default from the settings
@@ -169,21 +174,13 @@ function splitTables(md) {
 /* Pasted images are kept in the cache for the thumbnails: drop those older than 3 days. */
 let _purged = false;
 let _nextViewId = 1;
-function purgeOldPastes() {
+async function purgeOldPastes() {
     if (_purged) return;
     _purged = true;
-    try {
-        let dir = Gio.File.new_for_path(GLib.build_filenamev([GLib.get_user_cache_dir(), UUID]));
-        if (!dir.query_exists(null)) return;
-        let en = dir.enumerate_children("standard::name,time::modified", Gio.FileQueryInfoFlags.NONE, null);
-        let limit = GLib.get_real_time() / 1e6 - 3 * 86400;
-        let info;
-        while ((info = en.next_file(null))) {
-            if (info.get_name().startsWith("paste-") && info.get_attribute_uint64("time::modified") < limit)
-                try { dir.get_child(info.get_name()).delete(null); } catch (e) { }
-        }
-        en.close(null);
-    } catch (e) { }
+    let dir = GLib.build_filenamev([GLib.get_user_cache_dir(), UUID]);
+    let limit = Date.now() - 3 * 86400e3;
+    for (let f of await Files.list(dir, "standard::name,time::modified"))
+        if (f.get_name().startsWith("paste-") && Files.modified(f) < limit) Files.remove(dir + "/" + f.get_name());
 }
 
 function toolSummary(name, input) {
@@ -483,6 +480,8 @@ class ChatView {
 
     updateContext() {
         let s = this._applet;
+        // Claude Code's own settings may have changed: shown as soon as they are read
+        History.loadConfiguredModel(this._cwd()).then(changed => { if (changed && !this._destroyed) this.updateContext(); });
         let mode = { none: _("no tools"), read: _("read-only"), edit: _("can edit files"), all: _("full access") }[s.chat_tools] || s.chat_tools;
         let cwd = this._cwd().replace(GLib.get_home_dir(), "~");
         this._ctxPath.text = cwd === "~" ? _("Home folder") : cwd;
@@ -729,13 +728,10 @@ class ChatView {
 
     /* Claude Code reads the instructions from a file: on the command line they
        would show up in `ps`. Only readable by the user, deleted after the reply. */
-    _writePromptFile(text) {
-        let dir = GLib.build_filenamev([GLib.get_user_cache_dir(), UUID]);
-        GLib.mkdir_with_parents(dir, 0o700);
-        let file = Gio.File.new_for_path(GLib.build_filenamev([dir, "prompt-" + this.viewId + ".txt"]));
-        file.replace_contents(new TextEncoder().encode(text), null, false,
-                              Gio.FileCreateFlags.PRIVATE | Gio.FileCreateFlags.REPLACE_DESTINATION, null);
-        return file;
+    async _writePromptFile(text) {
+        let path = GLib.build_filenamev([GLib.get_user_cache_dir(), UUID, "prompt-" + this.viewId + ".txt"]);
+        await Files.write(path, new TextEncoder().encode(text));
+        return path;
     }
 
     /* width: total window width; height: conversation area height */
@@ -783,6 +779,8 @@ class ChatView {
     }
 
     stop() {
+        this._sending = null;
+        this._sendAfter = false;
         if (this._proc) {
             try { this._proc.force_exit(); } catch (e) { }
         }
@@ -813,12 +811,12 @@ class ChatView {
     _defaultCwd() {
         let d = (this._applet.chat_directory || "").replace(/^file:\/\//, "");
         if (d) d = decodeURIComponent(d);
-        return d && GLib.file_test(d, GLib.FileTest.IS_DIR) ? d : GLib.get_home_dir();
+        return d && U.isDir(d) ? d : GLib.get_home_dir();
     }
 
     _cwd() {
         let o = this._cwdOverride;
-        return o && GLib.file_test(o, GLib.FileTest.IS_DIR) ? o : this._defaultCwd();
+        return o && U.isDir(o) ? o : this._defaultCwd();
     }
 
     get cwd() { return this._cwdOverride; }
@@ -826,19 +824,22 @@ class ChatView {
     /* Work in another folder. Claude Code resumes a conversation only in the folder
        it was started in, so the current one ends and that folder's history opens. */
     setCwd(path) {
-        if (!path || !GLib.file_test(path, GLib.FileTest.IS_DIR)) return;
+        if (!path || !U.isDir(path)) return;
         let changed = path !== this._cwd();
         this._cwdOverride = path === this._defaultCwd() ? null : path;
         if (this._opts.onCwdChanged) this._opts.onCwdChanged(this._cwdOverride);
         this.updateContext();
         if (changed && (this._sessionId || this._proc)) this.reset();
         if (this._histScroll.visible) this._closeHistory();
-        if (History.listSessions(this._cwd(), 1).length) this.toggleHistory();
-        else this._addStatus(fmt(_("Working folder: %s. No conversation there yet: your next message starts one."), path.replace(GLib.get_home_dir(), "~")));
+        History.listSessions(this._cwd(), 1).then(some => {
+            if (this._destroyed || path !== this._cwd() || this._histScroll.visible) return;
+            if (some.length) this.toggleHistory();
+            else this._addStatus(fmt(_("Working folder: %s. No conversation there yet: your next message starts one."), path.replace(GLib.get_home_dir(), "~")));
+        });
     }
 
     /* Folders that have conversations, to switch to one of them. */
-    toggleFolders() {
+    async toggleFolders() {
         if (this._histScroll.visible && this._panel === "folders") { this._closeHistory(); return; }
         if (this._histScroll.visible) this._closeHistory();
         this._panel = "folders";
@@ -869,21 +870,25 @@ class ChatView {
         };
         let def = this._defaultCwd();
         item(short(def), _("Default folder (applet settings)"), def, def);
-        for (let p of History.listProjects(40)) {
+        this._openPanel();
+        this._folderBtn.add_style_pseudo_class("checked");
+        let still = this._panelStays();
+        let projects = await History.listProjects(40);
+        if (!still()) return;
+        for (let p of projects) {
             if (p.cwd === def) continue;
             let n = p.count === 1 ? _("1 conversation") : fmt(_("%s conversations"), p.count);
             item(short(p.cwd), n + " · " + U.fmtWhen(new Date(p.mtime)), p.cwd,
                  p.cwd + "\n" + _("Click to work in this folder and see its conversations"));
         }
-
-        this._openPanel();
-        this._folderBtn.add_style_pseudo_class("checked");
     }
 
-    send() {
+    async send() {
+        if (this.busy) return;
+        if (this._reading) { this._sendAfter = true; return; }   // attachments are on their way
         let prompt = this._entry.get_text().trim();
         let images = this._attachments.slice();
-        if ((!prompt && !images.length) || this._proc) return;
+        if (!prompt && !images.length) return;
         let claude = findClaude();
         if (!claude) {
             this._addError(_("The “claude” command was not found. Install Claude Code to use the chat."));
@@ -907,24 +912,32 @@ class ChatView {
         argv.push(...(TOOL_MODES[s.chat_tools] || TOOL_MODES.read));
         let model = this._model || s.chat_model;
         if (model) argv.push("--model", model);
-        // a resumed conversation may keep its own model: learn only from what was asked
-        this._askedModel = model || (this._sessionId ? undefined : History.configuredModel(this._cwd()));
         if (this._sessionId) argv.push("--resume", this._sessionId);
         let sys = this._activePrompt(), sysFile = null;
         this._setPrompt(sys ? sys.id : "");   // a later change of default leaves this conversation alone
+        let cwd = this._cwd(), asked = this._sending = {};   // stop() clears it
+        await History.loadConfiguredModel(cwd);
+        // a resumed conversation may keep its own model: learn only from what was asked
+        this._askedModel = model || (this._sessionId ? undefined : History.configuredModel(cwd));
         if (sys) {
-            try { sysFile = this._writePromptFile(sys.text); }
-            catch (e) { this._addError(fmt(_("Could not prepare the system prompt: %s"), e.message)); return; }
+            try { sysFile = await this._writePromptFile(sys.text); }
+            catch (e) {
+                this._sending = null;
+                if (!this._destroyed) this._addError(fmt(_("Could not prepare the system prompt: %s"), e.message));
+                return;
+            }
             // without "snapshot off", Claude Code keeps the system prompt of the first
             // message for the whole conversation and ignores a change
-            argv.push("--append-system-prompt-file", sysFile.get_path(), "--system-prompt-snapshot", "off");
+            argv.push("--append-system-prompt-file", sysFile, "--system-prompt-snapshot", "off");
         }
-        let dropSysFile = () => { if (sysFile) try { sysFile.delete(null); } catch (e) { } };
+        let dropSysFile = () => { if (sysFile) Files.remove(sysFile); };
+        if (this._sending !== asked) { dropSysFile(); return; }   // stopped meanwhile
+        this._sending = null;
 
         let launcher = new Gio.SubprocessLauncher({
             flags: Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
         });
-        launcher.set_cwd(this._cwd());
+        launcher.set_cwd(cwd);
         let proc;
         try { proc = launcher.spawnv(argv); }
         catch (e) { dropSysFile(); this._addError(fmt(_("Could not start Claude Code: %s"), e.message)); return; }
@@ -986,7 +999,7 @@ class ChatView {
 
     /* ------------------------------------------------------------ history */
 
-    toggleHistory() {
+    async toggleHistory() {
         if (this._histScroll.visible && this._panel === "history") { this._closeHistory(); return; }
         if (this._histScroll.visible) this._closeHistory();
         this._panel = "history";
@@ -995,7 +1008,11 @@ class ChatView {
                         _("Back to the chat"), _("Close the history and return to the conversation"), () => this._closeHistory());
 
         let cwd = this._cwd();
-        let sessions = History.listSessions(cwd, 60);
+        this._openPanel();
+        this._histBtn.add_style_pseudo_class("checked");
+        let still = this._panelStays();
+        let sessions = await History.listSessions(cwd, 60);
+        if (!still()) return;
         if (!sessions.length) {
             let l = new St.Label({ style_class: "cu-muted", text: fmt(_("No conversation yet in %s."), cwd.replace(GLib.get_home_dir(), "~")) });
             l.clutter_text.line_wrap = true;
@@ -1027,8 +1044,12 @@ class ChatView {
             row.add_child(this._deleteButton(s, row));
             this._histList.add_child(row);
         }
-        this._openPanel();
-        this._histBtn.add_style_pseudo_class("checked");
+    }
+
+    /* For a list read in the background: a function that tells whether its panel is still open. */
+    _panelStays() {
+        let mine = this._panelId = (this._panelId || 0) + 1;
+        return () => !this._destroyed && this._panelId === mine;
     }
 
     /* Trash icon; a first click arms it ("Delete?"), a second one runs onDelete. */
@@ -1060,10 +1081,13 @@ class ChatView {
 
     /* The files go to the trash, so a mistake can still be undone. */
     _deleteButton(s, row) {
-        return this._armedDelete(_("Delete this conversation (click twice; it goes to the trash)"), () => {
-            try { History.deleteSession(s.path); }
-            catch (e) { this._addError(fmt(_("Could not delete this conversation: %s"), e.message)); return; }
-            row.destroy();
+        return this._armedDelete(_("Delete this conversation (click twice; it goes to the trash)"), async () => {
+            let shown = true;
+            row.connect("destroy", () => { shown = false; });
+            try { await History.deleteSession(s.path); }
+            catch (e) { if (!this._destroyed) this._addError(fmt(_("Could not delete this conversation: %s"), e.message)); return; }
+            if (this._destroyed) return;
+            if (shown) row.destroy();
             if (s.id === this._sessionId) {
                 // the conversation on screen is gone: start afresh
                 this._sessionId = null;
@@ -1082,13 +1106,14 @@ class ChatView {
         this._histScroll.visible = false;
         this._scroll.visible = true;
         this._panel = null;
+        this._panelId = (this._panelId || 0) + 1;
         this._histScroll.remove_style_class_name("cu-prompt-panel");
         this._histBtn.remove_style_pseudo_class("checked");
         this._folderBtn.remove_style_pseudo_class("checked");
         this._clearPanel();
     }
 
-    get busy() { return !!this._proc; }
+    get busy() { return !!(this._proc || this._sending); }
 
     /* What it takes to show the same conversation in a new view (see restore). */
     snapshot() {
@@ -1106,7 +1131,7 @@ class ChatView {
         this._entry.set_text(s.draft);
         if (!s.id) return;
         let path = GLib.build_filenamev([History.projectDir(s.cwd), s.id + ".jsonl"]);
-        if (GLib.file_test(path, GLib.FileTest.EXISTS)) this._openSession({ id: s.id, path });
+        Files.exists(path).then(there => { if (there && !this._destroyed) this._openSession({ id: s.id, path }); });
     }
 
     _openSession(s) {
@@ -1121,10 +1146,11 @@ class ChatView {
         this._welcome = null;
         this._bubble = null;
         let loading = this._addStatus(_("Loading the conversation…"));
-        History.loadSession(s.path, (msgs, err) => {
-            if (!this._list) return;   // view destroyed meanwhile
+        let mine = this._openingId = (this._openingId || 0) + 1;
+        let still = () => !this._destroyed && this._openingId === mine;   // not closed, no other conversation asked for
+        History.loadSession(s.path).then(msgs => {
+            if (!still()) return;
             loading.destroy();
-            if (err) { this._addError(fmt(_("Could not read this conversation: %s"), err.message)); return; }
             // the last PAGE messages; earlier ones come PAGE at a time, when
             // scrolling to the top or with the button there
             this._older = msgs;
@@ -1138,6 +1164,10 @@ class ChatView {
             this._addStatus(_("Conversation resumed: your next message continues it."));
             this._scrollToEnd();
             this.focus();
+        }).catch(e => {
+            if (!still()) return;
+            this._clearList();
+            this._addError(fmt(_("Could not read this conversation: %s"), e.message));
         });
     }
 
@@ -1215,13 +1245,14 @@ class ChatView {
         if (this._attachments.length >= 10) return;
         let out = Gio.MemoryOutputStream.new_resizable();
         let sel = global.display.get_selection();
-        sel.transfer_async(Meta.SelectionType.SELECTION_CLIPBOARD, mime, -1, out, null, (o, res) => {
+        sel.transfer_async(Meta.SelectionType.SELECTION_CLIPBOARD, mime, -1, out, null, async (o, res) => {
             try {
                 sel.transfer_finish(res);
                 out.close(null);
-                let im = this._prepareImage(out.steal_as_bytes(), mime, null);
-                if (im) this._addAttachment(im);
+                let im = await this._attaching(this._prepareImage(out.steal_as_bytes(), mime, null));
+                if (im && !this._destroyed) this._addAttachment(im);
             } catch (e) {
+                if (this._destroyed) return;
                 global.logError(UUID + ": paste image: " + e);
                 this._addError(_("Could not read the image from the clipboard."));
             }
@@ -1230,7 +1261,7 @@ class ChatView {
 
     /* Keep the image within what the API accepts, at a sensible size:
        long edge at most 1568 px (larger images are scaled down by the API anyway). */
-    _prepareImage(bytes, mime, name) {
+    async _prepareImage(bytes, mime, name) {
         let loader = new GdkPixbuf.PixbufLoader();
         loader.write_bytes(bytes);
         loader.close();
@@ -1254,11 +1285,9 @@ class ChatView {
             bytes = new GLib.Bytes(buf);
         }
         // a file on disk for the thumbnails (St draws background images from files)
-        let dir = GLib.build_filenamev([GLib.get_user_cache_dir(), UUID]);
-        GLib.mkdir_with_parents(dir, 0o700);
         let ext = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" }[mime];
-        let path = GLib.build_filenamev([dir, "paste-" + GLib.get_real_time() + "." + ext]);
-        GLib.file_set_contents(path, bytes.get_data());
+        let path = GLib.build_filenamev([GLib.get_user_cache_dir(), UUID, "paste-" + GLib.get_real_time() + "." + ext]);
+        await Files.write(path, bytes);
         return { kind: "image", bytes, mime, w, h, path, cache: true, name };
     }
 
@@ -1319,20 +1348,41 @@ class ChatView {
     }
 
     /* Files dropped on the chat or picked in the dialog. */
-    addFiles(uris) {
+    async addFiles(uris) {
         if (this._histScroll.visible) this._closeHistory();   // attachments belong to the message
-        for (let uri of uris) {
-            try { this._attachFile(Gio.File.new_for_uri(uri)); }
-            catch (e) { this._addError(fmt(_("Could not attach %s: %s"), uri, e.message)); }
-        }
         this.focus();
+        await this._attaching((async () => {
+            for (let uri of uris) {   // one after the other: they stay in order
+                try {
+                    let att = await this._readAttachment(Gio.File.new_for_uri(uri));
+                    if (this._destroyed) return;
+                    this._addAttachment(att);
+                } catch (e) {
+                    if (this._destroyed) return;
+                    this._addError(fmt(_("Could not attach %s: %s"), uri, e.message));
+                }
+            }
+        })());
     }
 
-    _attachFile(file) {
+    /* While attachments are being read, sending waits for them. */
+    async _attaching(work) {
+        this._reading = (this._reading || 0) + 1;
+        try { return await work; }
+        finally {
+            this._reading--;
+            if (!this._reading && this._sendAfter) {
+                this._sendAfter = false;
+                // once the caller has added what was read
+                GLib.idle_add(GLib.PRIORITY_DEFAULT, () => { if (!this._destroyed) this.send(); return GLib.SOURCE_REMOVE; });
+            }
+        }
+    }
+
+    async _readAttachment(file) {
         let path = file.get_path();
         if (!path) throw new Error(_("not a local file"));
-        let info = file.query_info("standard::content-type,standard::size,standard::type,standard::display-name,standard::icon",
-                                   Gio.FileQueryInfoFlags.NONE, null);
+        let info = await Files.info(file, "standard::content-type,standard::size,standard::type,standard::display-name,standard::icon");
         let name = info.get_display_name(), size = info.get_size();
         let ct = info.get_content_type() || "";
         let mime = Gio.content_type_get_mime_type(ct) || "";
@@ -1340,27 +1390,20 @@ class ChatView {
         const MB = 1024 * 1024;
         if (info.get_file_type() === Gio.FileType.REGULAR) {
             if (/^image\/(png|jpeg|gif|webp|bmp|tiff)$/.test(mime) && size <= 40 * MB) {
-                let [ok, data] = file.load_contents(null);
-                let im = this._prepareImage(new GLib.Bytes(data), mime, name);
-                if (im) { this._addAttachment(im); return; }
+                let im = await this._prepareImage(new GLib.Bytes(await Files.read(file)), mime, name);
+                if (im) return im;
             }
-            if (mime === "application/pdf" && size <= 20 * MB) {
-                let [ok, data] = file.load_contents(null);
-                this._addAttachment(Object.assign(base, { kind: "pdf", mime, bytes: new GLib.Bytes(data) }));
-                return;
-            }
+            if (mime === "application/pdf" && size <= 20 * MB)
+                return Object.assign(base, { kind: "pdf", mime, bytes: new GLib.Bytes(await Files.read(file)) });
             if ((Gio.content_type_is_a(ct, "text/plain") || /json|xml|javascript|x-sh|x-python|yaml|toml|sql|csv/.test(mime)) && size <= 400 * 1024) {
-                let [ok, data] = file.load_contents(null);
+                let data = await Files.read(file);
                 let text = null;
                 try { text = new TextDecoder("utf-8", { fatal: true }).decode(data); } catch (e) { }
-                if (text !== null && !text.includes("\0")) {
-                    this._addAttachment(Object.assign(base, { kind: "text", mime: "text/plain", text }));
-                    return;
-                }
+                if (text !== null && !text.includes("\0")) return Object.assign(base, { kind: "text", mime: "text/plain", text });
             }
         }
         // anything else (folders, office files, archives, big files): pass the path
-        this._addAttachment(Object.assign(base, { kind: "path" }));
+        return Object.assign(base, { kind: "path" });
     }
 
     _contentBlock(att) {
@@ -1387,7 +1430,7 @@ class ChatView {
 
     _removeFile(im) {
         if (!im.cache) return;   // only our own copies of pasted images, never the user's files
-        try { Gio.File.new_for_path(im.path).delete(null); } catch (e) { }
+        Files.remove(im.path);
     }
 
     _readLines(proc) {
@@ -1920,3 +1963,5 @@ class ChatView {
         });
     }
 }
+
+var exports_ = { ChatView };

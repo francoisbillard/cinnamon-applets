@@ -22,10 +22,14 @@ const CURSORS = {
     n: "RESIZE_TOP", s: "RESIZE_BOTTOM", e: "RESIZE_RIGHT", w: "RESIZE_LEFT",
     ne: "RESIZE_TOP_RIGHT", nw: "RESIZE_TOP_LEFT", se: "RESIZE_BOTTOM_RIGHT", sw: "RESIZE_BOTTOM_LEFT",
 };
-const U = require('./util');
+// The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
+const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
+const U = local("util");
 const { _, label } = U;
-const Usage = require('./usage');
-const Chat = require('./chat');
+const Usage = local("usage");
+const Chat = local("chat");
 
 let _nextId = 1;
 
@@ -404,3 +408,5 @@ class FloatingWindow {
         this.actor.destroy();
     }
 }
+
+var exports_ = { FloatingWindow };
