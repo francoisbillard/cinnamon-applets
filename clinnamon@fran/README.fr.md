@@ -20,6 +20,10 @@ Le panneau affiche deux anneaux et deux pourcentages : votre session de 5 heures
 
 Cela concerne les chats de l'applet **et toutes les sessions Claude Code de l'ordinateur**, terminaux et éditeurs compris. Lancez une tâche, faites autre chose, et revenez quand la couleur change.
 
+**Passez la souris sur l'applet** pour avoir le détail sans rien ouvrir : vos limites, le temps avant leur réinitialisation, et ce que fait chaque session.
+
+![L'infobulle au-dessus du panneau : limites de session, de semaine et de Fable avec leur réinitialisation, puis trois sessions avec leur état](screenshot-tooltip.fr.png)
+
 Vous préférez les notifications ? Choisissez les couleurs, les notifications système, les deux ou rien, ainsi que vos propres couleurs, dans *Réglages → Activité*.
 
 ## Fonctions

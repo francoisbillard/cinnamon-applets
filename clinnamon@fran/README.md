@@ -20,6 +20,10 @@ The panel shows two rings and two percentages: your 5-hour session (outer ring) 
 
 This covers the applet's chats **and every Claude Code session on the computer**, terminals and editors included. Start a task, do something else, and look up when the colour changes.
 
+**Hover over the applet** for the details, without opening anything: your limits, the time left before they reset, and what each session is doing.
+
+![The tooltip above the panel: session, weekly and Fable limits with their reset times, then three sessions with their state](screenshot-tooltip.png)
+
 Prefer notifications? Choose colours, system notifications, both or nothing, and pick your own colours, in *Settings → Activity*.
 
 ## Features
