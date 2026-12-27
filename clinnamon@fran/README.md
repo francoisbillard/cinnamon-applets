@@ -63,7 +63,7 @@ Then make your own: a proofreader, a code reviewer, a tutor for your children, t
 
 Take a conversation, or your usage, out of the panel and leave it on the desktop. Open as many windows as you like.
 
-![Three detached windows: the usage in grey, a translator chat in blue, a coding chat in purple](screenshot-windows.png)
+![Three detached windows: the usage in blue, a translator chat in grey, a coding chat in purple](screenshot-windows.png)
 
 - **Each window is independent**: its own conversation, model, system prompt, working folder and colour theme.
 - **Always at hand**: they stay above your other windows, and can be moved and resized.

@@ -63,7 +63,7 @@ Créez ensuite les vôtres : un relecteur, un réviseur de code, un professeur p
 
 Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le bureau. Ouvrez autant de fenêtres que vous voulez.
 
-![Trois fenêtres détachées : l'utilisation en gris, un chat traducteur en bleu, un chat de programmation en violet](screenshot-windows.fr.png)
+![Trois fenêtres détachées : l'utilisation en bleu, un chat traducteur en gris, un chat de programmation en violet](screenshot-windows.fr.png)
 
 - **Chaque fenêtre est indépendante** : sa conversation, son modèle, son prompt système, son dossier de travail et son thème.
 - **Toujours sous la main** : elles restent au-dessus des autres fenêtres, se déplacent et se redimensionnent.
