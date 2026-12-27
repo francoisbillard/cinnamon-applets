@@ -15,9 +15,14 @@ const I18n = require('./i18n');
 const _ = I18n._;
 const setLanguage = I18n.setLanguage;
 const getLocale = I18n.getLocale;
+const setDirection = I18n.setDirection;
+const isRtl = I18n.isRtl;
 
 /* "%s of %s"; a translation that needs another order writes %2$s … %1$s */
-function fmt(s, ...args) { let i = 0; return s.replace(/%(?:(\d)\$)?s/g, (m, n) => String(args[n ? n - 1 : i++])); }
+function fmt(s, ...args) { let i = 0; return s.replace(/%(?:(\d)\$)?s/g, (m, n) => isolate(String(args[n ? n - 1 : i++]))); }
+
+/* In a right-to-left sentence, keeps a value such as "42 k" or "~/folder" in one piece. */
+function isolate(s) { return isRtl() ? "\u2068" + s + "\u2069" : s; }
 
 /* ------------------------------------------------------------------ themes */
 
@@ -180,7 +185,10 @@ function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; 
 /* ------------------------------------------------------------------ widgets */
 
 function label(text, cls) {
-    return new St.Label({ text: text || "", style_class: cls || "" });
+    let l = new St.Label({ text: text || "", style_class: cls || "" });
+    // a single line is drawn from the left of its box: make the box hug it, on the right
+    if (isRtl()) l.x_align = Clutter.ActorAlign.START;
+    return l;
 }
 
 /* Cinnamon tooltip on any actor (St has none of its own). Calling it again
@@ -209,6 +217,7 @@ function bar(pct, pace, width, height, rgb, themeKey, levelColor) {
     area.connect("repaint", a => {
         let th = theme(themeKey);
         let cr = a.get_context();
+        if (isRtl()) { cr.translate(a.get_surface_size()[0], 0); cr.scale(-1, 1); }   // fills from the right
         let [w, h] = a.get_surface_size();
         let y = 2, bh = h - 4, r = bh / 2;
         let rrect = (x, ww) => {

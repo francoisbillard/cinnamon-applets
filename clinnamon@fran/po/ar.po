@@ -1,0 +1,1379 @@
+# Arabic translation of Clinnamon. Written with Claude, not yet proofread by a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: clinnamon@fran\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 11:24+0100\n"
+"PO-Revision-Date: 2026-12-27 12:00+0100\n"
+"Last-Translator: Clinnamon author\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:282
+msgid "Claude is waiting for your answer"
+msgstr "Claude ينتظر إجابتك"
+
+#: applet.js:282
+msgid "Claude could not answer"
+msgstr "تعذّر على Claude الرد"
+
+#: applet.js:282
+msgid "Claude has finished"
+msgstr "انتهى Claude"
+
+#: applet.js:288
+msgid "Go there"
+msgstr "الانتقال إليها"
+
+#: applet.js:351 applet.js:414
+msgid "waiting for your answer"
+msgstr "بانتظار إجابتك"
+
+#: applet.js:351 applet.js:414
+msgid "failed"
+msgstr "فشلت"
+
+#: applet.js:351 applet.js:414
+msgid "finished"
+msgstr "انتهت"
+
+#: applet.js:351 applet.js:414
+msgid "working"
+msgstr "قيد العمل"
+
+#: applet.js:363
+msgid "Claude Code session in a terminal"
+msgstr "جلسة Claude Code في طرفية"
+
+#: applet.js:363
+#, javascript-format
+msgid ""
+"Bring its window to the front. If the window has tabs, it is the one named "
+"“%s”."
+msgstr ""
+"إظهار نافذتها في المقدمة. إذا كانت النافذة تحتوي على ألسنة، فهي اللسان "
+"المسمّى «%s»."
+
+#: applet.js:384
+msgid ""
+"Its window was not found: it may run in tmux, over SSH or in a closed "
+"terminal."
+msgstr "لم يُعثر على نافذتها: ربما تعمل داخل tmux أو عبر SSH أو في طرفية مغلقة."
+
+#: applet.js:427
+#, javascript-format
+msgid "and %s more"
+msgstr "و%s غيرها"
+
+#: applet.js:503 applet.js:517 window.js:165
+msgid "Clinnamon"
+msgstr "Clinnamon"
+
+#: applet.js:503
+msgid "loading…"
+msgstr "جارٍ التحميل…"
+
+#: applet.js:512
+#, javascript-format
+msgid "resets in %s"
+msgstr "يتجدد خلال %s"
+
+#: applet.js:515 usage.js:150
+msgid "Extra usage"
+msgstr "استخدام إضافي"
+
+#: applet.js:522 usage.js:161
+msgid "No usage limits reported for this account."
+msgstr "لا توجد حدود استخدام مُبلَّغ عنها لهذا الحساب."
+
+#: applet.js:585
+#, javascript-format
+msgid ""
+"Claude Code credentials not found (%s). Install Claude Code and sign in with "
+"“claude”, then /login."
+msgstr ""
+"لم يُعثر على بيانات اعتماد Claude Code ‏(%s). ثبّت Claude Code وسجّل الدخول "
+"بالأمر «claude» ثم ‎/login."
+
+#: applet.js:591
+#, javascript-format
+msgid "Unreadable credentials file (%s)."
+msgstr "تعذّرت قراءة ملف بيانات الاعتماد (%s)."
+
+#: applet.js:593
+msgid ""
+"No Claude subscription sign-in found. Claude Code may be using an API key: "
+"run “claude”, then /login and choose your Claude account."
+msgstr ""
+"لم يُعثر على تسجيل دخول باشتراك Claude. ربما يستخدم Claude Code مفتاح API: "
+"شغّل «claude» ثم ‎/login واختر حسابك على Claude."
+
+#: applet.js:607
+msgid ""
+"Your Claude Code sign-in has expired. Run “claude” once to renew it — the "
+"applet will pick it up automatically."
+msgstr ""
+"انتهت صلاحية تسجيل الدخول إلى Claude Code. شغّل «claude» مرة واحدة لتجديده، "
+"وسيتعرّف عليه البريمج تلقائيًا."
+
+#: applet.js:630
+msgid "Claude rejected the sign-in token. Run “claude” once to renew it."
+msgstr "رفض Claude رمز تسجيل الدخول. شغّل «claude» مرة واحدة لتجديده."
+
+#: applet.js:632
+msgid "This account has no access to plan usage data (HTTP 403)."
+msgstr ""
+"لا يملك هذا الحساب صلاحية الوصول إلى بيانات استخدام الاشتراك (HTTP 403)."
+
+#: applet.js:636
+msgid "Rate limited by the server — will retry on the next cycle."
+msgstr "الخادم يحدّ من عدد الطلبات، ستُعاد المحاولة في الدورة التالية."
+
+#: applet.js:638
+#, javascript-format
+msgid "Server error (HTTP %s)."
+msgstr "خطأ في الخادم (HTTP %s)."
+
+#: applet.js:650
+msgid "Network error — check your connection."
+msgstr "خطأ في الشبكة، تحقّق من الاتصال."
+
+#: applet.js:803
+msgid ""
+"Sign in to Claude Code with your Claude account: follow the prompts in your "
+"browser."
+msgstr ""
+"سجّل الدخول إلى Claude Code بحسابك على Claude: اتبع التعليمات في المتصفح."
+
+#: applet.js:844 applet.js:883
+msgid "Current session"
+msgstr "الجلسة الحالية"
+
+#: applet.js:844 applet.js:883
+msgid "Rolling 5-hour window"
+msgstr "نافذة متحركة مدتها 5 ساعات"
+
+#: applet.js:845 applet.js:884
+msgid "Weekly"
+msgstr "أسبوعي"
+
+#: applet.js:845 applet.js:884
+msgid "All models"
+msgstr "كل النماذج"
+
+#: applet.js:846 applet.js:885 applet.js:886 applet.js:887
+#, javascript-format
+msgid "Weekly — %s"
+msgstr "أسبوعي — %s"
+
+#: applet.js:846
+msgid "model"
+msgstr "النموذج"
+
+#: applet.js:846 applet.js:885 applet.js:886
+#, javascript-format
+msgid "Separate limit for %s"
+msgstr "حد منفصل لـ %s"
+
+#: applet.js:887
+msgid "connected apps"
+msgstr "التطبيقات المتصلة"
+
+#: applet.js:907
+msgid "enabled"
+msgstr "مفعّل"
+
+#: applet.js:934
+#, javascript-format
+msgid "%s: %s used"
+msgstr "%s: استُخدم %s"
+
+#: applet.js:935
+#, javascript-format
+msgid "resets %s (in %s)"
+msgstr "يتجدد %s (خلال %s)"
+
+#: applet.js:936
+msgid "Claude: limit almost reached"
+msgstr "Claude: أوشك الحد على النفاد"
+
+#: applet.js:936
+msgid "Claude: high usage"
+msgstr "Claude: استخدام مرتفع"
+
+#: applet.js:955
+msgid "About Clinnamon"
+msgstr "حول Clinnamon"
+
+#: applet.js:974 window.js:60
+msgid ""
+"Update the usage percentages now (otherwise automatic every few minutes)"
+msgstr "تحديث نسب الاستخدام الآن (وإلا فتُحدَّث تلقائيًا كل بضع دقائق)"
+
+#: applet.js:976
+msgid "Open the usage page on claude.ai"
+msgstr "فتح صفحة الاستخدام على claude.ai"
+
+#: applet.js:979
+msgid "Detach into a floating window (the conversation moves into it)"
+msgstr "الفصل في نافذة عائمة (تنتقل المحادثة إليها)"
+
+#: applet.js:980
+msgid "Applet settings"
+msgstr "إعدادات البريمج"
+
+#: applet.js:989
+msgid "Usage"
+msgstr "الاستخدام"
+
+#: applet.js:989 chat.js:934 chat.js:970
+msgid "Chat"
+msgstr "الدردشة"
+
+#: applet.js:991
+msgid "Your plan's limits: session, week, breakdown"
+msgstr "حدود اشتراكك: الجلسة والأسبوع والتفاصيل"
+
+#: applet.js:991
+msgid "Chat with Claude Code on your plan"
+msgstr "الدردشة مع Claude Code ضمن اشتراكك"
+
+#: applet.js:1085 chat.js:847
+msgid "Choose the working folder"
+msgstr "اختيار مجلد العمل"
+
+#: applet.js:1085
+msgid "Attach files"
+msgstr "إرفاق ملفات"
+
+#: applet.js:1102
+msgid "Short answer"
+msgstr "إجابة قصيرة"
+
+#: applet.js:1103
+msgid ""
+"Answer yes or no when the question allows it, otherwise in one sentence. No "
+"introduction and no explanation unless I ask for one."
+msgstr ""
+"أجب بنعم أو لا عندما يسمح السؤال بذلك، وإلا ففي جملة واحدة. بلا مقدمة ولا "
+"شرح ما لم أطلب ذلك."
+
+#: applet.js:1105
+msgid "Translator"
+msgstr "مترجم"
+
+#: applet.js:1106
+msgid ""
+"Translate everything I send into English, or into French if it is already in "
+"English. Give only the translation."
+msgstr ""
+"ترجم كل ما أرسله إلى العربية، أو إلى الإنجليزية إذا كان بالعربية أصلًا. قدّم "
+"الترجمة فقط."
+
+#: applet.js:1107
+msgid "Expert"
+msgstr "خبير"
+
+#: applet.js:1108
+msgid ""
+"Answer as an expert: be precise and complete, and give the reliability of "
+"your answer as a percentage. Consider the alternatives and point out the "
+"blind spots: what my question, or your answer, may be missing."
+msgstr ""
+"أجب بصفتك خبيرًا: كن دقيقًا وشاملًا، واذكر درجة موثوقية إجابتك كنسبة مئوية. "
+"ادرس البدائل ونبّه إلى النقاط العمياء: ما قد يغفل عنه سؤالي أو إجابتك."
+
+#: applet.js:1185 usage.js:44
+msgid "Welcome to Clinnamon"
+msgstr "مرحبًا بك في Clinnamon"
+
+#: applet.js:1186
+msgid "Your Claude plan, right in the Cinnamon panel."
+msgstr "اشتراكك في Claude، مباشرة في شريط Cinnamon."
+
+#: applet.js:1192
+msgid "Usage at a glance"
+msgstr "الاستخدام في لمحة"
+
+#: applet.js:1193
+msgid ""
+"The ring and the percentages in the panel show how much of your 5-hour "
+"session and of your weekly limit you have used. Click them, in the panel, to "
+"open this window: the Usage tab gives the details (limits per model, reset "
+"times, what uses your plan)."
+msgstr ""
+"تُظهر الحلقة والنسب المئوية في الشريط مقدار ما استخدمته من جلسة الساعات الخمس "
+"ومن الحد الأسبوعي. انقر عليها في الشريط لفتح هذه النافذة: يعرض لسان "
+"«الاستخدام» التفاصيل (الحدود لكل نموذج، وأوقات التجدد، وما يستهلك اشتراكك)."
+
+#: applet.js:1194 chat.js:1862
+msgid "Chat with Claude Code"
+msgstr "الدردشة مع Claude Code"
+
+#: applet.js:1195
+msgid ""
+"Ask questions, paste images, drop files, and resume past conversations "
+"folder by folder. Replies count against your plan, like Claude Code in a "
+"terminal."
+msgstr ""
+"اطرح الأسئلة، وألصق الصور، وأفلت الملفات، واستأنف المحادثات السابقة مجلدًا "
+"بمجلد. تُحتسب الردود من اشتراكك، مثل Claude Code في الطرفية."
+
+#: applet.js:1196
+msgid "Floating windows"
+msgstr "نوافذ عائمة"
+
+#: applet.js:1197
+msgid ""
+"Detach the usage or a conversation into windows on the desktop, as many as "
+"you like, each with its own theme."
+msgstr ""
+"افصل الاستخدام أو أي محادثة في نوافذ على سطح المكتب، بأي عدد تريد، ولكل منها "
+"سمتها الخاصة."
+
+#: applet.js:1198
+msgid "No password, no key"
+msgstr "بلا كلمة مرور ولا مفتاح"
+
+#: applet.js:1199
+msgid ""
+"It reuses the Claude Code sign-in already on this computer and only talks to "
+"Anthropic. An independent project, not made by Anthropic."
+msgstr ""
+"يستعمل تسجيل دخول Claude Code الموجود على هذا الحاسوب ولا يتصل إلا بـ "
+"Anthropic. مشروع مستقل ليس من إنتاج Anthropic."
+
+#: applet.js:1215
+msgid ""
+"You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
+"The next screen helps you set it up."
+msgstr ""
+"يلزم Claude Code مع تسجيل الدخول باشتراك Pro أو Max أو Team أو Enterprise. "
+"تساعدك الشاشة التالية على إعداده."
+
+#: applet.js:1216
+msgid "Claude Code is set up: you are ready to go."
+msgstr "تم إعداد Claude Code: كل شيء جاهز."
+
+#: applet.js:1221
+msgid "Get started"
+msgstr "البدء"
+
+#: applet.js:1222
+msgid "Close this presentation (it can be shown again from the settings)"
+msgstr "إغلاق هذا العرض (يمكن إظهاره مجددًا من الإعدادات)"
+
+#: applet.js:1225
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: applet.js:1226
+msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
+msgstr ""
+"عرض الشريط، والتنبيهات، والسمة، وما يُسمح لـ Claude Code بفعله في الدردشة"
+
+#: applet.js:1297 applet.js:1337
+msgid "Close"
+msgstr "إغلاق"
+
+#: applet.js:1312
+#, javascript-format
+msgid "Version %s"
+msgstr "الإصدار %s"
+
+#: applet.js:1313
+#, javascript-format
+msgid "Created by %s"
+msgstr "من إنشاء %s"
+
+#: applet.js:1317
+msgid ""
+"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
+"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
+"its local sign-in."
+msgstr ""
+"استخدام اشتراكك في Claude في لمحة (جلسة 5 ساعات، والحدود الأسبوعية ولكل "
+"نموذج) ودردشة مع Claude Code، مباشرة في الشريط. مخصّص لـ Claude Code: يستعمل "
+"تسجيل دخوله المحلي."
+
+#: applet.js:1318
+msgid ""
+"Made with Claude: developed with its help, designed and tested by the author."
+msgstr "صُنع مع Claude: طُوّر بمساعدته، وصمّمه المؤلف واختبره."
+
+#: applet.js:1319
+msgid "Free software under the MIT licence."
+msgstr "برنامج حر برخصة MIT."
+
+#: applet.js:1320
+msgid ""
+"An independent project, not affiliated with or endorsed by Anthropic. "
+"“Claude” and “Claude Code” are Anthropic's trademarks."
+msgstr ""
+"مشروع مستقل، غير تابع لـ Anthropic ولا معتمد منها. «Claude» و«Claude Code» "
+"علامتان تجاريتان لـ Anthropic."
+
+#: applet.js:1333
+msgid "Source code and help"
+msgstr "الشيفرة المصدرية والمساعدة"
+
+#: applet.js:1333
+msgid "Opens the project's page on GitHub"
+msgstr "يفتح صفحة المشروع على GitHub"
+
+#: applet.js:1334
+msgid "Report a problem"
+msgstr "الإبلاغ عن مشكلة"
+
+#: applet.js:1334
+msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
+msgstr "يفتح قائمة البلاغات على GitHub. البريمج نفسه لا يرسل شيئًا."
+
+#: applet.js:1339
+msgid "Presentation"
+msgstr "العرض التعريفي"
+
+#: applet.js:1339
+msgid "Show the introduction again"
+msgstr "إظهار المقدمة مجددًا"
+
+#: applet.js:1451
+#, javascript-format
+msgid "%s plan"
+msgstr "اشتراك %s"
+
+#: chat.js:36 chat.js:507 chat.js:508
+msgid "Claude Code's default model for your plan"
+msgstr "نموذج Claude Code الافتراضي لاشتراكك"
+
+#: chat.js:37
+msgid "Fable: the most capable model"
+msgstr "Fable: النموذج الأكثر قدرة"
+
+#: chat.js:38
+msgid "Opus: very capable, for demanding tasks"
+msgstr "Opus: قدرة عالية، للمهام الصعبة"
+
+#: chat.js:39
+msgid "Sonnet: fast and capable, good everyday choice"
+msgstr "Sonnet: سريع وقدير، خيار جيد للاستخدام اليومي"
+
+#: chat.js:40
+msgid "Haiku: the fastest, uses the least of your limits"
+msgstr "Haiku: الأسرع والأقل استهلاكًا لحدودك"
+
+#: chat.js:240
+msgid "Attach files (or paste an image with Ctrl+V)"
+msgstr "إرفاق ملفات (أو لصق صورة بـ Ctrl+V)"
+
+#: chat.js:241
+msgid "Conversation history: reopen or delete"
+msgstr "سجل المحادثات: إعادة فتح أو حذف"
+
+#: chat.js:243
+msgid "Start a new conversation"
+msgstr "بدء محادثة جديدة"
+
+#: chat.js:261
+msgid "Choose the model for the next messages"
+msgstr "اختيار نموذج الرسائل التالية"
+
+#: chat.js:335 chat.js:1294 chat.js:1385 window.js:360
+msgid "Ask Claude Code…"
+msgstr "اسأل Claude Code…"
+
+#: chat.js:430 chat.js:517
+msgid "Default"
+msgstr "افتراضي"
+
+#: chat.js:439
+#, javascript-format
+msgid "Other versions of %s"
+msgstr "إصدارات أخرى من %s"
+
+#: chat.js:462
+msgid "latest"
+msgstr "الأحدث"
+
+#: chat.js:463
+#, javascript-format
+msgid "Always the newest %s (now %s)"
+msgstr "دائمًا أحدث إصدار من %s (حاليًا %s)"
+
+#: chat.js:486
+msgid "no tools"
+msgstr "بلا أدوات"
+
+#: chat.js:486
+msgid "read-only"
+msgstr "قراءة فقط"
+
+#: chat.js:486
+msgid "can edit files"
+msgstr "تعديل الملفات"
+
+#: chat.js:486
+msgid "full access"
+msgstr "وصول كامل"
+
+#: chat.js:488
+msgid "Home folder"
+msgstr "المجلد الرئيسي"
+
+#: chat.js:493
+msgid ""
+"No tools: Claude only answers from the conversation. It cannot read your "
+"files or search the web."
+msgstr ""
+"بلا أدوات: يجيب Claude اعتمادًا على المحادثة فقط. لا يمكنه قراءة ملفاتك ولا "
+"البحث في الويب."
+
+#: chat.js:494
+msgid ""
+"Read-only: Claude can read files and search the web, but cannot modify "
+"anything or run commands."
+msgstr ""
+"قراءة فقط: يمكن لـ Claude قراءة الملفات والبحث في الويب، لكن لا يمكنه تعديل "
+"أي شيء ولا تشغيل الأوامر."
+
+#: chat.js:495
+msgid ""
+"Can edit files: Claude can read, create and modify files, and search the "
+"web, without asking you first. It cannot run commands."
+msgstr ""
+"تعديل الملفات: يمكن لـ Claude قراءة الملفات وإنشاؤها وتعديلها والبحث في "
+"الويب دون استئذانك. لا يمكنه تشغيل الأوامر."
+
+#: chat.js:496
+msgid ""
+"Full access: Claude can do everything, including running commands, without "
+"asking you first. Use with care."
+msgstr ""
+"وصول كامل: يمكن لـ Claude فعل كل شيء، بما في ذلك تشغيل الأوامر، دون "
+"استئذانك. يُستخدم بحذر."
+
+#: chat.js:498
+#, javascript-format
+msgid "Working folder: %s (Claude Code works and looks for files there)."
+msgstr "مجلد العمل: %s (فيه يعمل Claude Code ويبحث عن الملفات)."
+
+#: chat.js:499
+msgid "Change the working folder (to resume its conversations)"
+msgstr "تغيير مجلد العمل (لاستئناف محادثاته)"
+
+#: chat.js:500
+msgid "Click to change it in the settings (it applies to all chats)."
+msgstr "انقر لتغييره في الإعدادات (يسري على كل الدردشات)."
+
+#: chat.js:503
+#, javascript-format
+msgid "Default: %s"
+msgstr "افتراضي: %s"
+
+#: chat.js:503
+msgid "Default model"
+msgstr "النموذج الافتراضي"
+
+#: chat.js:505
+#, javascript-format
+msgid "Default model: %s"
+msgstr "النموذج الافتراضي: %s"
+
+#: chat.js:506
+msgid "Chosen in the applet settings, Chat page."
+msgstr "محدّد في إعدادات البريمج، صفحة «الدردشة»."
+
+#: chat.js:507
+msgid "Chosen in Claude Code's settings (the /model command)."
+msgstr "محدّد في إعدادات Claude Code (الأمر ‎/model)."
+
+#: chat.js:508
+msgid "Its name appears here after the first reply."
+msgstr "يظهر اسمه هنا بعد أول رد."
+
+#: chat.js:557 chat.js:653
+msgid "None"
+msgstr "بلا"
+
+#: chat.js:558
+#, javascript-format
+msgid "Prompt: %s"
+msgstr "الموجّه: %s"
+
+#: chat.js:562
+msgid "System prompt: instructions Claude follows for the whole conversation"
+msgstr "موجّه النظام: تعليمات يتبعها Claude طوال المحادثة"
+
+#: chat.js:627
+msgid "Choose a system prompt"
+msgstr "اختيار موجّه نظام"
+
+#: chat.js:627 chat.js:679
+msgid "Instructions Claude follows in this conversation"
+msgstr "تعليمات يتبعها Claude في هذه المحادثة"
+
+#: chat.js:627 chat.js:848 chat.js:995
+msgid "Back to the chat"
+msgstr "العودة إلى الدردشة"
+
+#: chat.js:627 chat.js:848
+msgid "Close the list and return to the conversation"
+msgstr "إغلاق القائمة والعودة إلى المحادثة"
+
+#: chat.js:629
+msgid "New prompt…"
+msgstr "موجّه جديد…"
+
+#: chat.js:631
+msgid "Write instructions and give them a name"
+msgstr "كتابة تعليمات وتسميتها"
+
+#: chat.js:646
+msgid "Click to use it from the next message"
+msgstr "انقر لاستخدامه بدءًا من الرسالة التالية"
+
+#: chat.js:653
+msgid "Claude Code as it is"
+msgstr "Claude Code كما هو"
+
+#: chat.js:656
+msgid "default"
+msgstr "افتراضي"
+
+#: chat.js:666
+msgid "Used for new conversations: click to stop"
+msgstr "يُستخدم للمحادثات الجديدة: انقر للإيقاف"
+
+#: chat.js:666
+msgid "Use it for every new conversation"
+msgstr "استخدامه لكل محادثة جديدة"
+
+#: chat.js:668
+msgid "Edit this prompt"
+msgstr "تعديل هذا الموجّه"
+
+#: chat.js:669
+msgid "Delete this prompt (click twice)"
+msgstr "حذف هذا الموجّه (انقر مرتين)"
+
+#: chat.js:671
+msgid ""
+"A few prompts are provided to start with. Edit them, delete them, or add as "
+"many of your own as you like."
+msgstr ""
+"تتوفر بعض الموجّهات كبداية. يمكنك تعديلها أو حذفها أو إضافة ما تشاء من "
+"موجّهاتك."
+
+#: chat.js:679
+msgid "Edit the system prompt"
+msgstr "تعديل موجّه النظام"
+
+#: chat.js:679
+msgid "New system prompt"
+msgstr "موجّه نظام جديد"
+
+#: chat.js:679
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: chat.js:679
+msgid "Return to the list without saving"
+msgstr "العودة إلى القائمة دون حفظ"
+
+#: chat.js:681
+msgid "Name, for example: Short answer"
+msgstr "الاسم، مثلًا: إجابة قصيرة"
+
+#: chat.js:688
+msgid "Instructions for Claude…"
+msgstr "تعليمات لـ Claude…"
+
+#: chat.js:707
+msgid "Save and use"
+msgstr "حفظ واستخدام"
+
+#: chat.js:709
+msgid "Save this prompt and use it in this conversation"
+msgstr "حفظ هذا الموجّه واستخدامه في هذه المحادثة"
+
+#: chat.js:837
+#, javascript-format
+msgid ""
+"Working folder: %s. No conversation there yet: your next message starts one."
+msgstr "مجلد العمل: %s. لا توجد فيه محادثات بعد: رسالتك التالية تبدأ واحدة."
+
+#: chat.js:847
+msgid "Claude works there; each folder has its own conversations"
+msgstr "يعمل Claude فيه؛ ولكل مجلد محادثاته الخاصة"
+
+#: chat.js:850
+msgid "Other folder…"
+msgstr "مجلد آخر…"
+
+#: chat.js:852
+msgid "Choose any folder"
+msgstr "اختيار أي مجلد"
+
+#: chat.js:871
+msgid "Default folder (applet settings)"
+msgstr "المجلد الافتراضي (إعدادات البريمج)"
+
+#: chat.js:874
+msgid "1 conversation"
+msgstr "محادثة واحدة"
+
+#: chat.js:874
+#, javascript-format
+msgid "%s conversations"
+msgstr "المحادثات: %s"
+
+#: chat.js:876
+msgid "Click to work in this folder and see its conversations"
+msgstr "انقر للعمل في هذا المجلد ورؤية محادثاته"
+
+#: chat.js:889
+msgid ""
+"The “claude” command was not found. Install Claude Code to use the chat."
+msgstr "لم يُعثر على الأمر «claude». ثبّت Claude Code لاستخدام الدردشة."
+
+#: chat.js:917
+#, javascript-format
+msgid "Could not prepare the system prompt: %s"
+msgstr "تعذّر تجهيز موجّه النظام: %s"
+
+#: chat.js:930
+#, javascript-format
+msgid "Could not start Claude Code: %s"
+msgstr "تعذّر تشغيل Claude Code: %s"
+
+#: chat.js:944
+msgid "Claude is thinking…"
+msgstr "Claude يفكّر…"
+
+#: chat.js:979
+msgid "Stopped."
+msgstr "تم الإيقاف."
+
+#: chat.js:980
+msgid "Claude Code exited without answering."
+msgstr "أُغلق Claude Code دون الرد."
+
+#: chat.js:994
+msgid "Resume a conversation"
+msgstr "استئناف محادثة"
+
+#: chat.js:994
+#, javascript-format
+msgid "Recent conversations in %s"
+msgstr "المحادثات الأخيرة في %s"
+
+#: chat.js:995
+msgid "Close the history and return to the conversation"
+msgstr "إغلاق السجل والعودة إلى المحادثة"
+
+#: chat.js:1000
+#, javascript-format
+msgid "No conversation yet in %s."
+msgstr "لا توجد محادثات بعد في %s."
+
+#: chat.js:1012
+msgid "1 message"
+msgstr "رسالة واحدة"
+
+#: chat.js:1012
+#, javascript-format
+msgid "%s messages"
+msgstr "الرسائل: %s"
+
+#: chat.js:1013
+#, javascript-format
+msgid "%s tokens"
+msgstr "الرموز: %s"
+
+#: chat.js:1015
+msgid "current"
+msgstr "الحالية"
+
+#: chat.js:1022
+#, javascript-format
+msgid ""
+"Size: %s tokens. Claude rereads all of it with each new message, so a long "
+"conversation uses your limits faster."
+msgstr ""
+"الحجم بالرموز: %s. يعيد Claude قراءتها كلها مع كل رسالة جديدة، لذا تستهلك "
+"المحادثة الطويلة حدودك أسرع."
+
+#: chat.js:1023
+msgid "Click to reopen this conversation and continue it"
+msgstr "انقر لإعادة فتح هذه المحادثة ومتابعتها"
+
+#: chat.js:1050
+msgid "Delete?"
+msgstr "حذف؟"
+
+#: chat.js:1063
+msgid "Delete this conversation (click twice; it goes to the trash)"
+msgstr "حذف هذه المحادثة (انقر مرتين؛ تُنقل إلى المهملات)"
+
+#: chat.js:1065
+#, javascript-format
+msgid "Could not delete this conversation: %s"
+msgstr "تعذّر حذف هذه المحادثة: %s"
+
+#: chat.js:1123
+msgid "Loading the conversation…"
+msgstr "جارٍ تحميل المحادثة…"
+
+#: chat.js:1127
+#, javascript-format
+msgid "Could not read this conversation: %s"
+msgstr "تعذّرت قراءة هذه المحادثة: %s"
+
+#: chat.js:1138
+msgid "Conversation resumed: your next message continues it."
+msgstr "استؤنفت المحادثة: رسالتك التالية تتابعها."
+
+#: chat.js:1147
+#, javascript-format
+msgid "%s attachment(s)"
+msgstr "المرفقات: %s"
+
+#: chat.js:1167
+#, javascript-format
+msgid "%s earlier messages: scroll up or click to show %s more"
+msgstr "الرسائل السابقة: %s. مرّر لأعلى أو انقر لإظهار المزيد (%s)"
+
+#: chat.js:1226
+msgid "Could not read the image from the clipboard."
+msgstr "تعذّرت قراءة الصورة من الحافظة."
+
+#: chat.js:1271
+msgid "Click to open the image"
+msgstr "انقر لفتح الصورة"
+
+#: chat.js:1280 chat.js:1314
+msgid "Remove this attachment"
+msgstr "إزالة هذا المرفق"
+
+#: chat.js:1299 window.js:360
+msgid "Add a message, or send the attachments…"
+msgstr "أضف رسالة، أو أرسل المرفقات…"
+
+#: chat.js:1311
+msgid "Sent as a path: Claude Code reads it with its tools."
+msgstr "يُرسل كمسار: يقرؤه Claude Code بأدواته."
+
+#: chat.js:1326
+#, javascript-format
+msgid "Could not attach %s: %s"
+msgstr "تعذّر إرفاق %s: %s"
+
+#: chat.js:1333
+msgid "not a local file"
+msgstr "ليس ملفًا محليًا"
+
+#: chat.js:1433
+msgid "Working…"
+msgstr "جارٍ العمل…"
+
+#: chat.js:1445
+msgid "Claude Code reported an error."
+msgstr "أبلغ Claude Code عن خطأ."
+
+#: chat.js:1590 chat.js:1672 chat.js:1677 chat.js:1820 chat.js:1827
+msgid "Copy"
+msgstr "نسخ"
+
+#: chat.js:1592
+msgid "Copy the selection"
+msgstr "نسخ التحديد"
+
+#: chat.js:1598 chat.js:1676 chat.js:1826
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: chat.js:1671
+msgid "code"
+msgstr "شيفرة"
+
+#: chat.js:1673
+msgid "Copy this code"
+msgstr "نسخ هذه الشيفرة"
+
+#: chat.js:1822
+msgid ""
+"Copy this reply to the clipboard (Markdown), or only the text you selected"
+msgstr "نسخ هذا الرد إلى الحافظة (Markdown)، أو النص المحدّد فقط"
+
+#: chat.js:1864
+msgid ""
+"Replies use your Claude plan, like Claude Code in a terminal. Tools, model "
+"and working folder can be changed in the settings."
+msgstr ""
+"تستهلك الردود من اشتراكك في Claude، مثل Claude Code في الطرفية. يمكن تغيير "
+"الأدوات والنموذج ومجلد العمل في الإعدادات."
+
+#: chat.js:1872
+msgid "Stop the reply"
+msgstr "إيقاف الرد"
+
+#: chat.js:1872
+msgid "Send (Enter)"
+msgstr "إرسال (Enter)"
+
+#: usage.js:46
+msgid ""
+"This applet shows how much of your Claude plan you have used, and lets you "
+"chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
+"installed first."
+msgstr ""
+"يعرض هذا البريمج مقدار ما استخدمته من اشتراكك في Claude، ويتيح لك الدردشة مع "
+"Claude Code. وهو يستعمل تسجيل دخول Claude Code، لذا يجب تثبيت Claude Code "
+"أولًا."
+
+#: usage.js:47
+msgid ""
+"Claude Code is installed. Sign in with your Claude account: a terminal "
+"opens, then follow the prompts in your browser."
+msgstr ""
+"Claude Code مثبّت. سجّل الدخول بحسابك على Claude: ستُفتح طرفية، ثم اتبع "
+"التعليمات في المتصفح."
+
+#: usage.js:52
+msgid ""
+"Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
+"Claude Code."
+msgstr ""
+"يتطلب اشتراك Pro أو Max أو Team أو Enterprise؛ الاشتراك المجاني لا يشمل "
+"Claude Code."
+
+#: usage.js:58
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: usage.js:59
+msgid "Opens a terminal running “claude auth login”"
+msgstr "يفتح طرفية تشغّل «claude auth login»"
+
+#: usage.js:64
+msgid "The applet detects it automatically: no need to restart anything."
+msgstr "يكتشفه البريمج تلقائيًا: لا حاجة إلى إعادة تشغيل أي شيء."
+
+#: usage.js:98
+msgid "Could not fetch usage"
+msgstr "تعذّر جلب بيانات الاستخدام"
+
+#: usage.js:102
+msgid "Showing the last known values."
+msgstr "تُعرض آخر القيم المعروفة."
+
+#: usage.js:107
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#: usage.js:114
+#, javascript-format
+msgid "Limit reached: %s"
+msgstr "تم بلوغ الحد: %s"
+
+#: usage.js:129
+msgid "Per-model limits"
+msgstr "الحدود لكل نموذج"
+
+#: usage.js:135
+msgid "This week's breakdown"
+msgstr "تفاصيل هذا الأسبوع"
+
+#: usage.js:142
+#, javascript-format
+msgid "%s of the weekly limit"
+msgstr "%s من الحد الأسبوعي"
+
+#: usage.js:167
+#, javascript-format
+msgid "Updated %s · every %s min"
+msgstr "آخر تحديث %s · كل %s د"
+
+#: usage.js:168
+msgid "white mark = steady pace"
+msgstr "العلامة البيضاء = وتيرة ثابتة"
+
+#: usage.js:197
+#, javascript-format
+msgid "Resets %s · in %s"
+msgstr "يتجدد %s · خلال %s"
+
+#: usage.js:200
+msgid "ahead of pace"
+msgstr "أسرع من الوتيرة"
+
+#: usage.js:201
+msgid "on track"
+msgstr "ضمن الوتيرة"
+
+#: util.js:113
+msgid "now"
+msgstr "الآن"
+
+#: util.js:115
+#, javascript-format
+msgid "%s min"
+msgstr "%s د"
+
+#: util.js:117
+#, javascript-format
+msgid "%s h %s"
+msgstr "%s س %s"
+
+#: util.js:118
+#, javascript-format
+msgid "%s d %s h"
+msgstr "%s ي %s س"
+
+#: util.js:138
+#, javascript-format
+msgid "today at %s"
+msgstr "اليوم في %s"
+
+#: util.js:139
+#, javascript-format
+msgid "tomorrow at %s"
+msgstr "غدًا في %s"
+
+#: util.js:143
+#, javascript-format
+msgid "%s at %s"
+msgstr "%s في %s"
+
+#: util.js:169
+msgid "Press Enter to close this window."
+msgstr "اضغط Enter لإغلاق هذه النافذة."
+
+#: util.js:331
+msgid "Window size: drag or scroll to enlarge"
+msgstr "حجم النافذة: اسحب أو مرّر للتكبير"
+
+#: util.js:341
+msgid "Change the theme"
+msgstr "تغيير السمة"
+
+#: util.js:348
+msgid "Theme"
+msgstr "السمة"
+
+#: util.js:350
+msgid "More settings…"
+msgstr "إعدادات أخرى…"
+
+#: util.js:351
+msgid "Open the applet settings"
+msgstr "فتح إعدادات البريمج"
+
+#: util.js:370
+#, javascript-format
+msgid "Apply the %s theme"
+msgstr "تطبيق سمة %s"
+
+#: util.js:400
+msgid "Midnight"
+msgstr "منتصف الليل"
+
+#: util.js:400
+msgid "Ocean"
+msgstr "محيط"
+
+#: util.js:400
+msgid "Forest"
+msgstr "غابة"
+
+#: util.js:400
+msgid "Violet"
+msgstr "بنفسجي"
+
+#: util.js:400
+msgid "Rose"
+msgstr "وردي"
+
+#: util.js:400
+msgid "Ember"
+msgstr "جمر"
+
+#: util.js:400
+msgid "Sunset"
+msgstr "غروب"
+
+#: util.js:401
+msgid "Nord"
+msgstr "Nord"
+
+#: util.js:401
+msgid "Graphite"
+msgstr "غرافيت"
+
+#: util.js:401
+msgid "High contrast"
+msgstr "تباين عالٍ"
+
+#: util.js:401
+msgid "Light"
+msgstr "فاتح"
+
+#: util.js:401
+msgid "Paper"
+msgstr "ورق"
+
+#: window.js:61
+msgid "Close this window"
+msgstr "إغلاق هذه النافذة"
+
+#: window.js:165
+msgid "Claude Code chat"
+msgstr "دردشة Claude Code"
+
+#: window.js:339
+msgid "Drop to attach"
+msgstr "أفلت للإرفاق"
+
+#. settings-schema.json / metadata.json
+msgid "General"
+msgstr "عام"
+
+#. settings-schema.json / metadata.json
+msgid "Panel"
+msgstr "الشريط"
+
+#. settings-schema.json / metadata.json
+msgid "Alerts"
+msgstr "التنبيهات"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh and sign-in"
+msgstr "التحديث وتسجيل الدخول"
+
+#. settings-schema.json / metadata.json
+msgid "Activity"
+msgstr "النشاط"
+
+#. settings-schema.json / metadata.json
+msgid "When Claude Code works, waits, fails or finishes"
+msgstr "عندما يعمل Claude Code أو ينتظر أو يفشل أو ينتهي"
+
+#. settings-schema.json / metadata.json
+msgid "Colours"
+msgstr "الألوان"
+
+#. settings-schema.json / metadata.json
+msgid "About"
+msgstr "حول"
+
+#. settings-schema.json / metadata.json
+msgid "Language"
+msgstr "اللغة"
+
+#. settings-schema.json / metadata.json
+msgid "Automatic (system language)"
+msgstr "تلقائي (لغة النظام)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Language of the panel, the popup and the windows. This settings window "
+"always follows the system language."
+msgstr ""
+"لغة الشريط والنافذة المنبثقة والنوافذ. نافذة الإعدادات هذه تتبع لغة النظام "
+"دائمًا."
+
+#. settings-schema.json / metadata.json
+msgid "Text shown in the panel"
+msgstr "النص المعروض في الشريط"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) and weekly"
+msgstr "الجلسة (5 س) والأسبوع"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) only"
+msgstr "الجلسة (5 س) فقط"
+
+#. settings-schema.json / metadata.json
+msgid "Weekly only"
+msgstr "الأسبوع فقط"
+
+#. settings-schema.json / metadata.json
+msgid "Highest limit"
+msgstr "الحد الأعلى استخدامًا"
+
+#. settings-schema.json / metadata.json
+msgid "None (ring only)"
+msgstr "بلا (الحلقة فقط)"
+
+#. settings-schema.json / metadata.json
+msgid "Show the ring (outer: session, inner: weekly)"
+msgstr "إظهار الحلقة (الخارجية: الجلسة، الداخلية: الأسبوع)"
+
+#. settings-schema.json / metadata.json
+msgid "Show the time left before the reset"
+msgstr "إظهار الوقت المتبقي قبل التجدد"
+
+#. settings-schema.json / metadata.json
+msgid "Tell me with"
+msgstr "إعلامي عبر"
+
+#. settings-schema.json / metadata.json
+msgid "Colours in the panel"
+msgstr "ألوان في الشريط"
+
+#. settings-schema.json / metadata.json
+msgid "System notifications"
+msgstr "إشعارات النظام"
+
+#. settings-schema.json / metadata.json
+msgid "Both"
+msgstr "كلاهما"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing"
+msgstr "لا شيء"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Covers the chats of the applet and every Claude Code session on this "
+"computer. A notification comes when Claude waits for your answer, fails or "
+"finishes, unless you are already looking at that conversation."
+msgstr ""
+"يشمل دردشات البريمج وكل جلسات Claude Code على هذا الحاسوب. يصل إشعار عندما "
+"ينتظر Claude إجابتك أو يفشل أو ينتهي، إلا إذا كانت تلك المحادثة أمامك بالفعل."
+
+#. settings-schema.json / metadata.json
+msgid "Claude is working"
+msgstr "Claude يعمل"
+
+#. settings-schema.json / metadata.json
+msgid "A chat of the applet has failed"
+msgstr "فشلت إحدى دردشات البريمج"
+
+#. settings-schema.json / metadata.json
+msgid "Back to the original colours"
+msgstr "استعادة الألوان الأصلية"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Click the applet to clear a finished or failed signal. Nothing is sent and "
+"nothing counts against your limits."
+msgstr ""
+"انقر على البريمج لمسح إشارة الانتهاء أو الفشل. لا يُرسل شيء ولا يُحتسب شيء من "
+"حدودك."
+
+#. settings-schema.json / metadata.json
+msgid "Animate the background while Claude Code is working or waiting"
+msgstr "تحريك الخلفية أثناء عمل Claude Code أو انتظاره"
+
+#. settings-schema.json / metadata.json
+msgid "Notify when a threshold is crossed"
+msgstr "إشعار عند تجاوز عتبة"
+
+#. settings-schema.json / metadata.json
+msgid "Warning threshold"
+msgstr "عتبة التحذير"
+
+#. settings-schema.json / metadata.json
+msgid "Critical threshold"
+msgstr "العتبة الحرجة"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh interval"
+msgstr "الفاصل الزمني للتحديث"
+
+#. settings-schema.json / metadata.json
+msgid "Ask Claude Code to renew an expired sign-in"
+msgstr "الطلب من Claude Code تجديد تسجيل الدخول المنتهي"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"When the token has expired, briefly starts Claude Code in the background (a "
+"local command: no message is sent, nothing counts against your limits) so it "
+"renews its sign-in. At most every 5 minutes. The applet never touches your "
+"refresh token itself."
+msgstr ""
+"عند انتهاء صلاحية الرمز، يُشغَّل Claude Code لفترة وجيزة في الخلفية (أمر محلي: "
+"لا تُرسل أي رسالة ولا يُحتسب شيء من حدودك) ليجدّد تسجيل دخوله. مرة كل 5 دقائق "
+"على الأكثر. لا يمسّ البريمج نفسه رمز التجديد الخاص بك أبدًا."
+
+#. settings-schema.json / metadata.json
+msgid "Credentials file (leave empty for automatic)"
+msgstr "ملف بيانات الاعتماد (يُترك فارغًا للتحديد التلقائي)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Empty: $CLAUDE_CONFIG_DIR/.credentials.json, otherwise ~/.claude/."
+"credentials.json. The token is read locally and only sent to api.anthropic."
+"com."
+msgstr ""
+"فارغ: ‎$CLAUDE_CONFIG_DIR/.credentials.json، وإلا ‎~/.claude/.credentials."
+"json. يُقرأ الرمز محليًا ولا يُرسل إلا إلى api.anthropic.com."
+
+#. settings-schema.json / metadata.json
+msgid "What Claude Code may do"
+msgstr "ما يُسمح لـ Claude Code بفعله"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing (conversation only)"
+msgstr "لا شيء (محادثة فقط)"
+
+#. settings-schema.json / metadata.json
+msgid "Read files and search the web (recommended)"
+msgstr "قراءة الملفات والبحث في الويب (موصى به)"
+
+#. settings-schema.json / metadata.json
+msgid "Also edit and create files"
+msgstr "تعديل الملفات وإنشاؤها أيضًا"
+
+#. settings-schema.json / metadata.json
+msgid "Everything, including running commands (at your own risk)"
+msgstr "كل شيء، بما في ذلك تشغيل الأوامر (على مسؤوليتك)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"There is no confirmation dialog in the panel: the chosen permissions apply "
+"without asking."
+msgstr "لا يوجد مربع تأكيد في الشريط: تُطبّق الصلاحيات المختارة دون سؤال."
+
+#. settings-schema.json / metadata.json
+msgid "Default model for new chats (empty = Claude Code default)"
+msgstr "النموذج الافتراضي للدردشات الجديدة (فارغ = افتراضي Claude Code)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"For example: fable, opus, sonnet, haiku, or a full model name. Each chat can "
+"also pick its model from the selector."
+msgstr ""
+"مثلًا: fable أو opus أو sonnet أو haiku، أو اسم نموذج كامل. يمكن أيضًا اختيار "
+"نموذج كل دردشة من قائمة النماذج."
+
+#. settings-schema.json / metadata.json
+msgid "Working folder (empty = home folder)"
+msgstr "مجلد العمل (فارغ = المجلد الرئيسي)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Requires Claude Code (the “claude” command). Replies count against your "
+"Claude plan."
+msgstr "يتطلب Claude Code (الأمر «claude»). تُحتسب الردود من اشتراكك في Claude."
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Also available from the small round button at the bottom right of the popup "
+"and of each window."
+msgstr ""
+"متاح أيضًا من الزر الدائري الصغير في الزاوية السفلية من النافذة المنبثقة ومن "
+"كل نافذة."
+
+#. settings-schema.json / metadata.json
+msgid "Opens the popup on the short presentation shown at first launch"
+msgstr "يفتح النافذة المنبثقة على العرض القصير الذي يظهر عند أول تشغيل"
+
+#. settings-schema.json / metadata.json
+msgid "Version, author and licence"
+msgstr "الإصدار والمؤلف والرخصة"

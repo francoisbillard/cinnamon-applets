@@ -358,7 +358,7 @@ class ClinnamonApplet extends Applet.Applet {
                                      style_class: "cu-alert-icon", style: ink, y_align: Clutter.ActorAlign.CENTER }));
         line.add_child(name);
         line.add_child(new St.Label({ text: info, style_class: "cu-alert-sub", style: ink, y_align: Clutter.ActorAlign.CENTER }));
-        line.add_child(new St.Label({ text: "→", style_class: "cu-alert-title", style: ink, y_align: Clutter.ActorAlign.CENTER }));
+        line.add_child(new St.Label({ text: U.isRtl() ? "←" : "→", style_class: "cu-alert-title", style: ink, y_align: Clutter.ActorAlign.CENTER }));
         b.set_child(line);
         U.tip(b, _("Claude Code session in a terminal") + " · " + s.name + "\n" + fmt(_("Bring its window to the front. If the window has tabs, it is the one named “%s”."), title));
         b.connect("clicked", () => this._goToSession(s));
@@ -941,6 +941,7 @@ class ClinnamonApplet extends Applet.Applet {
     /* ------------------------------------------------------------ menu */
 
     _buildMenu() {
+        U.setDirection(this._root);
         U.applyThemeClass(this._root, this.theme);
 
         let header = new St.BoxLayout({ style_class: "cu-header" });
@@ -1014,6 +1015,9 @@ class ClinnamonApplet extends Applet.Applet {
             () => { this.menu.close(); this.configureApplet(); });
         this._root.add_child(this._controls.panel);
         this._root.add_child(this._controls.actor);
+
+        // one label per piece of the name: they must not be put in reverse
+        this._brand.set_text_direction(Clutter.TextDirection.LTR);
 
         this._applyPopupSize(this.popup_size);
         this._showTab(this.tab === "chat" ? "chat" : "usage");
@@ -1089,7 +1093,7 @@ class ClinnamonApplet extends Applet.Applet {
         return (Array.isArray(this.prompts) ? this.prompts : []).filter(p => p && p.id && p.name && p.text);
     }
 
-    /* two examples, the first time only: they can be edited or deleted */
+    /* three prompts to start with, the first time only: they can be edited or deleted */
     _seedPrompts() {
         if (this.prompts_seeded) return;
         this.prompts_seeded = true;
@@ -1097,8 +1101,11 @@ class ClinnamonApplet extends Applet.Applet {
         this.prompts = [
             { id: "short", name: _("Short answer"),
               text: _("Answer yes or no when the question allows it, otherwise in one sentence. No introduction and no explanation unless I ask for one.") },
-            { id: "steps", name: _("Step by step"),
-              text: _("Explain step by step, in plain words, with a short example when it helps. Define technical terms the first time you use them.") },
+            // each language's translation of this text pairs that language with English
+            { id: "translator", name: _("Translator"),
+              text: _("Translate everything I send into English, or into French if it is already in English. Give only the translation.") },
+            { id: "expert", name: _("Expert"),
+              text: _("Answer as an expert: be precise and complete, and give the reliability of your answer as a percentage. Consider the alternatives and point out the blind spots: what my question, or your answer, may be missing.") },
         ];
     }
 

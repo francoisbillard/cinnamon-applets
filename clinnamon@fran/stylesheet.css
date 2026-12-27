@@ -114,6 +114,7 @@
 .cu-welcome-btn { padding: 6px 14px; border-radius: 8px; font-weight: bold; color: #ffffff;
                   background-color: rgba(120,150,255,0.55); }
 .cu-welcome-btn:hover, .cu-welcome-btn:focus { background-color: rgba(120,150,255,0.75); }
+.cu-prompt-hint { padding: 8px 8px 4px 8px; }
 /* release notes */
 /* no negative margin here: St takes it for a huge width and the popup goes blank */
 .cu-version { padding: 0; border-radius: 4px; }

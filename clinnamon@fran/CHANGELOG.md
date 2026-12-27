@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.1 — Arabic and starter prompts
+
+*2026-12-27*
+
+- **New**: Arabic, with the whole window laid out from right to left.
+- **Improved**: Short answer, Translator and Expert are provided on a first installation. Your own prompts are not changed.
+- **Improved**: The list of prompts reminds you that you can edit them and add your own.
+
 ## 1.9.0 — Release notes
 
 *2026-12-27*

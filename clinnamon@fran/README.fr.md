@@ -6,7 +6,7 @@
 
 **Voyez quand Claude Code vous attend, discutez avec lui et gardez un œil sur votre forfait Claude, depuis votre panneau Cinnamon.**
 
-Une applet pour le bureau Cinnamon (Linux Mint), en douze langues. Elle utilise la connexion du Claude Code déjà présent sur votre ordinateur : aucune clé à copier, aucun mot de passe à saisir.
+Une applet pour le bureau Cinnamon (Linux Mint), en treize langues. Elle utilise la connexion du Claude Code déjà présent sur votre ordinateur : aucune clé à copier, aucun mot de passe à saisir.
 
 *Projet indépendant, sans lien avec Anthropic ni approbation de sa part. « Claude » et « Claude Code » sont des marques d'Anthropic.*
 
@@ -15,7 +15,7 @@ Une applet pour le bureau Cinnamon (Linux Mint), en douze langues. Elle utilise 
 **Trois fonctions dont vous ne voudrez plus vous passer :**
 
 1. 🔔 [**Savoir quand un Claude Code vous attend**](#-savoir-quand-un-claude-code-vous-attend), même dans un terminal caché derrière dix fenêtres.
-2. 🎯 [**Des prompts système en un clic**](#-des-prompts-système-en-un-clic) : un traducteur, un relecteur, un assistant qui répond par oui ou non.
+2. 🎯 [**Des prompts système en un clic**](#-des-prompts-système-en-un-clic) : une réponse courte, un traducteur, un expert qui voit vos angles morts, et tous ceux que vous ajoutez.
 3. 🪟 [**Des fenêtres qui se détachent**](#-des-fenêtres-qui-se-détachent) : plusieurs chats Claude côte à côte sur votre bureau.
 
 Le panneau, lui, affiche deux anneaux et deux pourcentages : votre session de 5 heures (anneau extérieur) et votre semaine (anneau intérieur). Un clic dessus ouvre la fenêtre.
@@ -45,11 +45,15 @@ Ne tapez plus sans cesse les mêmes consignes. Écrivez-les une fois, donnez-leu
 
 ![À gauche, la liste des prompts système. À droite, l'éditeur de prompt](screenshot-prompts.fr.png)
 
-| Prompt | Ce que vous écrivez une seule fois |
+**Trois prompts sont fournis par défaut. Ce n'est qu'un début : modifiez-les, supprimez-les, et ajoutez autant des vôtres que vous voulez.**
+
+| Prompt fourni | Ce qu'il demande à Claude |
 |---|---|
 | **Réponse courte** | Réponds par oui ou non si la question le permet, sinon en une phrase. |
-| **Traducteur** | Traduis tout ce que je t'envoie en anglais, ou en français si c'est déjà de l'anglais. |
-| **Relecteur** | Corrige l'orthographe et la grammaire sans changer le style, puis liste tes corrections. |
+| **Traducteur** | Traduis tout ce que je t'envoie en français, ou en anglais si c'est déjà du français. Dans une autre langue, l'applet associe cette langue à l'anglais. |
+| **Expert** | Sois précis et complet, donne le pourcentage de fiabilité de ta réponse, envisage les alternatives et signale les angles morts. |
+
+Créez ensuite les vôtres : un relecteur, un réviseur de code, un professeur pour vos enfants, le ton des mails de votre entreprise…
 
 - **Changez quand vous voulez**, même au milieu d'une conversation : le prompt s'applique dès le message suivant.
 - **Un prompt par conversation** : un traducteur dans une fenêtre, un assistant de programmation dans une autre.
@@ -145,7 +149,7 @@ Si votre connexion a expiré, l'applet demande à Claude Code de la renouveler, 
 
 ## Langues
 
-Français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais (Brésil), russe, turc, japonais et chinois simplifié. L'applet suit la langue du système ; choisissez-en une autre dans *Réglages → Général → Langue*, le changement est immédiat. La fenêtre des réglages, elle, suit toujours la langue du système.
+Français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais (Brésil), russe, turc, japonais, chinois simplifié et arabe (affiché de droite à gauche). L'applet suit la langue du système ; choisissez-en une autre dans *Réglages → Général → Langue*, le changement est immédiat. La fenêtre des réglages, elle, suit toujours la langue du système.
 
 Le français et l'anglais sont tenus à jour par l'auteur. Les autres langues ont été écrites avec Claude et n'ont pas encore été relues par des personnes dont c'est la langue : les corrections sont bienvenues. Pour en ajouter une, copiez `po/clinnamon@fran.pot` vers `po/<langue>.po` et traduisez-le.
 

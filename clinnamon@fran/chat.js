@@ -609,8 +609,8 @@ class ChatView {
     _panelHead(title, sub, backLabel, backTip, onBack) {
         let head = new St.BoxLayout({ style_class: "cu-hist-head" });
         let col = new St.BoxLayout({ vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER });
-        col.add_child(new St.Label({ text: title, style_class: "cu-panel-title" }));
-        let l = new St.Label({ text: sub, style_class: "cu-hist-when" });
+        col.add_child(U.label(title, "cu-panel-title"));
+        let l = U.label(sub, "cu-hist-when");
         l.clutter_text.line_wrap = true;
         col.add_child(l);
         head.add_child(col);
@@ -668,6 +668,9 @@ class ChatView {
             small("document-edit-symbolic", _("Edit this prompt"), () => this._editPrompt(p));
             row.add_child(this._armedDelete(_("Delete this prompt (click twice)"), () => this._applet.deletePrompt(p.id)));
         }
+        let hint = new St.Label({ text: _("A few prompts are provided to start with. Edit them, delete them, or add as many of your own as you like."), style_class: "cu-muted cu-prompt-hint" });
+        hint.clutter_text.line_wrap = true;
+        this._histList.add_child(hint);
     }
 
     /* Editor for a prompt (null: a new one), in place of the list. */
@@ -1369,7 +1372,7 @@ class ChatView {
             case "text":
                 return { type: "document", title: att.name, source: { type: "text", media_type: "text/plain", data: att.text } };
             default:
-                return { type: "text", text: fmt("[Attached file: %s]", att.path) };
+                return { type: "text", text: "[Attached file: " + att.path + "]" };
         }
     }
 

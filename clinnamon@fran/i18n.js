@@ -6,7 +6,7 @@
 
 const GLib = imports.gi.GLib;
 
-let dict = {}, locale;   // locale: undefined = the system's own formats
+let dict = {}, rtl = false, locale;   // locale: undefined = the system's own formats
 
 function parsePo(text) {
     let out = {}, id = null, str = null, inStr = false, fuzzy = false, skip = false;
@@ -25,8 +25,9 @@ function parsePo(text) {
 /* pref: "auto" (the system's language) or the name of a file in po/, or "en". */
 function setLanguage(dir, pref) {
     dict = {};
+    rtl = false;
     let auto = !pref || pref === "auto";
-    locale = auto ? undefined : { en: "en-GB", pt: "pt-BR" }[pref] || pref.replace("_", "-");
+    locale = auto ? undefined : { en: "en-GB", pt: "pt-BR", ar: "ar-u-nu-latn" }[pref] || pref.replace("_", "-");
     for (let name of auto ? GLib.get_language_names() : [pref]) {
         name = name.split(".")[0].split("@")[0];
         if (name === "C" || name.split("_")[0] === "en") return;
@@ -35,6 +36,7 @@ function setLanguage(dir, pref) {
             if (!GLib.file_test(file, GLib.FileTest.EXISTS)) continue;
             try {
                 dict = parsePo(new TextDecoder().decode(GLib.file_get_contents(file)[1]));
+                rtl = n === "ar";
                 return;
             } catch (e) { global.logError("clinnamon@fran: " + n + ".po: " + e); }
         }
@@ -43,3 +45,10 @@ function setLanguage(dir, pref) {
 
 function _(s) { return dict[s] || s; }
 function getLocale() { return locale; }
+
+/* Lays an actor out in the direction of the language; what is added to it later follows. */
+function setDirection(actor) {
+    const { TextDirection } = imports.gi.Clutter;
+    actor.set_text_direction(rtl ? TextDirection.RTL : TextDirection.LTR);
+}
+function isRtl() { return rtl; }

@@ -5,6 +5,14 @@
 
 const NOTES = [
     {
+        "version": "1.9.1", "date": "2026-12-27", "title": "Arabic and starter prompts",
+        "changes": [
+            ["New", "Arabic, with the whole window laid out from right to left."],
+            ["Improved", "Short answer, Translator and Expert are provided on a first installation. Your own prompts are not changed."],
+            ["Improved", "The list of prompts reminds you that you can edit them and add your own."]
+        ]
+    },
+    {
         "version": "1.9.0", "date": "2026-12-27", "title": "Release notes",
         "changes": [
             ["New", "Release notes: click the version number, under the name, to see what changed."]

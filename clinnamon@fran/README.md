@@ -6,7 +6,7 @@
 
 **See when Claude Code needs you, chat with it, and keep an eye on your Claude plan, right from your Cinnamon panel.**
 
-An applet for the Cinnamon desktop (Linux Mint), in twelve languages. It uses the sign-in of the Claude Code already on your computer: no key to copy, no password to type.
+An applet for the Cinnamon desktop (Linux Mint), in thirteen languages. It uses the sign-in of the Claude Code already on your computer: no key to copy, no password to type.
 
 *An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks.*
 
@@ -15,7 +15,7 @@ An applet for the Cinnamon desktop (Linux Mint), in twelve languages. It uses th
 **Three things you will not want to give up:**
 
 1. 🔔 [**Know when a Claude Code needs you**](#-know-when-a-claude-code-needs-you), even in a terminal hidden behind ten windows.
-2. 🎯 [**System prompts in one click**](#-system-prompts-in-one-click): a translator, a proofreader, a yes-or-no assistant.
+2. 🎯 [**System prompts in one click**](#-system-prompts-in-one-click): a short answer, a translator, an expert who spots your blind spots, and all those you add.
 3. 🪟 [**Windows that detach**](#-windows-that-detach): several Claude chats side by side on your desktop.
 
 The panel itself shows two rings and two percentages: your 5-hour session (outer ring) and your week (inner ring). Click them to open the window.
@@ -45,11 +45,15 @@ Stop typing the same instructions again and again. Write them once, give them a 
 
 ![Left: the list of system prompts. Right: the prompt editor](screenshot-prompts.png)
 
-| Prompt | What you write once |
+**Three prompts are provided to start with. They are only a beginning: edit them, delete them, and add as many of your own as you like.**
+
+| Provided prompt | What it asks Claude |
 |---|---|
 | **Short answer** | Answer yes or no when the question allows it, otherwise in one sentence. |
-| **Translator** | Translate everything I send into French, or into English if it is already in French. |
-| **Proofreader** | Correct spelling and grammar without changing the style, then list what you changed. |
+| **Translator** | Translate everything I send into English, or into French if it is already in English. In another language, the applet pairs that language with English. |
+| **Expert** | Be precise and complete, give the reliability of the answer as a percentage, consider the alternatives and point out the blind spots. |
+
+Then make your own: a proofreader, a code reviewer, a tutor for your children, the tone of your company's emails…
 
 - **Switch at any time**, even in the middle of a conversation: it applies from the next message.
 - **One prompt per conversation**: a translator in one window, a coding assistant in another.
@@ -142,7 +146,7 @@ If your sign-in has expired, the applet asks Claude Code to renew it, with a com
 
 ## Languages
 
-English, French, German, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish, Japanese and Simplified Chinese. The applet follows the system language; choose another one in *Settings → General → Language*, and it applies at once.
+English, French, German, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish, Japanese, Simplified Chinese and Arabic (laid out right to left). The applet follows the system language; choose another one in *Settings → General → Language*, and it applies at once.
 
 English and French are maintained by the author. The others were written with Claude and have not been proofread by native speakers yet: corrections are welcome. To add a language, copy `po/clinnamon@fran.pot` to `po/<language>.po` and translate it.
 

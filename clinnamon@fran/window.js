@@ -113,6 +113,7 @@ class FloatingWindow {
         }
 
         Main.layoutManager.addChrome(this.actor, { visibleInFullscreen: false, affectsStruts: false });
+        U.setDirection(this.actor);   // after: being added gives it the desktop's direction
         this._place(state.x, state.y);
 
         // give the keyboard back to other windows as soon as focus leaves us

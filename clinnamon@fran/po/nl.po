@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clinnamon@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:09+0100\n"
+"POT-Creation-Date: 2026-12-27 11:24+0100\n"
 "PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Clinnamon author\n"
 "Language-Team: Dutch\n"
@@ -70,7 +70,7 @@ msgstr ""
 msgid "and %s more"
 msgstr "en nog %s"
 
-#: applet.js:503 applet.js:517 window.js:164
+#: applet.js:503 applet.js:517 window.js:165
 msgid "Clinnamon"
 msgstr "Clinnamon"
 
@@ -211,57 +211,57 @@ msgstr "Claude: limiet bijna bereikt"
 msgid "Claude: high usage"
 msgstr "Claude: hoog gebruik"
 
-#: applet.js:954
+#: applet.js:955
 msgid "About Clinnamon"
 msgstr "Over Clinnamon"
 
-#: applet.js:973 window.js:60
+#: applet.js:974 window.js:60
 msgid ""
 "Update the usage percentages now (otherwise automatic every few minutes)"
 msgstr ""
 "De gebruikspercentages nu bijwerken (anders automatisch om de paar minuten)"
 
-#: applet.js:975
+#: applet.js:976
 msgid "Open the usage page on claude.ai"
 msgstr "De gebruikspagina op claude.ai openen"
 
-#: applet.js:978
+#: applet.js:979
 msgid "Detach into a floating window (the conversation moves into it)"
 msgstr "Losmaken als zwevend venster (het gesprek verhuist mee)"
 
-#: applet.js:979
+#: applet.js:980
 msgid "Applet settings"
 msgstr "Appletinstellingen"
 
-#: applet.js:988
+#: applet.js:989
 msgid "Usage"
 msgstr "Gebruik"
 
-#: applet.js:988 chat.js:931 chat.js:967
+#: applet.js:989 chat.js:934 chat.js:970
 msgid "Chat"
 msgstr "Chat"
 
-#: applet.js:990
+#: applet.js:991
 msgid "Your plan's limits: session, week, breakdown"
 msgstr "De limieten van je abonnement: sessie, week, uitsplitsing"
 
-#: applet.js:990
+#: applet.js:991
 msgid "Chat with Claude Code on your plan"
 msgstr "Chatten met Claude Code via je abonnement"
 
-#: applet.js:1081 chat.js:844
+#: applet.js:1085 chat.js:847
 msgid "Choose the working folder"
 msgstr "De werkmap kiezen"
 
-#: applet.js:1081
+#: applet.js:1085
 msgid "Attach files"
 msgstr "Bestanden bijvoegen"
 
-#: applet.js:1098
+#: applet.js:1102
 msgid "Short answer"
 msgstr "Kort antwoord"
 
-#: applet.js:1099
+#: applet.js:1103
 msgid ""
 "Answer yes or no when the question allows it, otherwise in one sentence. No "
 "introduction and no explanation unless I ask for one."
@@ -269,31 +269,46 @@ msgstr ""
 "Antwoord met ja of nee als de vraag dat toelaat, anders in één zin. Geen "
 "inleiding en geen uitleg, tenzij ik erom vraag."
 
-#: applet.js:1100
-msgid "Step by step"
-msgstr "Stap voor stap"
+#: applet.js:1105
+msgid "Translator"
+msgstr "Vertaler"
 
-#: applet.js:1101
+#: applet.js:1106
 msgid ""
-"Explain step by step, in plain words, with a short example when it helps. "
-"Define technical terms the first time you use them."
+"Translate everything I send into English, or into French if it is already in "
+"English. Give only the translation."
 msgstr ""
-"Leg stap voor stap uit, in eenvoudige woorden, met een kort voorbeeld als "
-"dat helpt. Leg vaktermen uit wanneer je ze voor het eerst gebruikt."
+"Vertaal alles wat ik stuur naar het Nederlands, of naar het Engels als het "
+"al Nederlands is. Geef alleen de vertaling."
 
-#: applet.js:1178 usage.js:44
+#: applet.js:1107
+msgid "Expert"
+msgstr "Expert"
+
+#: applet.js:1108
+msgid ""
+"Answer as an expert: be precise and complete, and give the reliability of "
+"your answer as a percentage. Consider the alternatives and point out the "
+"blind spots: what my question, or your answer, may be missing."
+msgstr ""
+"Antwoord als een expert: wees precies en volledig, en geef de "
+"betrouwbaarheid van je antwoord als percentage. Bekijk de alternatieven en "
+"benoem de blinde vlekken: wat er misschien ontbreekt in mijn vraag of in "
+"jouw antwoord."
+
+#: applet.js:1185 usage.js:44
 msgid "Welcome to Clinnamon"
 msgstr "Welkom bij Clinnamon"
 
-#: applet.js:1179
+#: applet.js:1186
 msgid "Your Claude plan, right in the Cinnamon panel."
 msgstr "Je Claude-abonnement, direct in het Cinnamon-paneel."
 
-#: applet.js:1185
+#: applet.js:1192
 msgid "Usage at a glance"
 msgstr "Gebruik in één oogopslag"
 
-#: applet.js:1186
+#: applet.js:1193
 msgid ""
 "The ring and the percentages in the panel show how much of your 5-hour "
 "session and of your weekly limit you have used. Click them, in the panel, to "
@@ -305,11 +320,11 @@ msgstr ""
 "venster te openen: het tabblad ‘Gebruik’ toont de details (limieten per "
 "model, resettijden, wat je abonnement verbruikt)."
 
-#: applet.js:1187 chat.js:1859
+#: applet.js:1194 chat.js:1862
 msgid "Chat with Claude Code"
 msgstr "Chatten met Claude Code"
 
-#: applet.js:1188
+#: applet.js:1195
 msgid ""
 "Ask questions, paste images, drop files, and resume past conversations "
 "folder by folder. Replies count against your plan, like Claude Code in a "
@@ -319,11 +334,11 @@ msgstr ""
 "gesprekken, map voor map. Antwoorden tellen mee voor je abonnement, net als "
 "bij Claude Code in een terminal."
 
-#: applet.js:1189
+#: applet.js:1196
 msgid "Floating windows"
 msgstr "Zwevende vensters"
 
-#: applet.js:1190
+#: applet.js:1197
 msgid ""
 "Detach the usage or a conversation into windows on the desktop, as many as "
 "you like, each with its own theme."
@@ -331,11 +346,11 @@ msgstr ""
 "Maak het gebruik of een gesprek los als venster op het bureaublad, zoveel "
 "als je wilt, elk met een eigen thema."
 
-#: applet.js:1191
+#: applet.js:1198
 msgid "No password, no key"
 msgstr "Geen wachtwoord, geen sleutel"
 
-#: applet.js:1192
+#: applet.js:1199
 msgid ""
 "It reuses the Claude Code sign-in already on this computer and only talks to "
 "Anthropic. An independent project, not made by Anthropic."
@@ -344,7 +359,7 @@ msgstr ""
 "staat en communiceert alleen met Anthropic. Een onafhankelijk project, niet "
 "gemaakt door Anthropic."
 
-#: applet.js:1208
+#: applet.js:1215
 msgid ""
 "You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
 "The next screen helps you set it up."
@@ -352,44 +367,44 @@ msgstr ""
 "Je hebt Claude Code nodig, aangemeld met een Pro-, Max-, Team- of Enterprise-"
 "abonnement. Het volgende scherm helpt je bij het instellen."
 
-#: applet.js:1209
+#: applet.js:1216
 msgid "Claude Code is set up: you are ready to go."
 msgstr "Claude Code is ingesteld: je kunt aan de slag."
 
-#: applet.js:1214
+#: applet.js:1221
 msgid "Get started"
 msgstr "Aan de slag"
 
-#: applet.js:1215
+#: applet.js:1222
 msgid "Close this presentation (it can be shown again from the settings)"
 msgstr ""
 "Deze introductie sluiten (je kunt haar opnieuw tonen via de instellingen)"
 
-#: applet.js:1218
+#: applet.js:1225
 msgid "Settings"
 msgstr "Instellingen"
 
-#: applet.js:1219
+#: applet.js:1226
 msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
 msgstr ""
 "Weergave in het paneel, waarschuwingen, thema en wat Claude Code in de chat "
 "mag doen"
 
-#: applet.js:1288 applet.js:1328
+#: applet.js:1297 applet.js:1337
 msgid "Close"
 msgstr "Sluiten"
 
-#: applet.js:1303
+#: applet.js:1312
 #, javascript-format
 msgid "Version %s"
 msgstr "Versie %s"
 
-#: applet.js:1304
+#: applet.js:1313
 #, javascript-format
 msgid "Created by %s"
 msgstr "Gemaakt door %s"
 
-#: applet.js:1308
+#: applet.js:1317
 msgid ""
 "Your Claude plan usage at a glance (5-hour session, weekly and per-model "
 "limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
@@ -399,18 +414,18 @@ msgstr ""
 "weeklimiet en limieten per model) en een Claude Code-chat, direct in het "
 "paneel. Voor Claude Code: gebruikt de lokale aanmelding ervan."
 
-#: applet.js:1309
+#: applet.js:1318
 msgid ""
 "Made with Claude: developed with its help, designed and tested by the author."
 msgstr ""
 "Gemaakt met Claude: met zijn hulp ontwikkeld, ontworpen en getest door de "
 "auteur."
 
-#: applet.js:1310
+#: applet.js:1319
 msgid "Free software under the MIT licence."
 msgstr "Vrije software onder de MIT-licentie."
 
-#: applet.js:1311
+#: applet.js:1320
 msgid ""
 "An independent project, not affiliated with or endorsed by Anthropic. "
 "“Claude” and “Claude Code” are Anthropic's trademarks."
@@ -418,32 +433,32 @@ msgstr ""
 "Een onafhankelijk project, niet verbonden met of goedgekeurd door Anthropic. "
 "‘Claude’ en ‘Claude Code’ zijn handelsmerken van Anthropic."
 
-#: applet.js:1324
+#: applet.js:1333
 msgid "Source code and help"
 msgstr "Broncode en hulp"
 
-#: applet.js:1324
+#: applet.js:1333
 msgid "Opens the project's page on GitHub"
 msgstr "Opent de projectpagina op GitHub"
 
-#: applet.js:1325
+#: applet.js:1334
 msgid "Report a problem"
 msgstr "Probleem melden"
 
-#: applet.js:1325
+#: applet.js:1334
 msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
 msgstr ""
 "Opent de lijst met meldingen op GitHub. De applet zelf verstuurt niets."
 
-#: applet.js:1330
+#: applet.js:1339
 msgid "Presentation"
 msgstr "Introductie"
 
-#: applet.js:1330
+#: applet.js:1339
 msgid "Show the introduction again"
 msgstr "De introductie opnieuw tonen"
 
-#: applet.js:1442
+#: applet.js:1451
 #, javascript-format
 msgid "%s plan"
 msgstr "%s-abonnement"
@@ -484,7 +499,7 @@ msgstr "Een nieuw gesprek beginnen"
 msgid "Choose the model for the next messages"
 msgstr "Het model voor de volgende berichten kiezen"
 
-#: chat.js:335 chat.js:1291 chat.js:1382 window.js:359
+#: chat.js:335 chat.js:1294 chat.js:1385 window.js:360
 msgid "Ask Claude Code…"
 msgstr "Vraag het Claude Code…"
 
@@ -615,15 +630,15 @@ msgstr "Systeemprompt: instructies die Claude het hele gesprek volgt"
 msgid "Choose a system prompt"
 msgstr "Een systeemprompt kiezen"
 
-#: chat.js:627 chat.js:676
+#: chat.js:627 chat.js:679
 msgid "Instructions Claude follows in this conversation"
 msgstr "Instructies die Claude in dit gesprek volgt"
 
-#: chat.js:627 chat.js:845 chat.js:992
+#: chat.js:627 chat.js:848 chat.js:995
 msgid "Back to the chat"
 msgstr "Terug naar de chat"
 
-#: chat.js:627 chat.js:845
+#: chat.js:627 chat.js:848
 msgid "Close the list and return to the conversation"
 msgstr "De lijst sluiten en terug naar het gesprek"
 
@@ -663,140 +678,148 @@ msgstr "Deze prompt bewerken"
 msgid "Delete this prompt (click twice)"
 msgstr "Deze prompt verwijderen (klik twee keer)"
 
-#: chat.js:676
+#: chat.js:671
+msgid ""
+"A few prompts are provided to start with. Edit them, delete them, or add as "
+"many of your own as you like."
+msgstr ""
+"Er zijn een paar prompts om mee te beginnen. Bewerk ze, verwijder ze of voeg "
+"er zoveel van jezelf toe als je wilt."
+
+#: chat.js:679
 msgid "Edit the system prompt"
 msgstr "De systeemprompt bewerken"
 
-#: chat.js:676
+#: chat.js:679
 msgid "New system prompt"
 msgstr "Nieuwe systeemprompt"
 
-#: chat.js:676
+#: chat.js:679
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: chat.js:676
+#: chat.js:679
 msgid "Return to the list without saving"
 msgstr "Terug naar de lijst zonder op te slaan"
 
-#: chat.js:678
+#: chat.js:681
 msgid "Name, for example: Short answer"
 msgstr "Naam, bijvoorbeeld: Kort antwoord"
 
-#: chat.js:685
+#: chat.js:688
 msgid "Instructions for Claude…"
 msgstr "Instructies voor Claude…"
 
-#: chat.js:704
+#: chat.js:707
 msgid "Save and use"
 msgstr "Opslaan en gebruiken"
 
-#: chat.js:706
+#: chat.js:709
 msgid "Save this prompt and use it in this conversation"
 msgstr "Deze prompt opslaan en in dit gesprek gebruiken"
 
-#: chat.js:834
+#: chat.js:837
 #, javascript-format
 msgid ""
 "Working folder: %s. No conversation there yet: your next message starts one."
 msgstr ""
 "Werkmap: %s. Hier is nog geen gesprek: je volgende bericht begint er een."
 
-#: chat.js:844
+#: chat.js:847
 msgid "Claude works there; each folder has its own conversations"
 msgstr "Claude werkt daar; elke map heeft eigen gesprekken"
 
-#: chat.js:847
+#: chat.js:850
 msgid "Other folder…"
 msgstr "Andere map…"
 
-#: chat.js:849
+#: chat.js:852
 msgid "Choose any folder"
 msgstr "Een willekeurige map kiezen"
 
-#: chat.js:868
+#: chat.js:871
 msgid "Default folder (applet settings)"
 msgstr "Standaardmap (appletinstellingen)"
 
-#: chat.js:871
+#: chat.js:874
 msgid "1 conversation"
 msgstr "1 gesprek"
 
-#: chat.js:871
+#: chat.js:874
 #, javascript-format
 msgid "%s conversations"
 msgstr "%s gesprekken"
 
-#: chat.js:873
+#: chat.js:876
 msgid "Click to work in this folder and see its conversations"
 msgstr "Klik om in deze map te werken en de gesprekken ervan te zien"
 
-#: chat.js:886
+#: chat.js:889
 msgid ""
 "The “claude” command was not found. Install Claude Code to use the chat."
 msgstr ""
 "De opdracht “claude” is niet gevonden. Installeer Claude Code om de chat te "
 "gebruiken."
 
-#: chat.js:914
+#: chat.js:917
 #, javascript-format
 msgid "Could not prepare the system prompt: %s"
 msgstr "Kan de systeemprompt niet voorbereiden: %s"
 
-#: chat.js:927
+#: chat.js:930
 #, javascript-format
 msgid "Could not start Claude Code: %s"
 msgstr "Kan Claude Code niet starten: %s"
 
-#: chat.js:941
+#: chat.js:944
 msgid "Claude is thinking…"
 msgstr "Claude denkt na…"
 
-#: chat.js:976
+#: chat.js:979
 msgid "Stopped."
 msgstr "Gestopt."
 
-#: chat.js:977
+#: chat.js:980
 msgid "Claude Code exited without answering."
 msgstr "Claude Code is gestopt zonder te antwoorden."
 
-#: chat.js:991
+#: chat.js:994
 msgid "Resume a conversation"
 msgstr "Een gesprek hervatten"
 
-#: chat.js:991
+#: chat.js:994
 #, javascript-format
 msgid "Recent conversations in %s"
 msgstr "Recente gesprekken in %s"
 
-#: chat.js:992
+#: chat.js:995
 msgid "Close the history and return to the conversation"
 msgstr "De geschiedenis sluiten en terug naar het gesprek"
 
-#: chat.js:997
+#: chat.js:1000
 #, javascript-format
 msgid "No conversation yet in %s."
 msgstr "Nog geen gesprek in %s."
 
-#: chat.js:1009
+#: chat.js:1012
 msgid "1 message"
 msgstr "1 bericht"
 
-#: chat.js:1009
+#: chat.js:1012
 #, javascript-format
 msgid "%s messages"
 msgstr "%s berichten"
 
-#: chat.js:1010
+#: chat.js:1013
 #, javascript-format
 msgid "%s tokens"
 msgstr "%s tokens"
 
-#: chat.js:1012
+#: chat.js:1015
 msgid "current"
 msgstr "huidig"
 
-#: chat.js:1019
+#: chat.js:1022
 #, javascript-format
 msgid ""
 "Size: %s tokens. Claude rereads all of it with each new message, so a long "
@@ -805,111 +828,111 @@ msgstr ""
 "Grootte: %s tokens. Claude leest bij elk nieuw bericht alles opnieuw, dus "
 "een lang gesprek verbruikt je limieten sneller."
 
-#: chat.js:1020
+#: chat.js:1023
 msgid "Click to reopen this conversation and continue it"
 msgstr "Klik om dit gesprek te heropenen en voort te zetten"
 
-#: chat.js:1047
+#: chat.js:1050
 msgid "Delete?"
 msgstr "Verwijderen?"
 
-#: chat.js:1060
+#: chat.js:1063
 msgid "Delete this conversation (click twice; it goes to the trash)"
 msgstr "Dit gesprek verwijderen (klik twee keer; het gaat naar de prullenbak)"
 
-#: chat.js:1062
+#: chat.js:1065
 #, javascript-format
 msgid "Could not delete this conversation: %s"
 msgstr "Kan dit gesprek niet verwijderen: %s"
 
-#: chat.js:1120
+#: chat.js:1123
 msgid "Loading the conversation…"
 msgstr "Gesprek laden…"
 
-#: chat.js:1124
+#: chat.js:1127
 #, javascript-format
 msgid "Could not read this conversation: %s"
 msgstr "Kan dit gesprek niet lezen: %s"
 
-#: chat.js:1135
+#: chat.js:1138
 msgid "Conversation resumed: your next message continues it."
 msgstr "Gesprek hervat: je volgende bericht gaat erop verder."
 
-#: chat.js:1144
+#: chat.js:1147
 #, javascript-format
 msgid "%s attachment(s)"
 msgstr "%s bijlage(n)"
 
-#: chat.js:1164
+#: chat.js:1167
 #, javascript-format
 msgid "%s earlier messages: scroll up or click to show %s more"
 msgstr "%s eerdere berichten: scrol omhoog of klik om er nog %s te tonen"
 
-#: chat.js:1223
+#: chat.js:1226
 msgid "Could not read the image from the clipboard."
 msgstr "Kan de afbeelding niet van het klembord lezen."
 
-#: chat.js:1268
+#: chat.js:1271
 msgid "Click to open the image"
 msgstr "Klik om de afbeelding te openen"
 
-#: chat.js:1277 chat.js:1311
+#: chat.js:1280 chat.js:1314
 msgid "Remove this attachment"
 msgstr "Deze bijlage verwijderen"
 
-#: chat.js:1296 window.js:359
+#: chat.js:1299 window.js:360
 msgid "Add a message, or send the attachments…"
 msgstr "Voeg een bericht toe of verstuur de bijlagen…"
 
-#: chat.js:1308
+#: chat.js:1311
 msgid "Sent as a path: Claude Code reads it with its tools."
 msgstr "Verstuurd als pad: Claude Code leest het bestand met zijn tools."
 
-#: chat.js:1323
+#: chat.js:1326
 #, javascript-format
 msgid "Could not attach %s: %s"
 msgstr "Kan %s niet bijvoegen: %s"
 
-#: chat.js:1330
+#: chat.js:1333
 msgid "not a local file"
 msgstr "geen lokaal bestand"
 
-#: chat.js:1430
+#: chat.js:1433
 msgid "Working…"
 msgstr "Bezig…"
 
-#: chat.js:1442
+#: chat.js:1445
 msgid "Claude Code reported an error."
 msgstr "Claude Code heeft een fout gemeld."
 
-#: chat.js:1587 chat.js:1669 chat.js:1674 chat.js:1817 chat.js:1824
+#: chat.js:1590 chat.js:1672 chat.js:1677 chat.js:1820 chat.js:1827
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: chat.js:1589
+#: chat.js:1592
 msgid "Copy the selection"
 msgstr "De selectie kopiëren"
 
-#: chat.js:1595 chat.js:1673 chat.js:1823
+#: chat.js:1598 chat.js:1676 chat.js:1826
 msgid "Copied"
 msgstr "Gekopieerd"
 
-#: chat.js:1668
+#: chat.js:1671
 msgid "code"
 msgstr "code"
 
-#: chat.js:1670
+#: chat.js:1673
 msgid "Copy this code"
 msgstr "Deze code kopiëren"
 
-#: chat.js:1819
+#: chat.js:1822
 msgid ""
 "Copy this reply to the clipboard (Markdown), or only the text you selected"
 msgstr ""
 "Dit antwoord naar het klembord kopiëren (Markdown), of alleen de "
 "geselecteerde tekst"
 
-#: chat.js:1861
+#: chat.js:1864
 msgid ""
 "Replies use your Claude plan, like Claude Code in a terminal. Tools, model "
 "and working folder can be changed in the settings."
@@ -917,11 +940,11 @@ msgstr ""
 "Antwoorden gebruiken je Claude-abonnement, net als Claude Code in een "
 "terminal. Tools, model en werkmap kun je wijzigen in de instellingen."
 
-#: chat.js:1869
+#: chat.js:1872
 msgid "Stop the reply"
 msgstr "Het antwoord stoppen"
 
-#: chat.js:1869
+#: chat.js:1872
 msgid "Send (Enter)"
 msgstr "Versturen (Enter)"
 
@@ -1015,114 +1038,114 @@ msgstr "sneller dan gepland"
 msgid "on track"
 msgstr "op schema"
 
-#: util.js:108
+#: util.js:113
 msgid "now"
 msgstr "nu"
 
-#: util.js:110
+#: util.js:115
 #, javascript-format
 msgid "%s min"
 msgstr "%s min"
 
-#: util.js:112
+#: util.js:117
 #, javascript-format
 msgid "%s h %s"
 msgstr "%s u %s"
 
-#: util.js:113
+#: util.js:118
 #, javascript-format
 msgid "%s d %s h"
 msgstr "%s d %s u"
 
-#: util.js:133
+#: util.js:138
 #, javascript-format
 msgid "today at %s"
 msgstr "vandaag om %s"
 
-#: util.js:134
+#: util.js:139
 #, javascript-format
 msgid "tomorrow at %s"
 msgstr "morgen om %s"
 
-#: util.js:138
+#: util.js:143
 #, javascript-format
 msgid "%s at %s"
 msgstr "%s om %s"
 
-#: util.js:164
+#: util.js:169
 msgid "Press Enter to close this window."
 msgstr "Druk op Enter om dit venster te sluiten."
 
-#: util.js:322
+#: util.js:331
 msgid "Window size: drag or scroll to enlarge"
 msgstr "Venstergrootte: sleep of scrol om te vergroten"
 
-#: util.js:332
+#: util.js:341
 msgid "Change the theme"
 msgstr "Het thema wijzigen"
 
-#: util.js:339
+#: util.js:348
 msgid "Theme"
 msgstr "Thema"
 
-#: util.js:341
+#: util.js:350
 msgid "More settings…"
 msgstr "Meer instellingen…"
 
-#: util.js:342
+#: util.js:351
 msgid "Open the applet settings"
 msgstr "De appletinstellingen openen"
 
-#: util.js:361
+#: util.js:370
 #, javascript-format
 msgid "Apply the %s theme"
 msgstr "Het thema %s toepassen"
 
-#: util.js:391
+#: util.js:400
 msgid "Midnight"
 msgstr "Middernacht"
 
-#: util.js:391
+#: util.js:400
 msgid "Ocean"
 msgstr "Oceaan"
 
-#: util.js:391
+#: util.js:400
 msgid "Forest"
 msgstr "Bos"
 
-#: util.js:391
+#: util.js:400
 msgid "Violet"
 msgstr "Violet"
 
-#: util.js:391
+#: util.js:400
 msgid "Rose"
 msgstr "Roze"
 
-#: util.js:391
+#: util.js:400
 msgid "Ember"
 msgstr "Gloed"
 
-#: util.js:391
+#: util.js:400
 msgid "Sunset"
 msgstr "Zonsondergang"
 
-#: util.js:392
+#: util.js:401
 msgid "Nord"
 msgstr "Nord"
 
-#: util.js:392
+#: util.js:401
 msgid "Graphite"
 msgstr "Grafiet"
 
-#: util.js:392
+#: util.js:401
 msgid "High contrast"
 msgstr "Hoog contrast"
 
-#: util.js:392
+#: util.js:401
 msgid "Light"
 msgstr "Licht"
 
-#: util.js:392
+#: util.js:401
 msgid "Paper"
 msgstr "Papier"
 
@@ -1130,11 +1153,11 @@ msgstr "Papier"
 msgid "Close this window"
 msgstr "Dit venster sluiten"
 
-#: window.js:164
+#: window.js:165
 msgid "Claude Code chat"
 msgstr "Claude Code-chat"
 
-#: window.js:338
+#: window.js:339
 msgid "Drop to attach"
 msgstr "Zet neer om bij te voegen"
 
