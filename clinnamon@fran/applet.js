@@ -36,11 +36,14 @@ const Chat = require('./chat');
 const Win = require('./window');
 const Drop = require('./drop');
 const Activity = require('./activity');
+const { NOTES } = require('./notes');
 const MessageTray = imports.ui.messageTray;
 const { _, fmt, UUID, label, num, fmtPct, fmtMoney, fmtDuration, fmtWhen, expandHome, capitalize } = U;
 
 const API_URL = "https://api.anthropic.com/api/oauth/usage";
 const MODELS_URL = "https://api.anthropic.com/v1/models?limit=100";
+const PROJECT_PAGE = "https://github.com/francoisbillard/cinnamon-applets/tree/main/clinnamon@fran";
+const REPORT_PAGE = "https://github.com/francoisbillard/cinnamon-applets/issues";
 const USAGE_PAGE = "https://claude.ai/settings/usage";
 const UA = "Cinnamon-Clinnamon-Applet/1.1";
 const COLORS = U.LEVEL_COLORS;
@@ -68,6 +71,10 @@ class ClinnamonApplet extends Applet.Applet {
         this._plan = {};
 
         this.settings = new Settings.AppletSettings(this, UUID, instanceId);
+        this._windows = [];
+        this._dir = metadata.path;
+        this.settings.bind("language", "language", () => this._applyLanguage());
+        U.setLanguage(this._dir, this.language);
         this.settings.bind("panel-mode", "panel_mode", () => this._updatePanel());
         this.settings.bind("show-ring", "show_ring", () => this._updatePanel());
         this.settings.bind("show-reset", "show_reset", () => this._updatePanel());
@@ -92,7 +99,6 @@ class ClinnamonApplet extends Applet.Applet {
                 if (this._chat) this._chat.updateContext();
                 for (let w of this._windows) w.updateContext();
             });
-        this._windows = [];
         this._drop = new Drop.DropHelper(metadata.path);
         this._activity = new Activity.ActivityMonitor(() => this._showActivityState());
         this.settings.bind("signal-mode", "signal_mode", () => this._toggleActivity());
@@ -498,7 +504,7 @@ class ClinnamonApplet extends Applet.Applet {
             return;
         }
         let esc = s => GLib.markup_escape_text(String(s), -1);
-        let pct = p => (p < 10 && p % 1 !== 0 ? p.toFixed(1).replace(".", (1.5).toLocaleString().charAt(1)) : String(Math.round(p))) + " %";
+        let pct = p => (p < 10 && p % 1 !== 0 ? p.toFixed(1).replace(".", U.decSep()) : String(Math.round(p))) + " %";
 
         // rows: [name, value, detail] laid out as aligned monospace columns
         let rows = this._limits().map(l => [
@@ -941,20 +947,27 @@ class ClinnamonApplet extends Applet.Applet {
         let titles = new St.BoxLayout({ vertical: true, x_expand: true });
         this._brand = new St.BoxLayout({ style_class: "cu-brand" });
         this._paintBrand(this.theme);
-        // clicking the name shows the presentation again
+        // clicking the name opens "About"
         // a button would centre the name in the column: the label itself is clickable
         let brandBox = new St.BoxLayout({ reactive: true, track_hover: true, style_class: "cu-brand-btn" });
         brandBox.add_child(this._brand);
-        U.tip(brandBox, _("About Clinnamon: show the presentation"));
+        U.tip(brandBox, _("About Clinnamon"));
         brandBox.connect("button-release-event", (actor, e) => {
-            if (e.get_button() === 1) this._showIntro();
+            if (e.get_button() === 1) this._showAbout();
             return Clutter.EVENT_STOP;
         });
         let line = new St.BoxLayout();
         line.add_child(brandBox);
         titles.add_child(line);
+        // version (click: release notes) and plan
+        let sub = new St.BoxLayout();
+        let version = new St.Button({ label: "v" + this._version, style_class: "cu-plan cu-version", can_focus: true });
+        U.tip(version, "Release notes");
+        version.connect("clicked", () => this._showNotes());
+        sub.add_child(version);
         this._planLabel = label("", "cu-plan");
-        titles.add_child(this._planLabel);
+        sub.add_child(this._planLabel);
+        titles.add_child(sub);
         header.add_child(titles);
 
         this._refreshBtn = U.iconButton("view-refresh-symbolic", _("Update the usage percentages now (otherwise automatic every few minutes)"), () => this._refresh());
@@ -1004,6 +1017,41 @@ class ClinnamonApplet extends Applet.Applet {
 
         this._applyPopupSize(this.popup_size);
         this._showTab(this.tab === "chat" ? "chat" : "usage");
+    }
+
+    /* The language was changed in the settings: build everything again with the new texts.
+       Conversations are reopened where they were, so a reply being written must end first. */
+    _applyLanguage() {
+        if (this._langTimer) { GLib.source_remove(this._langTimer); this._langTimer = 0; }
+        if (this._chatViews().some(v => v.busy)) {
+            this._langTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+                this._langTimer = 0;
+                this._applyLanguage();
+                return GLib.SOURCE_REMOVE;
+            });
+            return;
+        }
+        U.setLanguage(this._dir, this.language);
+        this.menu.close(false);
+        let saved = this._chat.snapshot(), intro = !!this._intro;
+        this._chat.destroy();
+        this._root.destroy_all_children();
+        this._intro = this._introGo = null;
+        this._alertSig = null;
+        this._buildMenu();
+        this._chat.restore(saved);
+        if (intro) this._showIntro();
+        this._windows = this._windows.map(w => {
+            let state = w.state, chat = w.kind === "chat" ? w.view.snapshot() : null;
+            w.destroy();
+            let n = new Win.FloatingWindow(this, state);
+            if (chat) n.view.restore(chat);
+            return n;
+        });
+        this._saveWindows();
+        this._refresh();        // the errors and the names of the limits
+        this._render();
+        this._showActivityState();
     }
 
     /* "Attach files" dialog. The popup is modal and would block the dialog, so it
@@ -1135,7 +1183,7 @@ class ClinnamonApplet extends Applet.Applet {
 
         let items = [
             [null, "cu-ring-symbolic", _("Usage at a glance"),
-             _("The ring and the percentages in the panel show how much of your 5-hour session and of your weekly limit you have used. Click it for the details: limits per model, reset times, and what uses your plan.")],
+             _("The ring and the percentages in the panel show how much of your 5-hour session and of your weekly limit you have used. Click them, in the panel, to open this window: the Usage tab gives the details (limits per model, reset times, what uses your plan).")],
             [null, "user-available-symbolic", _("Chat with Claude Code"),
              _("Ask questions, paste images, drop files, and resume past conversations folder by folder. Replies count against your plan, like Claude Code in a terminal.")],
             [null, "cu-pop-out-symbolic", _("Floating windows"),
@@ -1173,14 +1221,117 @@ class ClinnamonApplet extends Applet.Applet {
         buttons.add_child(tune);
         box.add_child(buttons);
 
+        this._showPage(box, go);
+    }
+
+    /* A page in place of the tabs (presentation, About); first: the button that gets the focus */
+    _showPage(box, first) {
         this._intro = box;
         this._root.insert_child_above(box, this._tabsBox);
-        // focus "Get started" before hiding the tabs: if the focused field of the
+        // focus the page before hiding the tabs: if the focused field of the
         // chat disappeared, the popup would see the focus leave and close
-        this._introGo = go;
-        if (this.menu.isOpen) go.grab_key_focus();
+        this._introGo = first;
+        if (this.menu.isOpen) first.grab_key_focus();
         for (let a of [this._tabsBox, this._usageScroll, this._chat.actor, this._controls.panel, this._controls.actor])
             a.visible = false;
+    }
+
+    /* settings buttons of the About page */
+    showAbout() {
+        if (this._intro) this._closeIntro();
+        this._showAbout();
+        if (!this.menu.isOpen) this.menu.open();
+    }
+
+    openProject() { this.menu.close(); Util.spawn(["xdg-open", PROJECT_PAGE]); }
+    openReport() { this.menu.close(); Util.spawn(["xdg-open", REPORT_PAGE]); }
+
+    /* Release notes (notes.js), always in English. */
+    _showNotes() {
+        if (this._intro) this._closeIntro();
+        let box = new St.BoxLayout({ vertical: true, style_class: "cu-intro" });
+        let head = new St.BoxLayout({ vertical: true, style_class: "cu-intro-head" });
+        head.add_child(label("Release notes", "cu-intro-title"));
+        head.add_child(label("What changed in Clinnamon, version by version", "cu-intro-sub"));
+        box.add_child(head);
+
+        let list = new St.BoxLayout({ vertical: true, style_class: "cu-notes" });
+        let day = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        for (let n of NOTES) {
+            let card = new St.BoxLayout({ vertical: true, style_class: "cu-card cu-note" });
+            let top = new St.BoxLayout({ style_class: "cu-note-head" });
+            top.add_child(label(n.version, "cu-note-version"));
+            top.add_child(label(n.title, "cu-note-title"));
+            top.add_child(new St.Widget({ x_expand: true }));
+            top.add_child(label(n.version === this._version ? "Installed" : day(n.date), n.version === this._version ? "cu-note-current" : "cu-note-date"));
+            card.add_child(top);
+            for (let [kind, text] of n.changes) {
+                let row = new St.BoxLayout({ style_class: "cu-note-row" });
+                let tag = label(kind, "cu-note-tag cu-note-" + kind.toLowerCase());
+                tag.y_align = Clutter.ActorAlign.START;
+                row.add_child(tag);
+                let t = label(text, "cu-intro-text");
+                t.clutter_text.line_wrap = true;
+                t.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                let col = new St.BoxLayout({ vertical: true, x_expand: true });
+                col.add_child(t);
+                row.add_child(col);
+                card.add_child(row);
+            }
+            list.add_child(card);
+        }
+        let scroll = new St.ScrollView({ clip_to_allocation: true, x_expand: true, hscrollbar_policy: St.PolicyType.NEVER,
+                                         vscrollbar_policy: St.PolicyType.AUTOMATIC });
+        scroll.add_actor(list);
+        scroll.height = Math.max(260, this._usageRoom - 90);   // the window keeps its size
+        box.add_child(scroll);
+
+        let buttons = new St.BoxLayout({ style_class: "cu-welcome-buttons" });
+        let close = new St.Button({ style_class: "cu-welcome-btn", can_focus: true, label: _("Close") });
+        close.connect("clicked", () => this._closeIntro());
+        buttons.add_child(close);
+        box.add_child(buttons);
+        this._showPage(box, close);
+    }
+
+    _showAbout() {
+        if (this._intro) return;
+        let box = new St.BoxLayout({ vertical: true, style_class: "cu-intro" });
+        let head = new St.BoxLayout({ style_class: "cu-intro-row" });
+        head.add_child(new St.Icon({ gicon: new Gio.FileIcon({ file: Gio.File.new_for_path(this._dir + "/icon.png") }),
+                                     icon_size: 56, y_align: Clutter.ActorAlign.CENTER }));
+        let names = new St.BoxLayout({ vertical: true, y_align: Clutter.ActorAlign.CENTER, style_class: "cu-intro-head" });
+        names.add_child(label("Clinnamon", "cu-intro-title"));
+        names.add_child(label(fmt(_("Version %s"), this._version), "cu-intro-sub"));
+        names.add_child(label(fmt(_("Created by %s"), "François Billard"), "cu-intro-sub"));
+        head.add_child(names);
+        box.add_child(head);
+        for (let text of [
+            _("Your Claude plan usage at a glance (5-hour session, weekly and per-model limits) and a Claude Code chat, right in the panel. For Claude Code: uses its local sign-in."),
+            _("Made with Claude: developed with its help, designed and tested by the author."),
+            _("Free software under the MIT licence."),
+            _("An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks."),
+        ]) {
+            let t = label(text, "cu-intro-text");
+            t.clutter_text.line_wrap = true;
+            box.add_child(t);
+        }
+        let button = (text, tip, style, run) => {
+            let b = new St.Button({ style_class: style, can_focus: true, label: text, y_align: Clutter.ActorAlign.CENTER });
+            if (tip) U.tip(b, tip);
+            b.connect("clicked", run);
+            return b;
+        };
+        let links = new St.BoxLayout({ style_class: "cu-welcome-buttons" });
+        links.add_child(button(_("Source code and help"), _("Opens the project's page on GitHub"), "cu-model-chip", () => this.openProject()));
+        links.add_child(button(_("Report a problem"), _("Opens the list of reports on GitHub. The applet itself sends nothing."), "cu-model-chip", () => this.openReport()));
+        box.add_child(links);
+        let buttons = new St.BoxLayout({ style_class: "cu-welcome-buttons" });
+        let close = button(_("Close"), null, "cu-welcome-btn", () => this._closeIntro());
+        buttons.add_child(close);
+        buttons.add_child(button(_("Presentation"), _("Show the introduction again"), "cu-copy", () => { this._closeIntro(); this._showIntro(); }));
+        box.add_child(buttons);
+        this._showPage(box, close);
     }
 
     _closeIntro() {
@@ -1296,7 +1447,7 @@ class ClinnamonApplet extends Applet.Applet {
     _render() {
         if (!this._usage) return;
         let plan = this._planName();
-        this._planLabel.text = "v" + this._version + (plan ? "  ·  " + plan : "");
+        this._planLabel.text = plan ? "  ·  " + plan : "";
         if (this.menu.isOpen) { this._usage.render(); this._fitUsage(); }
         for (let w of this._windows) w.render();
     }
@@ -1352,6 +1503,7 @@ class ClinnamonApplet extends Applet.Applet {
         this._activity.destroy();
         this._updateSweep();   // stops its timer
         this._notifySessions();   // withdraws the notifications
+        if (this._langTimer) { GLib.source_remove(this._langTimer); this._langTimer = 0; }
         if (this._pasteTimer) { GLib.source_remove(this._pasteTimer); this._pasteTimer = 0; }
         if (this._renewTimer) { GLib.source_remove(this._renewTimer); this._renewTimer = 0; }
         if (this._turnTimer) { GLib.source_remove(this._turnTimer); this._turnTimer = 0; }

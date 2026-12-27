@@ -1,0 +1,1377 @@
+# Japanese translation of Clinnamon. Written with Claude, not yet proofread by a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: clinnamon@fran\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 11:09+0100\n"
+"PO-Revision-Date: 2026-12-27 12:00+0100\n"
+"Last-Translator: Clinnamon author\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:282
+msgid "Claude is waiting for your answer"
+msgstr "Claude があなたの回答を待っています"
+
+#: applet.js:282
+msgid "Claude could not answer"
+msgstr "Claude は回答できませんでした"
+
+#: applet.js:282
+msgid "Claude has finished"
+msgstr "Claude の作業が完了しました"
+
+#: applet.js:288
+msgid "Go there"
+msgstr "移動"
+
+#: applet.js:351 applet.js:414
+msgid "waiting for your answer"
+msgstr "回答待ち"
+
+#: applet.js:351 applet.js:414
+msgid "failed"
+msgstr "失敗"
+
+#: applet.js:351 applet.js:414
+msgid "finished"
+msgstr "完了"
+
+#: applet.js:351 applet.js:414
+msgid "working"
+msgstr "作業中"
+
+#: applet.js:363
+msgid "Claude Code session in a terminal"
+msgstr "端末の Claude Code セッション"
+
+#: applet.js:363
+#, javascript-format
+msgid ""
+"Bring its window to the front. If the window has tabs, it is the one named "
+"“%s”."
+msgstr ""
+"ウィンドウを前面に表示します。タブがある場合は「%s」という名前のタブです。"
+
+#: applet.js:384
+msgid ""
+"Its window was not found: it may run in tmux, over SSH or in a closed "
+"terminal."
+msgstr ""
+"ウィンドウが見つかりません。tmux、SSH 経由、または閉じた端末で動作している可"
+"能性があります。"
+
+#: applet.js:427
+#, javascript-format
+msgid "and %s more"
+msgstr "他 %s 件"
+
+#: applet.js:503 applet.js:517 window.js:164
+msgid "Clinnamon"
+msgstr "Clinnamon"
+
+#: applet.js:503
+msgid "loading…"
+msgstr "読み込み中…"
+
+#: applet.js:512
+#, javascript-format
+msgid "resets in %s"
+msgstr "%s後にリセット"
+
+#: applet.js:515 usage.js:150
+msgid "Extra usage"
+msgstr "追加使用量"
+
+#: applet.js:522 usage.js:161
+msgid "No usage limits reported for this account."
+msgstr "このアカウントの使用上限は報告されていません。"
+
+#: applet.js:585
+#, javascript-format
+msgid ""
+"Claude Code credentials not found (%s). Install Claude Code and sign in with "
+"“claude”, then /login."
+msgstr ""
+"Claude Code の認証情報が見つかりません (%s)。Claude Code をインストールし、"
+"「claude」を実行してから /login でサインインしてください。"
+
+#: applet.js:591
+#, javascript-format
+msgid "Unreadable credentials file (%s)."
+msgstr "認証情報ファイルを読み取れません (%s)。"
+
+#: applet.js:593
+msgid ""
+"No Claude subscription sign-in found. Claude Code may be using an API key: "
+"run “claude”, then /login and choose your Claude account."
+msgstr ""
+"Claude サブスクリプションのサインインが見つかりません。Claude Code が API "
+"キーを使用している可能性があります。「claude」を実行し、/login で Claude アカ"
+"ウントを選択してください。"
+
+#: applet.js:607
+msgid ""
+"Your Claude Code sign-in has expired. Run “claude” once to renew it — the "
+"applet will pick it up automatically."
+msgstr ""
+"Claude Code のサインインの有効期限が切れました。「claude」を一度実行して更新"
+"してください。アプレットには自動的に反映されます。"
+
+#: applet.js:630
+msgid "Claude rejected the sign-in token. Run “claude” once to renew it."
+msgstr ""
+"Claude がサインイントークンを拒否しました。「claude」を一度実行して更新してく"
+"ださい。"
+
+#: applet.js:632
+msgid "This account has no access to plan usage data (HTTP 403)."
+msgstr ""
+"このアカウントにはプランの使用量データへのアクセス権がありません (HTTP 403)。"
+
+#: applet.js:636
+msgid "Rate limited by the server — will retry on the next cycle."
+msgstr "サーバーのリクエスト制限中です。次回の更新時に再試行します。"
+
+#: applet.js:638
+#, javascript-format
+msgid "Server error (HTTP %s)."
+msgstr "サーバーエラー (HTTP %s)。"
+
+#: applet.js:650
+msgid "Network error — check your connection."
+msgstr "ネットワークエラーです。接続を確認してください。"
+
+#: applet.js:803
+msgid ""
+"Sign in to Claude Code with your Claude account: follow the prompts in your "
+"browser."
+msgstr ""
+"Claude アカウントで Claude Code にサインインします。ブラウザーの指示に従って"
+"ください。"
+
+#: applet.js:844 applet.js:883
+msgid "Current session"
+msgstr "現在のセッション"
+
+#: applet.js:844 applet.js:883
+msgid "Rolling 5-hour window"
+msgstr "5時間ごとの使用枠"
+
+#: applet.js:845 applet.js:884
+msgid "Weekly"
+msgstr "週間"
+
+#: applet.js:845 applet.js:884
+msgid "All models"
+msgstr "すべてのモデル"
+
+#: applet.js:846 applet.js:885 applet.js:886 applet.js:887
+#, javascript-format
+msgid "Weekly — %s"
+msgstr "週間 — %s"
+
+#: applet.js:846
+msgid "model"
+msgstr "モデル"
+
+#: applet.js:846 applet.js:885 applet.js:886
+#, javascript-format
+msgid "Separate limit for %s"
+msgstr "%s 専用の上限"
+
+#: applet.js:887
+msgid "connected apps"
+msgstr "連携アプリ"
+
+#: applet.js:907
+msgid "enabled"
+msgstr "有効"
+
+#: applet.js:934
+#, javascript-format
+msgid "%s: %s used"
+msgstr "%s: %s 使用済み"
+
+#: applet.js:935
+#, javascript-format
+msgid "resets %s (in %s)"
+msgstr "%s にリセット (残り %s)"
+
+#: applet.js:936
+msgid "Claude: limit almost reached"
+msgstr "Claude: まもなく上限に達します"
+
+#: applet.js:936
+msgid "Claude: high usage"
+msgstr "Claude: 使用量が多くなっています"
+
+#: applet.js:954
+msgid "About Clinnamon"
+msgstr "Clinnamon について"
+
+#: applet.js:973 window.js:60
+msgid ""
+"Update the usage percentages now (otherwise automatic every few minutes)"
+msgstr "使用率を今すぐ更新 (通常は数分ごとに自動更新)"
+
+#: applet.js:975
+msgid "Open the usage page on claude.ai"
+msgstr "claude.ai の使用量ページを開く"
+
+#: applet.js:978
+msgid "Detach into a floating window (the conversation moves into it)"
+msgstr "フローティングウィンドウに切り離す (会話もそこへ移動します)"
+
+#: applet.js:979
+msgid "Applet settings"
+msgstr "アプレットの設定"
+
+#: applet.js:988
+msgid "Usage"
+msgstr "使用量"
+
+#: applet.js:988 chat.js:931 chat.js:967
+msgid "Chat"
+msgstr "チャット"
+
+#: applet.js:990
+msgid "Your plan's limits: session, week, breakdown"
+msgstr "プランの上限: セッション、週間、内訳"
+
+#: applet.js:990
+msgid "Chat with Claude Code on your plan"
+msgstr "ご利用のプランで Claude Code とチャット"
+
+#: applet.js:1081 chat.js:844
+msgid "Choose the working folder"
+msgstr "作業フォルダーを選択"
+
+#: applet.js:1081
+msgid "Attach files"
+msgstr "ファイルを添付"
+
+#: applet.js:1098
+msgid "Short answer"
+msgstr "短い回答"
+
+#: applet.js:1099
+msgid ""
+"Answer yes or no when the question allows it, otherwise in one sentence. No "
+"introduction and no explanation unless I ask for one."
+msgstr ""
+"「はい」か「いいえ」で答えられる質問にはそのどちらかで、それ以外は一文で答え"
+"てください。こちらから求めない限り、前置きや説明は不要です。"
+
+#: applet.js:1100
+msgid "Step by step"
+msgstr "ステップごとに"
+
+#: applet.js:1101
+msgid ""
+"Explain step by step, in plain words, with a short example when it helps. "
+"Define technical terms the first time you use them."
+msgstr ""
+"平易な言葉で順を追って説明し、役立つ場合は短い例を添えてください。専門用語は"
+"最初に使うときに定義してください。"
+
+#: applet.js:1178 usage.js:44
+msgid "Welcome to Clinnamon"
+msgstr "Clinnamon へようこそ"
+
+#: applet.js:1179
+msgid "Your Claude plan, right in the Cinnamon panel."
+msgstr "Claude プランを Cinnamon のパネルに。"
+
+#: applet.js:1185
+msgid "Usage at a glance"
+msgstr "使用量がひと目でわかる"
+
+#: applet.js:1186
+msgid ""
+"The ring and the percentages in the panel show how much of your 5-hour "
+"session and of your weekly limit you have used. Click them, in the panel, to "
+"open this window: the Usage tab gives the details (limits per model, reset "
+"times, what uses your plan)."
+msgstr ""
+"パネルのリングとパーセント表示は、5時間のセッションと週間上限をどれだけ使った"
+"かを示します。パネル上のリングや数値をクリックするとこのウィンドウが開き、"
+"「使用量」タブで詳細（モデルごとの上限、リセット時刻、プランの使用内訳）を確"
+"認できます。"
+
+#: applet.js:1187 chat.js:1859
+msgid "Chat with Claude Code"
+msgstr "Claude Code とチャット"
+
+#: applet.js:1188
+msgid ""
+"Ask questions, paste images, drop files, and resume past conversations "
+"folder by folder. Replies count against your plan, like Claude Code in a "
+"terminal."
+msgstr ""
+"質問する、画像を貼り付ける、ファイルをドロップする、過去の会話をフォルダーご"
+"とに再開する、といったことができます。端末の Claude Code と同様に、返信はプラ"
+"ンの使用量に含まれます。"
+
+#: applet.js:1189
+msgid "Floating windows"
+msgstr "フローティングウィンドウ"
+
+#: applet.js:1190
+msgid ""
+"Detach the usage or a conversation into windows on the desktop, as many as "
+"you like, each with its own theme."
+msgstr ""
+"使用量や会話を、デスクトップ上のウィンドウとしていくつでも切り離せます。テー"
+"マはウィンドウごとに設定できます。"
+
+#: applet.js:1191
+msgid "No password, no key"
+msgstr "パスワードもキーも不要"
+
+#: applet.js:1192
+msgid ""
+"It reuses the Claude Code sign-in already on this computer and only talks to "
+"Anthropic. An independent project, not made by Anthropic."
+msgstr ""
+"このコンピューターにある Claude Code のサインインを利用し、Anthropic とのみ通"
+"信します。Anthropic 製ではない、独立したプロジェクトです。"
+
+#: applet.js:1208
+msgid ""
+"You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
+"The next screen helps you set it up."
+msgstr ""
+"Pro、Max、Team、Enterprise のいずれかのプランでサインインした Claude Code が"
+"必要です。次の画面で設定をご案内します。"
+
+#: applet.js:1209
+msgid "Claude Code is set up: you are ready to go."
+msgstr "Claude Code は設定済みです。すぐに始められます。"
+
+#: applet.js:1214
+msgid "Get started"
+msgstr "始める"
+
+#: applet.js:1215
+msgid "Close this presentation (it can be shown again from the settings)"
+msgstr "この紹介を閉じる (設定から再表示できます)"
+
+#: applet.js:1218
+msgid "Settings"
+msgstr "設定"
+
+#: applet.js:1219
+msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
+msgstr "パネルの表示、通知、テーマ、チャットで Claude Code に許可する操作"
+
+#: applet.js:1288 applet.js:1328
+msgid "Close"
+msgstr "閉じる"
+
+#: applet.js:1303
+#, javascript-format
+msgid "Version %s"
+msgstr "バージョン %s"
+
+#: applet.js:1304
+#, javascript-format
+msgid "Created by %s"
+msgstr "作者: %s"
+
+#: applet.js:1308
+msgid ""
+"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
+"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
+"its local sign-in."
+msgstr ""
+"Claude プランの使用量 (5時間のセッション、週間上限、モデルごとの上限) をひと"
+"目で確認でき、Claude Code とのチャットもパネルから行えます。Claude Code 用: "
+"ローカルのサインインを使用します。"
+
+#: applet.js:1309
+msgid ""
+"Made with Claude: developed with its help, designed and tested by the author."
+msgstr ""
+"Claude とともに制作：Claude の支援で開発し、作者が設計とテストを行いました。"
+
+#: applet.js:1310
+msgid "Free software under the MIT licence."
+msgstr "MIT ライセンスのフリーソフトウェアです。"
+
+#: applet.js:1311
+msgid ""
+"An independent project, not affiliated with or endorsed by Anthropic. "
+"“Claude” and “Claude Code” are Anthropic's trademarks."
+msgstr ""
+"Anthropic とは提携しておらず、承認も受けていない独立したプロジェクトです。"
+"「Claude」と「Claude Code」は Anthropic の商標です。"
+
+#: applet.js:1324
+msgid "Source code and help"
+msgstr "ソースコードとヘルプ"
+
+#: applet.js:1324
+msgid "Opens the project's page on GitHub"
+msgstr "GitHub のプロジェクトページを開きます"
+
+#: applet.js:1325
+msgid "Report a problem"
+msgstr "問題を報告"
+
+#: applet.js:1325
+msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
+msgstr "GitHub の報告一覧を開きます。アプレット自体は何も送信しません。"
+
+#: applet.js:1330
+msgid "Presentation"
+msgstr "紹介"
+
+#: applet.js:1330
+msgid "Show the introduction again"
+msgstr "紹介をもう一度表示"
+
+#: applet.js:1442
+#, javascript-format
+msgid "%s plan"
+msgstr "%s プラン"
+
+#: chat.js:36 chat.js:507 chat.js:508
+msgid "Claude Code's default model for your plan"
+msgstr "ご利用のプランでの Claude Code の既定モデル"
+
+#: chat.js:37
+msgid "Fable: the most capable model"
+msgstr "Fable: 最も高性能なモデル"
+
+#: chat.js:38
+msgid "Opus: very capable, for demanding tasks"
+msgstr "Opus: 非常に高性能、難しいタスク向け"
+
+#: chat.js:39
+msgid "Sonnet: fast and capable, good everyday choice"
+msgstr "Sonnet: 高速で高性能、普段使いに最適"
+
+#: chat.js:40
+msgid "Haiku: the fastest, uses the least of your limits"
+msgstr "Haiku: 最速、上限の消費が最少"
+
+#: chat.js:240
+msgid "Attach files (or paste an image with Ctrl+V)"
+msgstr "ファイルを添付 (画像は Ctrl+V で貼り付け可能)"
+
+#: chat.js:241
+msgid "Conversation history: reopen or delete"
+msgstr "会話の履歴: 再開または削除"
+
+#: chat.js:243
+msgid "Start a new conversation"
+msgstr "新しい会話を始める"
+
+#: chat.js:261
+msgid "Choose the model for the next messages"
+msgstr "次のメッセージから使うモデルを選択"
+
+#: chat.js:335 chat.js:1291 chat.js:1382 window.js:359
+msgid "Ask Claude Code…"
+msgstr "Claude Code に質問…"
+
+#: chat.js:430 chat.js:517
+msgid "Default"
+msgstr "既定"
+
+#: chat.js:439
+#, javascript-format
+msgid "Other versions of %s"
+msgstr "%s の他のバージョン"
+
+#: chat.js:462
+msgid "latest"
+msgstr "最新"
+
+#: chat.js:463
+#, javascript-format
+msgid "Always the newest %s (now %s)"
+msgstr "常に最新の %s を使用 (現在は %s)"
+
+#: chat.js:486
+msgid "no tools"
+msgstr "ツールなし"
+
+#: chat.js:486
+msgid "read-only"
+msgstr "読み取り専用"
+
+#: chat.js:486
+msgid "can edit files"
+msgstr "ファイル編集可"
+
+#: chat.js:486
+msgid "full access"
+msgstr "フルアクセス"
+
+#: chat.js:488
+msgid "Home folder"
+msgstr "ホームフォルダー"
+
+#: chat.js:493
+msgid ""
+"No tools: Claude only answers from the conversation. It cannot read your "
+"files or search the web."
+msgstr ""
+"ツールなし: Claude は会話の内容だけをもとに回答します。ファイルの読み取りや"
+"ウェブ検索はできません。"
+
+#: chat.js:494
+msgid ""
+"Read-only: Claude can read files and search the web, but cannot modify "
+"anything or run commands."
+msgstr ""
+"読み取り専用: Claude はファイルの読み取りとウェブ検索ができますが、変更やコマ"
+"ンドの実行はできません。"
+
+#: chat.js:495
+msgid ""
+"Can edit files: Claude can read, create and modify files, and search the "
+"web, without asking you first. It cannot run commands."
+msgstr ""
+"ファイル編集可: Claude は確認なしでファイルの読み取り、作成、変更とウェブ検索"
+"ができます。コマンドは実行できません。"
+
+#: chat.js:496
+msgid ""
+"Full access: Claude can do everything, including running commands, without "
+"asking you first. Use with care."
+msgstr ""
+"フルアクセス: Claude はコマンドの実行を含むすべての操作を確認なしで行えます。"
+"注意して使用してください。"
+
+#: chat.js:498
+#, javascript-format
+msgid "Working folder: %s (Claude Code works and looks for files there)."
+msgstr "作業フォルダー: %s (Claude Code はここで作業し、ファイルを探します)。"
+
+#: chat.js:499
+msgid "Change the working folder (to resume its conversations)"
+msgstr "作業フォルダーを変更 (そのフォルダーの会話を再開できます)"
+
+#: chat.js:500
+msgid "Click to change it in the settings (it applies to all chats)."
+msgstr "クリックすると設定で変更できます (すべてのチャットに適用されます)。"
+
+#: chat.js:503
+#, javascript-format
+msgid "Default: %s"
+msgstr "既定: %s"
+
+#: chat.js:503
+msgid "Default model"
+msgstr "既定のモデル"
+
+#: chat.js:505
+#, javascript-format
+msgid "Default model: %s"
+msgstr "既定のモデル: %s"
+
+#: chat.js:506
+msgid "Chosen in the applet settings, Chat page."
+msgstr "アプレットの設定の「チャット」ページで選択されています。"
+
+#: chat.js:507
+msgid "Chosen in Claude Code's settings (the /model command)."
+msgstr "Claude Code の設定 (/model コマンド) で選択されています。"
+
+#: chat.js:508
+msgid "Its name appears here after the first reply."
+msgstr "最初の返信の後、ここに名前が表示されます。"
+
+#: chat.js:557 chat.js:653
+msgid "None"
+msgstr "なし"
+
+#: chat.js:558
+#, javascript-format
+msgid "Prompt: %s"
+msgstr "プロンプト: %s"
+
+#: chat.js:562
+msgid "System prompt: instructions Claude follows for the whole conversation"
+msgstr "システムプロンプト: 会話全体を通して Claude が従う指示"
+
+#: chat.js:627
+msgid "Choose a system prompt"
+msgstr "システムプロンプトを選択"
+
+#: chat.js:627 chat.js:676
+msgid "Instructions Claude follows in this conversation"
+msgstr "この会話で Claude が従う指示"
+
+#: chat.js:627 chat.js:845 chat.js:992
+msgid "Back to the chat"
+msgstr "チャットに戻る"
+
+#: chat.js:627 chat.js:845
+msgid "Close the list and return to the conversation"
+msgstr "一覧を閉じて会話に戻る"
+
+#: chat.js:629
+msgid "New prompt…"
+msgstr "新しいプロンプト…"
+
+#: chat.js:631
+msgid "Write instructions and give them a name"
+msgstr "指示を書いて名前を付ける"
+
+#: chat.js:646
+msgid "Click to use it from the next message"
+msgstr "クリックすると次のメッセージから使用します"
+
+#: chat.js:653
+msgid "Claude Code as it is"
+msgstr "Claude Code をそのまま使用"
+
+#: chat.js:656
+msgid "default"
+msgstr "既定"
+
+#: chat.js:666
+msgid "Used for new conversations: click to stop"
+msgstr "新しい会話で使用中: クリックで解除"
+
+#: chat.js:666
+msgid "Use it for every new conversation"
+msgstr "新しい会話で常に使用"
+
+#: chat.js:668
+msgid "Edit this prompt"
+msgstr "このプロンプトを編集"
+
+#: chat.js:669
+msgid "Delete this prompt (click twice)"
+msgstr "このプロンプトを削除 (2回クリック)"
+
+#: chat.js:676
+msgid "Edit the system prompt"
+msgstr "システムプロンプトを編集"
+
+#: chat.js:676
+msgid "New system prompt"
+msgstr "新しいシステムプロンプト"
+
+#: chat.js:676
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: chat.js:676
+msgid "Return to the list without saving"
+msgstr "保存せずに一覧に戻る"
+
+#: chat.js:678
+msgid "Name, for example: Short answer"
+msgstr "名前 (例: 短い回答)"
+
+#: chat.js:685
+msgid "Instructions for Claude…"
+msgstr "Claude への指示…"
+
+#: chat.js:704
+msgid "Save and use"
+msgstr "保存して使用"
+
+#: chat.js:706
+msgid "Save this prompt and use it in this conversation"
+msgstr "このプロンプトを保存し、この会話で使用"
+
+#: chat.js:834
+#, javascript-format
+msgid ""
+"Working folder: %s. No conversation there yet: your next message starts one."
+msgstr ""
+"作業フォルダー: %s。まだ会話はありません。次のメッセージで新しい会話が始まり"
+"ます。"
+
+#: chat.js:844
+msgid "Claude works there; each folder has its own conversations"
+msgstr "Claude はここで作業します。会話はフォルダーごとに分かれています"
+
+#: chat.js:847
+msgid "Other folder…"
+msgstr "他のフォルダー…"
+
+#: chat.js:849
+msgid "Choose any folder"
+msgstr "任意のフォルダーを選択"
+
+#: chat.js:868
+msgid "Default folder (applet settings)"
+msgstr "既定のフォルダー (アプレットの設定)"
+
+#: chat.js:871
+msgid "1 conversation"
+msgstr "1 件の会話"
+
+#: chat.js:871
+#, javascript-format
+msgid "%s conversations"
+msgstr "%s 件の会話"
+
+#: chat.js:873
+msgid "Click to work in this folder and see its conversations"
+msgstr "クリックするとこのフォルダーで作業し、その会話を表示します"
+
+#: chat.js:886
+msgid ""
+"The “claude” command was not found. Install Claude Code to use the chat."
+msgstr ""
+"「claude」コマンドが見つかりません。チャットを使うには Claude Code をインス"
+"トールしてください。"
+
+#: chat.js:914
+#, javascript-format
+msgid "Could not prepare the system prompt: %s"
+msgstr "システムプロンプトを準備できませんでした: %s"
+
+#: chat.js:927
+#, javascript-format
+msgid "Could not start Claude Code: %s"
+msgstr "Claude Code を起動できませんでした: %s"
+
+#: chat.js:941
+msgid "Claude is thinking…"
+msgstr "Claude が考えています…"
+
+#: chat.js:976
+msgid "Stopped."
+msgstr "停止しました。"
+
+#: chat.js:977
+msgid "Claude Code exited without answering."
+msgstr "Claude Code は回答せずに終了しました。"
+
+#: chat.js:991
+msgid "Resume a conversation"
+msgstr "会話を再開"
+
+#: chat.js:991
+#, javascript-format
+msgid "Recent conversations in %s"
+msgstr "%s の最近の会話"
+
+#: chat.js:992
+msgid "Close the history and return to the conversation"
+msgstr "履歴を閉じて会話に戻る"
+
+#: chat.js:997
+#, javascript-format
+msgid "No conversation yet in %s."
+msgstr "%s にはまだ会話がありません。"
+
+#: chat.js:1009
+msgid "1 message"
+msgstr "1 件のメッセージ"
+
+#: chat.js:1009
+#, javascript-format
+msgid "%s messages"
+msgstr "%s 件のメッセージ"
+
+#: chat.js:1010
+#, javascript-format
+msgid "%s tokens"
+msgstr "%s トークン"
+
+#: chat.js:1012
+msgid "current"
+msgstr "現在"
+
+#: chat.js:1019
+#, javascript-format
+msgid ""
+"Size: %s tokens. Claude rereads all of it with each new message, so a long "
+"conversation uses your limits faster."
+msgstr ""
+"サイズ: %s トークン。Claude は新しいメッセージのたびに全体を読み直すため、会"
+"話が長いほど上限に早く達します。"
+
+#: chat.js:1020
+msgid "Click to reopen this conversation and continue it"
+msgstr "クリックするとこの会話を開いて続けられます"
+
+#: chat.js:1047
+msgid "Delete?"
+msgstr "削除しますか?"
+
+#: chat.js:1060
+msgid "Delete this conversation (click twice; it goes to the trash)"
+msgstr "この会話を削除 (2回クリック、ゴミ箱に移動します)"
+
+#: chat.js:1062
+#, javascript-format
+msgid "Could not delete this conversation: %s"
+msgstr "この会話を削除できませんでした: %s"
+
+#: chat.js:1120
+msgid "Loading the conversation…"
+msgstr "会話を読み込み中…"
+
+#: chat.js:1124
+#, javascript-format
+msgid "Could not read this conversation: %s"
+msgstr "この会話を読み取れませんでした: %s"
+
+#: chat.js:1135
+msgid "Conversation resumed: your next message continues it."
+msgstr "会話を再開しました。次のメッセージから続きが始まります。"
+
+#: chat.js:1144
+#, javascript-format
+msgid "%s attachment(s)"
+msgstr "添付ファイル %s 件"
+
+#: chat.js:1164
+#, javascript-format
+msgid "%s earlier messages: scroll up or click to show %s more"
+msgstr ""
+"以前のメッセージ %s 件: 上にスクロールするかクリックするとさらに %s 件表示"
+
+#: chat.js:1223
+msgid "Could not read the image from the clipboard."
+msgstr "クリップボードの画像を読み取れませんでした。"
+
+#: chat.js:1268
+msgid "Click to open the image"
+msgstr "クリックして画像を開く"
+
+#: chat.js:1277 chat.js:1311
+msgid "Remove this attachment"
+msgstr "この添付ファイルを外す"
+
+#: chat.js:1296 window.js:359
+msgid "Add a message, or send the attachments…"
+msgstr "メッセージを追加するか、このまま添付ファイルを送信…"
+
+#: chat.js:1308
+msgid "Sent as a path: Claude Code reads it with its tools."
+msgstr "パスとして送信されます。Claude Code がツールで読み取ります。"
+
+#: chat.js:1323
+#, javascript-format
+msgid "Could not attach %s: %s"
+msgstr "%s を添付できませんでした: %s"
+
+#: chat.js:1330
+msgid "not a local file"
+msgstr "ローカルファイルではありません"
+
+#: chat.js:1430
+msgid "Working…"
+msgstr "作業中…"
+
+#: chat.js:1442
+msgid "Claude Code reported an error."
+msgstr "Claude Code がエラーを報告しました。"
+
+#: chat.js:1587 chat.js:1669 chat.js:1674 chat.js:1817 chat.js:1824
+msgid "Copy"
+msgstr "コピー"
+
+#: chat.js:1589
+msgid "Copy the selection"
+msgstr "選択範囲をコピー"
+
+#: chat.js:1595 chat.js:1673 chat.js:1823
+msgid "Copied"
+msgstr "コピーしました"
+
+#: chat.js:1668
+msgid "code"
+msgstr "コード"
+
+#: chat.js:1670
+msgid "Copy this code"
+msgstr "このコードをコピー"
+
+#: chat.js:1819
+msgid ""
+"Copy this reply to the clipboard (Markdown), or only the text you selected"
+msgstr ""
+"この返信 (Markdown)、または選択したテキストのみをクリップボードにコピー"
+
+#: chat.js:1861
+msgid ""
+"Replies use your Claude plan, like Claude Code in a terminal. Tools, model "
+"and working folder can be changed in the settings."
+msgstr ""
+"返信には、端末の Claude Code と同様に Claude プランが使用されます。ツール、モ"
+"デル、作業フォルダーは設定で変更できます。"
+
+#: chat.js:1869
+msgid "Stop the reply"
+msgstr "返信を停止"
+
+#: chat.js:1869
+msgid "Send (Enter)"
+msgstr "送信 (Enter)"
+
+#: usage.js:46
+msgid ""
+"This applet shows how much of your Claude plan you have used, and lets you "
+"chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
+"installed first."
+msgstr ""
+"このアプレットは Claude プランの使用量を表示し、Claude Code とのチャット機能"
+"を提供します。Claude Code のサインインを利用するため、先に Claude Code をイン"
+"ストールする必要があります。"
+
+#: usage.js:47
+msgid ""
+"Claude Code is installed. Sign in with your Claude account: a terminal "
+"opens, then follow the prompts in your browser."
+msgstr ""
+"Claude Code はインストール済みです。Claude アカウントでサインインしてくださ"
+"い。端末が開いたら、ブラウザーの指示に従ってください。"
+
+#: usage.js:52
+msgid ""
+"Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
+"Claude Code."
+msgstr ""
+"Pro、Max、Team、Enterprise のいずれかのプランが必要です。無料プランに Claude "
+"Code は含まれません。"
+
+#: usage.js:58
+msgid "Sign in"
+msgstr "サインイン"
+
+#: usage.js:59
+msgid "Opens a terminal running “claude auth login”"
+msgstr "端末を開いて「claude auth login」を実行します"
+
+#: usage.js:64
+msgid "The applet detects it automatically: no need to restart anything."
+msgstr "アプレットが自動的に検出します。再起動は不要です。"
+
+#: usage.js:98
+msgid "Could not fetch usage"
+msgstr "使用量を取得できませんでした"
+
+#: usage.js:102
+msgid "Showing the last known values."
+msgstr "最後に取得した値を表示しています。"
+
+#: usage.js:107
+msgid "Loading…"
+msgstr "読み込み中…"
+
+#: usage.js:114
+#, javascript-format
+msgid "Limit reached: %s"
+msgstr "上限に達しました: %s"
+
+#: usage.js:129
+msgid "Per-model limits"
+msgstr "モデルごとの上限"
+
+#: usage.js:135
+msgid "This week's breakdown"
+msgstr "今週の内訳"
+
+#: usage.js:142
+#, javascript-format
+msgid "%s of the weekly limit"
+msgstr "週間上限の %s"
+
+#: usage.js:167
+#, javascript-format
+msgid "Updated %s · every %s min"
+msgstr "%s 更新 · %s 分ごと"
+
+#: usage.js:168
+msgid "white mark = steady pace"
+msgstr "白い印 = 均等なペース"
+
+#: usage.js:197
+#, javascript-format
+msgid "Resets %s · in %s"
+msgstr "%s にリセット · 残り %s"
+
+#: usage.js:200
+msgid "ahead of pace"
+msgstr "ペース超過"
+
+#: usage.js:201
+msgid "on track"
+msgstr "ペース内"
+
+#: util.js:108
+msgid "now"
+msgstr "0分"
+
+#: util.js:110
+#, javascript-format
+msgid "%s min"
+msgstr "%s分"
+
+#: util.js:112
+#, javascript-format
+msgid "%s h %s"
+msgstr "%s時間%s分"
+
+#: util.js:113
+#, javascript-format
+msgid "%s d %s h"
+msgstr "%s日%s時間"
+
+#: util.js:133
+#, javascript-format
+msgid "today at %s"
+msgstr "今日 %s"
+
+#: util.js:134
+#, javascript-format
+msgid "tomorrow at %s"
+msgstr "明日 %s"
+
+#: util.js:138
+#, javascript-format
+msgid "%s at %s"
+msgstr "%s %s"
+
+#: util.js:164
+msgid "Press Enter to close this window."
+msgstr "Enter キーを押すとこのウィンドウを閉じます。"
+
+#: util.js:322
+msgid "Window size: drag or scroll to enlarge"
+msgstr "ウィンドウサイズ: ドラッグまたはスクロールで拡大"
+
+#: util.js:332
+msgid "Change the theme"
+msgstr "テーマを変更"
+
+#: util.js:339
+msgid "Theme"
+msgstr "テーマ"
+
+#: util.js:341
+msgid "More settings…"
+msgstr "その他の設定…"
+
+#: util.js:342
+msgid "Open the applet settings"
+msgstr "アプレットの設定を開く"
+
+#: util.js:361
+#, javascript-format
+msgid "Apply the %s theme"
+msgstr "%s テーマを適用"
+
+#: util.js:391
+msgid "Midnight"
+msgstr "ミッドナイト"
+
+#: util.js:391
+msgid "Ocean"
+msgstr "オーシャン"
+
+#: util.js:391
+msgid "Forest"
+msgstr "フォレスト"
+
+#: util.js:391
+msgid "Violet"
+msgstr "バイオレット"
+
+#: util.js:391
+msgid "Rose"
+msgstr "ローズ"
+
+#: util.js:391
+msgid "Ember"
+msgstr "残り火"
+
+#: util.js:391
+msgid "Sunset"
+msgstr "サンセット"
+
+#: util.js:392
+msgid "Nord"
+msgstr "Nord"
+
+#: util.js:392
+msgid "Graphite"
+msgstr "グラファイト"
+
+#: util.js:392
+msgid "High contrast"
+msgstr "ハイコントラスト"
+
+#: util.js:392
+msgid "Light"
+msgstr "ライト"
+
+#: util.js:392
+msgid "Paper"
+msgstr "ペーパー"
+
+#: window.js:61
+msgid "Close this window"
+msgstr "このウィンドウを閉じる"
+
+#: window.js:164
+msgid "Claude Code chat"
+msgstr "Claude Code チャット"
+
+#: window.js:338
+msgid "Drop to attach"
+msgstr "ドロップして添付"
+
+#. settings-schema.json / metadata.json
+msgid "General"
+msgstr "全般"
+
+#. settings-schema.json / metadata.json
+msgid "Panel"
+msgstr "パネル"
+
+#. settings-schema.json / metadata.json
+msgid "Alerts"
+msgstr "通知"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh and sign-in"
+msgstr "更新とサインイン"
+
+#. settings-schema.json / metadata.json
+msgid "Activity"
+msgstr "アクティビティ"
+
+#. settings-schema.json / metadata.json
+msgid "When Claude Code works, waits, fails or finishes"
+msgstr "Claude Code の作業中、待機中、失敗時、完了時"
+
+#. settings-schema.json / metadata.json
+msgid "Colours"
+msgstr "色"
+
+#. settings-schema.json / metadata.json
+msgid "About"
+msgstr "情報"
+
+#. settings-schema.json / metadata.json
+msgid "Language"
+msgstr "言語"
+
+#. settings-schema.json / metadata.json
+msgid "Automatic (system language)"
+msgstr "自動 (システムの言語)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Language of the panel, the popup and the windows. This settings window "
+"always follows the system language."
+msgstr ""
+"パネル、ポップアップ、ウィンドウの言語です。この設定ウィンドウは常にシステム"
+"の言語で表示されます。"
+
+#. settings-schema.json / metadata.json
+msgid "Text shown in the panel"
+msgstr "パネルに表示するテキスト"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) and weekly"
+msgstr "セッション (5時間) と週間"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) only"
+msgstr "セッション (5時間) のみ"
+
+#. settings-schema.json / metadata.json
+msgid "Weekly only"
+msgstr "週間のみ"
+
+#. settings-schema.json / metadata.json
+msgid "Highest limit"
+msgstr "使用率が最も高い上限"
+
+#. settings-schema.json / metadata.json
+msgid "None (ring only)"
+msgstr "なし (リングのみ)"
+
+#. settings-schema.json / metadata.json
+msgid "Show the ring (outer: session, inner: weekly)"
+msgstr "リングを表示 (外側: セッション、内側: 週間)"
+
+#. settings-schema.json / metadata.json
+msgid "Show the time left before the reset"
+msgstr "リセットまでの残り時間を表示"
+
+#. settings-schema.json / metadata.json
+msgid "Tell me with"
+msgstr "お知らせの方法"
+
+#. settings-schema.json / metadata.json
+msgid "Colours in the panel"
+msgstr "パネルの色"
+
+#. settings-schema.json / metadata.json
+msgid "System notifications"
+msgstr "システム通知"
+
+#. settings-schema.json / metadata.json
+msgid "Both"
+msgstr "両方"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing"
+msgstr "なし"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Covers the chats of the applet and every Claude Code session on this "
+"computer. A notification comes when Claude waits for your answer, fails or "
+"finishes, unless you are already looking at that conversation."
+msgstr ""
+"アプレットのチャットと、このコンピューター上のすべての Claude Code セッション"
+"が対象です。Claude が回答を待っているとき、失敗したとき、完了したときに通知し"
+"ます。ただし、その会話をすでに表示している場合は通知しません。"
+
+#. settings-schema.json / metadata.json
+msgid "Claude is working"
+msgstr "Claude が作業中"
+
+#. settings-schema.json / metadata.json
+msgid "A chat of the applet has failed"
+msgstr "アプレットのチャットが失敗"
+
+#. settings-schema.json / metadata.json
+msgid "Back to the original colours"
+msgstr "元の色に戻す"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Click the applet to clear a finished or failed signal. Nothing is sent and "
+"nothing counts against your limits."
+msgstr ""
+"完了または失敗の表示は、アプレットをクリックすると消えます。何も送信されず、"
+"上限も消費しません。"
+
+#. settings-schema.json / metadata.json
+msgid "Animate the background while Claude Code is working or waiting"
+msgstr "Claude Code の作業中や待機中に背景をアニメーション表示"
+
+#. settings-schema.json / metadata.json
+msgid "Notify when a threshold is crossed"
+msgstr "しきい値を超えたら通知"
+
+#. settings-schema.json / metadata.json
+msgid "Warning threshold"
+msgstr "警告のしきい値"
+
+#. settings-schema.json / metadata.json
+msgid "Critical threshold"
+msgstr "危険のしきい値"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh interval"
+msgstr "更新間隔"
+
+#. settings-schema.json / metadata.json
+msgid "Ask Claude Code to renew an expired sign-in"
+msgstr "期限切れのサインインの更新を Claude Code に依頼"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"When the token has expired, briefly starts Claude Code in the background (a "
+"local command: no message is sent, nothing counts against your limits) so it "
+"renews its sign-in. At most every 5 minutes. The applet never touches your "
+"refresh token itself."
+msgstr ""
+"トークンの有効期限が切れたとき、Claude Code をバックグラウンドで短時間起動し"
+"てサインインを更新させます (ローカルコマンドのため、メッセージは送信されず、"
+"上限も消費しません)。頻度は最大で5分に1回です。アプレット自体がリフレッシュ"
+"トークンに触れることはありません。"
+
+#. settings-schema.json / metadata.json
+msgid "Credentials file (leave empty for automatic)"
+msgstr "認証情報ファイル (空欄で自動)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Empty: $CLAUDE_CONFIG_DIR/.credentials.json, otherwise ~/.claude/."
+"credentials.json. The token is read locally and only sent to api.anthropic."
+"com."
+msgstr ""
+"空欄の場合: $CLAUDE_CONFIG_DIR/.credentials.json、なければ ~/.claude/."
+"credentials.json。トークンはローカルで読み取られ、api.anthropic.com にのみ送"
+"信されます。"
+
+#. settings-schema.json / metadata.json
+msgid "What Claude Code may do"
+msgstr "Claude Code に許可する操作"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing (conversation only)"
+msgstr "なし (会話のみ)"
+
+#. settings-schema.json / metadata.json
+msgid "Read files and search the web (recommended)"
+msgstr "ファイルの読み取りとウェブ検索 (推奨)"
+
+#. settings-schema.json / metadata.json
+msgid "Also edit and create files"
+msgstr "ファイルの編集と作成も許可"
+
+#. settings-schema.json / metadata.json
+msgid "Everything, including running commands (at your own risk)"
+msgstr "コマンドの実行を含むすべて (自己責任)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"There is no confirmation dialog in the panel: the chosen permissions apply "
+"without asking."
+msgstr ""
+"パネルに確認ダイアログは表示されません。選択した権限は確認なしで適用されま"
+"す。"
+
+#. settings-schema.json / metadata.json
+msgid "Default model for new chats (empty = Claude Code default)"
+msgstr "新しいチャットの既定モデル (空欄 = Claude Code の既定)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"For example: fable, opus, sonnet, haiku, or a full model name. Each chat can "
+"also pick its model from the selector."
+msgstr ""
+"例: fable、opus、sonnet、haiku、または完全なモデル名。モデルはチャットごとに"
+"セレクターで選ぶこともできます。"
+
+#. settings-schema.json / metadata.json
+msgid "Working folder (empty = home folder)"
+msgstr "作業フォルダー (空欄 = ホームフォルダー)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Requires Claude Code (the “claude” command). Replies count against your "
+"Claude plan."
+msgstr ""
+"Claude Code (「claude」コマンド) が必要です。返信は Claude プランの使用量に含"
+"まれます。"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Also available from the small round button at the bottom right of the popup "
+"and of each window."
+msgstr ""
+"ポップアップと各ウィンドウの右下にある小さな丸いボタンからも変更できます。"
+
+#. settings-schema.json / metadata.json
+msgid "Opens the popup on the short presentation shown at first launch"
+msgstr "初回起動時に表示された短い紹介をポップアップで開きます"
+
+#. settings-schema.json / metadata.json
+msgid "Version, author and licence"
+msgstr "バージョン、作者、ライセンス"

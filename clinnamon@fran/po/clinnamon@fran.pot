@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: clinnamon@fran 1.6.6\n"
+"Project-Id-Version: clinnamon@fran 1.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:32+0100\n"
+"POT-Creation-Date: 2026-12-27 11:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,330 +17,391 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:276
+#: applet.js:282
 msgid "Claude is waiting for your answer"
 msgstr ""
 
-#: applet.js:276
+#: applet.js:282
 msgid "Claude could not answer"
 msgstr ""
 
-#: applet.js:276
+#: applet.js:282
 msgid "Claude has finished"
 msgstr ""
 
-#: applet.js:282
+#: applet.js:288
 msgid "Go there"
 msgstr ""
 
-#: applet.js:345 applet.js:408
+#: applet.js:351 applet.js:414
 msgid "waiting for your answer"
 msgstr ""
 
-#: applet.js:345 applet.js:408
+#: applet.js:351 applet.js:414
 msgid "failed"
 msgstr ""
 
-#: applet.js:345 applet.js:408
+#: applet.js:351 applet.js:414
 msgid "finished"
 msgstr ""
 
-#: applet.js:345 applet.js:408
+#: applet.js:351 applet.js:414
 msgid "working"
 msgstr ""
 
-#: applet.js:357
+#: applet.js:363
 msgid "Claude Code session in a terminal"
 msgstr ""
 
-#: applet.js:357
+#: applet.js:363
 #, javascript-format
 msgid ""
 "Bring its window to the front. If the window has tabs, it is the one named "
 "“%s”."
 msgstr ""
 
-#: applet.js:378
+#: applet.js:384
 msgid ""
 "Its window was not found: it may run in tmux, over SSH or in a closed "
 "terminal."
 msgstr ""
 
-#: applet.js:421
+#: applet.js:427
 #, javascript-format
 msgid "and %s more"
 msgstr ""
 
-#: applet.js:497 applet.js:511 window.js:164
+#: applet.js:503 applet.js:517 window.js:164
 msgid "Clinnamon"
 msgstr ""
 
-#: applet.js:497
+#: applet.js:503
 msgid "loading…"
 msgstr ""
 
-#: applet.js:506
+#: applet.js:512
 #, javascript-format
 msgid "resets in %s"
 msgstr ""
 
-#: applet.js:509 usage.js:150
+#: applet.js:515 usage.js:150
 msgid "Extra usage"
 msgstr ""
 
-#: applet.js:516 usage.js:161
+#: applet.js:522 usage.js:161
 msgid "No usage limits reported for this account."
 msgstr ""
 
-#: applet.js:579
+#: applet.js:585
 #, javascript-format
 msgid ""
 "Claude Code credentials not found (%s). Install Claude Code and sign in with "
 "“claude”, then /login."
 msgstr ""
 
-#: applet.js:585
+#: applet.js:591
 #, javascript-format
 msgid "Unreadable credentials file (%s)."
 msgstr ""
 
-#: applet.js:587
+#: applet.js:593
 msgid ""
 "No Claude subscription sign-in found. Claude Code may be using an API key: "
 "run “claude”, then /login and choose your Claude account."
 msgstr ""
 
-#: applet.js:601
+#: applet.js:607
 msgid ""
 "Your Claude Code sign-in has expired. Run “claude” once to renew it — the "
 "applet will pick it up automatically."
 msgstr ""
 
-#: applet.js:624
+#: applet.js:630
 msgid "Claude rejected the sign-in token. Run “claude” once to renew it."
 msgstr ""
 
-#: applet.js:626
+#: applet.js:632
 msgid "This account has no access to plan usage data (HTTP 403)."
 msgstr ""
 
-#: applet.js:630
+#: applet.js:636
 msgid "Rate limited by the server — will retry on the next cycle."
 msgstr ""
 
-#: applet.js:632
+#: applet.js:638
 #, javascript-format
 msgid "Server error (HTTP %s)."
 msgstr ""
 
-#: applet.js:644
+#: applet.js:650
 msgid "Network error — check your connection."
 msgstr ""
 
-#: applet.js:797
+#: applet.js:803
 msgid ""
 "Sign in to Claude Code with your Claude account: follow the prompts in your "
 "browser."
 msgstr ""
 
-#: applet.js:838 applet.js:877
+#: applet.js:844 applet.js:883
 msgid "Current session"
 msgstr ""
 
-#: applet.js:838 applet.js:877
+#: applet.js:844 applet.js:883
 msgid "Rolling 5-hour window"
 msgstr ""
 
-#: applet.js:839 applet.js:878
+#: applet.js:845 applet.js:884
 msgid "Weekly"
 msgstr ""
 
-#: applet.js:839 applet.js:878
+#: applet.js:845 applet.js:884
 msgid "All models"
 msgstr ""
 
-#: applet.js:840 applet.js:879 applet.js:880 applet.js:881
+#: applet.js:846 applet.js:885 applet.js:886 applet.js:887
 #, javascript-format
 msgid "Weekly — %s"
 msgstr ""
 
-#: applet.js:840
+#: applet.js:846
 msgid "model"
 msgstr ""
 
-#: applet.js:840 applet.js:879 applet.js:880
+#: applet.js:846 applet.js:885 applet.js:886
 #, javascript-format
 msgid "Separate limit for %s"
 msgstr ""
 
-#: applet.js:881
+#: applet.js:887
 msgid "connected apps"
 msgstr ""
 
-#: applet.js:901
+#: applet.js:907
 msgid "enabled"
 msgstr ""
 
-#: applet.js:928
+#: applet.js:934
 #, javascript-format
 msgid "%s: %s used"
 msgstr ""
 
-#: applet.js:929
+#: applet.js:935
 #, javascript-format
 msgid "resets %s (in %s)"
 msgstr ""
 
-#: applet.js:930
+#: applet.js:936
 msgid "Claude: limit almost reached"
 msgstr ""
 
-#: applet.js:930
+#: applet.js:936
 msgid "Claude: high usage"
 msgstr ""
 
-#: applet.js:948
-msgid "About Clinnamon: show the presentation"
+#: applet.js:954
+msgid "About Clinnamon"
 msgstr ""
 
-#: applet.js:960 window.js:60
+#: applet.js:973 window.js:60
 msgid ""
 "Update the usage percentages now (otherwise automatic every few minutes)"
 msgstr ""
 
-#: applet.js:962
+#: applet.js:975
 msgid "Open the usage page on claude.ai"
 msgstr ""
 
-#: applet.js:965
+#: applet.js:978
 msgid "Detach into a floating window (the conversation moves into it)"
 msgstr ""
 
-#: applet.js:966
+#: applet.js:979
 msgid "Applet settings"
 msgstr ""
 
-#: applet.js:975
+#: applet.js:988
 msgid "Usage"
 msgstr ""
 
-#: applet.js:975 chat.js:931 chat.js:967
+#: applet.js:988 chat.js:931 chat.js:967
 msgid "Chat"
 msgstr ""
 
-#: applet.js:977
+#: applet.js:990
 msgid "Your plan's limits: session, week, breakdown"
 msgstr ""
 
-#: applet.js:977
+#: applet.js:990
 msgid "Chat with Claude Code on your plan"
 msgstr ""
 
-#: applet.js:1033 chat.js:844
+#: applet.js:1081 chat.js:844
 msgid "Choose the working folder"
 msgstr ""
 
-#: applet.js:1033
+#: applet.js:1081
 msgid "Attach files"
 msgstr ""
 
-#: applet.js:1050
+#: applet.js:1098
 msgid "Short answer"
 msgstr ""
 
-#: applet.js:1051
+#: applet.js:1099
 msgid ""
 "Answer yes or no when the question allows it, otherwise in one sentence. No "
 "introduction and no explanation unless I ask for one."
 msgstr ""
 
-#: applet.js:1052
+#: applet.js:1100
 msgid "Step by step"
 msgstr ""
 
-#: applet.js:1053
+#: applet.js:1101
 msgid ""
 "Explain step by step, in plain words, with a short example when it helps. "
 "Define technical terms the first time you use them."
 msgstr ""
 
-#: applet.js:1130 usage.js:44
+#: applet.js:1178 usage.js:44
 msgid "Welcome to Clinnamon"
 msgstr ""
 
-#: applet.js:1131
+#: applet.js:1179
 msgid "Your Claude plan, right in the Cinnamon panel."
 msgstr ""
 
-#: applet.js:1137
+#: applet.js:1185
 msgid "Usage at a glance"
 msgstr ""
 
-#: applet.js:1138
+#: applet.js:1186
 msgid ""
 "The ring and the percentages in the panel show how much of your 5-hour "
-"session and of your weekly limit you have used. Click it for the details: "
-"limits per model, reset times, and what uses your plan."
+"session and of your weekly limit you have used. Click them, in the panel, to "
+"open this window: the Usage tab gives the details (limits per model, reset "
+"times, what uses your plan)."
 msgstr ""
 
-#: applet.js:1139 chat.js:1838
+#: applet.js:1187 chat.js:1859
 msgid "Chat with Claude Code"
 msgstr ""
 
-#: applet.js:1140
+#: applet.js:1188
 msgid ""
 "Ask questions, paste images, drop files, and resume past conversations "
 "folder by folder. Replies count against your plan, like Claude Code in a "
 "terminal."
 msgstr ""
 
-#: applet.js:1141
+#: applet.js:1189
 msgid "Floating windows"
 msgstr ""
 
-#: applet.js:1142
+#: applet.js:1190
 msgid ""
 "Detach the usage or a conversation into windows on the desktop, as many as "
 "you like, each with its own theme."
 msgstr ""
 
-#: applet.js:1143
+#: applet.js:1191
 msgid "No password, no key"
 msgstr ""
 
-#: applet.js:1144
+#: applet.js:1192
 msgid ""
 "It reuses the Claude Code sign-in already on this computer and only talks to "
 "Anthropic. An independent project, not made by Anthropic."
 msgstr ""
 
-#: applet.js:1160
+#: applet.js:1208
 msgid ""
 "You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
 "The next screen helps you set it up."
 msgstr ""
 
-#: applet.js:1161
+#: applet.js:1209
 msgid "Claude Code is set up: you are ready to go."
 msgstr ""
 
-#: applet.js:1166
+#: applet.js:1214
 msgid "Get started"
 msgstr ""
 
-#: applet.js:1167
+#: applet.js:1215
 msgid "Close this presentation (it can be shown again from the settings)"
 msgstr ""
 
-#: applet.js:1170
+#: applet.js:1218
 msgid "Settings"
 msgstr ""
 
-#: applet.js:1171
+#: applet.js:1219
 msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
 msgstr ""
 
-#: applet.js:1293
+#: applet.js:1288 applet.js:1328
+msgid "Close"
+msgstr ""
+
+#: applet.js:1303
+#, javascript-format
+msgid "Version %s"
+msgstr ""
+
+#: applet.js:1304
+#, javascript-format
+msgid "Created by %s"
+msgstr ""
+
+#: applet.js:1308
+msgid ""
+"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
+"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
+"its local sign-in."
+msgstr ""
+
+#: applet.js:1309
+msgid ""
+"Made with Claude: developed with its help, designed and tested by the author."
+msgstr ""
+
+#: applet.js:1310
+msgid "Free software under the MIT licence."
+msgstr ""
+
+#: applet.js:1311
+msgid ""
+"An independent project, not affiliated with or endorsed by Anthropic. "
+"“Claude” and “Claude Code” are Anthropic's trademarks."
+msgstr ""
+
+#: applet.js:1324
+msgid "Source code and help"
+msgstr ""
+
+#: applet.js:1324
+msgid "Opens the project's page on GitHub"
+msgstr ""
+
+#: applet.js:1325
+msgid "Report a problem"
+msgstr ""
+
+#: applet.js:1325
+msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
+msgstr ""
+
+#: applet.js:1330
+msgid "Presentation"
+msgstr ""
+
+#: applet.js:1330
+msgid "Show the introduction again"
+msgstr ""
+
+#: applet.js:1442
 #, javascript-format
 msgid "%s plan"
 msgstr ""
@@ -381,7 +442,7 @@ msgstr ""
 msgid "Choose the model for the next messages"
 msgstr ""
 
-#: chat.js:335 chat.js:1270 chat.js:1361 window.js:359
+#: chat.js:335 chat.js:1291 chat.js:1382 window.js:359
 msgid "Ask Claude Code…"
 msgstr ""
 
@@ -705,102 +766,102 @@ msgstr ""
 msgid "Could not delete this conversation: %s"
 msgstr ""
 
-#: chat.js:1099
+#: chat.js:1120
 msgid "Loading the conversation…"
 msgstr ""
 
-#: chat.js:1103
+#: chat.js:1124
 #, javascript-format
 msgid "Could not read this conversation: %s"
 msgstr ""
 
-#: chat.js:1114
+#: chat.js:1135
 msgid "Conversation resumed: your next message continues it."
 msgstr ""
 
-#: chat.js:1123
+#: chat.js:1144
 #, javascript-format
 msgid "%s attachment(s)"
 msgstr ""
 
-#: chat.js:1143
+#: chat.js:1164
 #, javascript-format
 msgid "%s earlier messages: scroll up or click to show %s more"
 msgstr ""
 
-#: chat.js:1202
+#: chat.js:1223
 msgid "Could not read the image from the clipboard."
 msgstr ""
 
-#: chat.js:1247
+#: chat.js:1268
 msgid "Click to open the image"
 msgstr ""
 
-#: chat.js:1256 chat.js:1290
+#: chat.js:1277 chat.js:1311
 msgid "Remove this attachment"
 msgstr ""
 
-#: chat.js:1275 window.js:359
+#: chat.js:1296 window.js:359
 msgid "Add a message, or send the attachments…"
 msgstr ""
 
-#: chat.js:1287
+#: chat.js:1308
 msgid "Sent as a path: Claude Code reads it with its tools."
 msgstr ""
 
-#: chat.js:1302
+#: chat.js:1323
 #, javascript-format
 msgid "Could not attach %s: %s"
 msgstr ""
 
-#: chat.js:1309
+#: chat.js:1330
 msgid "not a local file"
 msgstr ""
 
-#: chat.js:1409
+#: chat.js:1430
 msgid "Working…"
 msgstr ""
 
-#: chat.js:1421
+#: chat.js:1442
 msgid "Claude Code reported an error."
 msgstr ""
 
-#: chat.js:1566 chat.js:1648 chat.js:1653 chat.js:1796 chat.js:1803
+#: chat.js:1587 chat.js:1669 chat.js:1674 chat.js:1817 chat.js:1824
 msgid "Copy"
 msgstr ""
 
-#: chat.js:1568
+#: chat.js:1589
 msgid "Copy the selection"
 msgstr ""
 
-#: chat.js:1574 chat.js:1652 chat.js:1802
+#: chat.js:1595 chat.js:1673 chat.js:1823
 msgid "Copied"
 msgstr ""
 
-#: chat.js:1647
+#: chat.js:1668
 msgid "code"
 msgstr ""
 
-#: chat.js:1649
+#: chat.js:1670
 msgid "Copy this code"
 msgstr ""
 
-#: chat.js:1798
+#: chat.js:1819
 msgid ""
 "Copy this reply to the clipboard (Markdown), or only the text you selected"
 msgstr ""
 
-#: chat.js:1840
+#: chat.js:1861
 msgid ""
 "Replies use your Claude plan, like Claude Code in a terminal. Tools, model "
 "and working folder can be changed in the settings."
 msgstr ""
 
-#: chat.js:1848
+#: chat.js:1869
 msgid "Stop the reply"
 msgstr ""
 
-#: chat.js:1848
+#: chat.js:1869
 msgid "Send (Enter)"
 msgstr ""
 
@@ -887,114 +948,114 @@ msgstr ""
 msgid "on track"
 msgstr ""
 
-#: util.js:106
-msgid "now"
-msgstr ""
-
 #: util.js:108
-#, javascript-format
-msgid "%s min"
+msgid "now"
 msgstr ""
 
 #: util.js:110
 #, javascript-format
+msgid "%s min"
+msgstr ""
+
+#: util.js:112
+#, javascript-format
 msgid "%s h %s"
 msgstr ""
 
-#: util.js:111
+#: util.js:113
 #, javascript-format
 msgid "%s d %s h"
 msgstr ""
 
-#: util.js:131
+#: util.js:133
 #, javascript-format
 msgid "today at %s"
 msgstr ""
 
-#: util.js:132
+#: util.js:134
 #, javascript-format
 msgid "tomorrow at %s"
 msgstr ""
 
-#: util.js:134
+#: util.js:138
 #, javascript-format
 msgid "%s at %s"
 msgstr ""
 
-#: util.js:160
+#: util.js:164
 msgid "Press Enter to close this window."
 msgstr ""
 
-#: util.js:318
+#: util.js:322
 msgid "Window size: drag or scroll to enlarge"
 msgstr ""
 
-#: util.js:328
+#: util.js:332
 msgid "Change the theme"
 msgstr ""
 
-#: util.js:335
+#: util.js:339
 msgid "Theme"
 msgstr ""
 
-#: util.js:337
+#: util.js:341
 msgid "More settings…"
 msgstr ""
 
-#: util.js:338
+#: util.js:342
 msgid "Open the applet settings"
 msgstr ""
 
-#: util.js:357
+#: util.js:361
 #, javascript-format
 msgid "Apply the %s theme"
 msgstr ""
 
-#: util.js:387
+#: util.js:391
 msgid "Midnight"
 msgstr ""
 
-#: util.js:387
+#: util.js:391
 msgid "Ocean"
 msgstr ""
 
-#: util.js:387
+#: util.js:391
 msgid "Forest"
 msgstr ""
 
-#: util.js:387
+#: util.js:391
 msgid "Violet"
 msgstr ""
 
-#: util.js:387
+#: util.js:391
 msgid "Rose"
 msgstr ""
 
-#: util.js:387
+#: util.js:391
 msgid "Ember"
 msgstr ""
 
-#: util.js:387
+#: util.js:391
 msgid "Sunset"
 msgstr ""
 
-#: util.js:388
+#: util.js:392
 msgid "Nord"
 msgstr ""
 
-#: util.js:388
+#: util.js:392
 msgid "Graphite"
 msgstr ""
 
-#: util.js:388
+#: util.js:392
 msgid "High contrast"
 msgstr ""
 
-#: util.js:388
+#: util.js:392
 msgid "Light"
 msgstr ""
 
-#: util.js:388
+#: util.js:392
 msgid "Paper"
 msgstr ""
 
@@ -1008,10 +1069,6 @@ msgstr ""
 
 #: window.js:338
 msgid "Drop to attach"
-msgstr ""
-
-#. settings-schema.json / metadata.json
-msgid "Your Claude plan usage at a glance (5-hour session, weekly and per-model limits) and a Claude Code chat, right in the panel. For Claude Code: uses its local sign-in."
 msgstr ""
 
 #. settings-schema.json / metadata.json
@@ -1040,6 +1097,22 @@ msgstr ""
 
 #. settings-schema.json / metadata.json
 msgid "Colours"
+msgstr ""
+
+#. settings-schema.json / metadata.json
+msgid "About"
+msgstr ""
+
+#. settings-schema.json / metadata.json
+msgid "Language"
+msgstr ""
+
+#. settings-schema.json / metadata.json
+msgid "Automatic (system language)"
+msgstr ""
+
+#. settings-schema.json / metadata.json
+msgid "Language of the panel, the popup and the windows. This settings window always follows the system language."
 msgstr ""
 
 #. settings-schema.json / metadata.json
@@ -1195,9 +1268,9 @@ msgid "Also available from the small round button at the bottom right of the pop
 msgstr ""
 
 #. settings-schema.json / metadata.json
-msgid "Show the introduction again"
+msgid "Opens the popup on the short presentation shown at first launch"
 msgstr ""
 
 #. settings-schema.json / metadata.json
-msgid "Opens the popup on the short presentation shown at first launch"
+msgid "Version, author and licence"
 msgstr ""

@@ -1,0 +1,1382 @@
+# Turkish translation of Clinnamon. Written with Claude, not yet proofread by a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: clinnamon@fran\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 11:09+0100\n"
+"PO-Revision-Date: 2026-12-27 12:00+0100\n"
+"Last-Translator: Clinnamon author\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:282
+msgid "Claude is waiting for your answer"
+msgstr "Claude yanıtınızı bekliyor"
+
+#: applet.js:282
+msgid "Claude could not answer"
+msgstr "Claude yanıt veremedi"
+
+#: applet.js:282
+msgid "Claude has finished"
+msgstr "Claude tamamladı"
+
+#: applet.js:288
+msgid "Go there"
+msgstr "Oraya git"
+
+#: applet.js:351 applet.js:414
+msgid "waiting for your answer"
+msgstr "yanıtınızı bekliyor"
+
+#: applet.js:351 applet.js:414
+msgid "failed"
+msgstr "başarısız"
+
+#: applet.js:351 applet.js:414
+msgid "finished"
+msgstr "tamamlandı"
+
+#: applet.js:351 applet.js:414
+msgid "working"
+msgstr "çalışıyor"
+
+#: applet.js:363
+msgid "Claude Code session in a terminal"
+msgstr "Terminalde Claude Code oturumu"
+
+#: applet.js:363
+#, javascript-format
+msgid ""
+"Bring its window to the front. If the window has tabs, it is the one named "
+"“%s”."
+msgstr "Penceresini öne getirir. Pencerede sekmeler varsa “%s” adlı olanıdır."
+
+#: applet.js:384
+msgid ""
+"Its window was not found: it may run in tmux, over SSH or in a closed "
+"terminal."
+msgstr ""
+"Penceresi bulunamadı: tmux içinde, SSH üzerinden veya kapatılmış bir "
+"terminalde çalışıyor olabilir."
+
+#: applet.js:427
+#, javascript-format
+msgid "and %s more"
+msgstr "ve %s tane daha"
+
+#: applet.js:503 applet.js:517 window.js:164
+msgid "Clinnamon"
+msgstr "Clinnamon"
+
+#: applet.js:503
+msgid "loading…"
+msgstr "yükleniyor…"
+
+#: applet.js:512
+#, javascript-format
+msgid "resets in %s"
+msgstr "%s içinde sıfırlanır"
+
+#: applet.js:515 usage.js:150
+msgid "Extra usage"
+msgstr "Ek kullanım"
+
+#: applet.js:522 usage.js:161
+msgid "No usage limits reported for this account."
+msgstr "Bu hesap için bildirilen kullanım limiti yok."
+
+#: applet.js:585
+#, javascript-format
+msgid ""
+"Claude Code credentials not found (%s). Install Claude Code and sign in with "
+"“claude”, then /login."
+msgstr ""
+"Claude Code kimlik bilgileri bulunamadı (%s). Claude Code'u yükleyin ve "
+"“claude”, ardından /login ile oturum açın."
+
+#: applet.js:591
+#, javascript-format
+msgid "Unreadable credentials file (%s)."
+msgstr "Kimlik bilgileri dosyası okunamıyor (%s)."
+
+#: applet.js:593
+msgid ""
+"No Claude subscription sign-in found. Claude Code may be using an API key: "
+"run “claude”, then /login and choose your Claude account."
+msgstr ""
+"Claude aboneliğiyle açılmış oturum bulunamadı. Claude Code bir API anahtarı "
+"kullanıyor olabilir: “claude” komutunu çalıştırın, ardından /login yazıp "
+"Claude hesabınızı seçin."
+
+#: applet.js:607
+msgid ""
+"Your Claude Code sign-in has expired. Run “claude” once to renew it — the "
+"applet will pick it up automatically."
+msgstr ""
+"Claude Code oturumunuzun süresi doldu. Yenilemek için “claude” komutunu bir "
+"kez çalıştırın — uygulamacık bunu otomatik olarak algılar."
+
+#: applet.js:630
+msgid "Claude rejected the sign-in token. Run “claude” once to renew it."
+msgstr ""
+"Claude oturum belirtecini reddetti. Yenilemek için “claude” komutunu bir kez "
+"çalıştırın."
+
+#: applet.js:632
+msgid "This account has no access to plan usage data (HTTP 403)."
+msgstr "Bu hesabın plan kullanım verilerine erişimi yok (HTTP 403)."
+
+#: applet.js:636
+msgid "Rate limited by the server — will retry on the next cycle."
+msgstr "Sunucu istek sınırına ulaşıldı — sonraki döngüde yeniden denenecek."
+
+#: applet.js:638
+#, javascript-format
+msgid "Server error (HTTP %s)."
+msgstr "Sunucu hatası (HTTP %s)."
+
+#: applet.js:650
+msgid "Network error — check your connection."
+msgstr "Ağ hatası — bağlantınızı denetleyin."
+
+#: applet.js:803
+msgid ""
+"Sign in to Claude Code with your Claude account: follow the prompts in your "
+"browser."
+msgstr ""
+"Claude hesabınızla Claude Code'da oturum açın: tarayıcınızdaki yönergeleri "
+"izleyin."
+
+#: applet.js:844 applet.js:883
+msgid "Current session"
+msgstr "Geçerli oturum"
+
+#: applet.js:844 applet.js:883
+msgid "Rolling 5-hour window"
+msgstr "Kayan 5 saatlik pencere"
+
+#: applet.js:845 applet.js:884
+msgid "Weekly"
+msgstr "Haftalık"
+
+#: applet.js:845 applet.js:884
+msgid "All models"
+msgstr "Tüm modeller"
+
+#: applet.js:846 applet.js:885 applet.js:886 applet.js:887
+#, javascript-format
+msgid "Weekly — %s"
+msgstr "Haftalık — %s"
+
+#: applet.js:846
+msgid "model"
+msgstr "model"
+
+#: applet.js:846 applet.js:885 applet.js:886
+#, javascript-format
+msgid "Separate limit for %s"
+msgstr "%s için ayrı limit"
+
+#: applet.js:887
+msgid "connected apps"
+msgstr "bağlı uygulamalar"
+
+#: applet.js:907
+msgid "enabled"
+msgstr "etkin"
+
+#: applet.js:934
+#, javascript-format
+msgid "%s: %s used"
+msgstr "%s: %s kullanıldı"
+
+#: applet.js:935
+#, javascript-format
+msgid "resets %s (in %s)"
+msgstr "sıfırlanma: %s (%s içinde)"
+
+#: applet.js:936
+msgid "Claude: limit almost reached"
+msgstr "Claude: limite neredeyse ulaşıldı"
+
+#: applet.js:936
+msgid "Claude: high usage"
+msgstr "Claude: yüksek kullanım"
+
+#: applet.js:954
+msgid "About Clinnamon"
+msgstr "Clinnamon hakkında"
+
+#: applet.js:973 window.js:60
+msgid ""
+"Update the usage percentages now (otherwise automatic every few minutes)"
+msgstr ""
+"Kullanım yüzdelerini şimdi güncelle (normalde birkaç dakikada bir otomatik)"
+
+#: applet.js:975
+msgid "Open the usage page on claude.ai"
+msgstr "claude.ai'deki kullanım sayfasını aç"
+
+#: applet.js:978
+msgid "Detach into a floating window (the conversation moves into it)"
+msgstr "Kayan pencereye ayır (konuşma oraya taşınır)"
+
+#: applet.js:979
+msgid "Applet settings"
+msgstr "Uygulamacık ayarları"
+
+#: applet.js:988
+msgid "Usage"
+msgstr "Kullanım"
+
+#: applet.js:988 chat.js:931 chat.js:967
+msgid "Chat"
+msgstr "Sohbet"
+
+#: applet.js:990
+msgid "Your plan's limits: session, week, breakdown"
+msgstr "Planınızın limitleri: oturum, hafta, dağılım"
+
+#: applet.js:990
+msgid "Chat with Claude Code on your plan"
+msgstr "Planınızla Claude Code ile sohbet edin"
+
+#: applet.js:1081 chat.js:844
+msgid "Choose the working folder"
+msgstr "Çalışma klasörünü seç"
+
+#: applet.js:1081
+msgid "Attach files"
+msgstr "Dosya ekle"
+
+#: applet.js:1098
+msgid "Short answer"
+msgstr "Kısa yanıt"
+
+#: applet.js:1099
+msgid ""
+"Answer yes or no when the question allows it, otherwise in one sentence. No "
+"introduction and no explanation unless I ask for one."
+msgstr ""
+"Soru elverdiğinde evet ya da hayır diye, aksi hâlde tek cümleyle yanıt ver. "
+"Ben istemedikçe giriş veya açıklama yazma."
+
+#: applet.js:1100
+msgid "Step by step"
+msgstr "Adım adım"
+
+#: applet.js:1101
+msgid ""
+"Explain step by step, in plain words, with a short example when it helps. "
+"Define technical terms the first time you use them."
+msgstr ""
+"Adım adım, sade bir dille, yararlı olduğunda kısa bir örnekle açıkla. Teknik "
+"terimleri ilk kullandığında tanımla."
+
+#: applet.js:1178 usage.js:44
+msgid "Welcome to Clinnamon"
+msgstr "Clinnamon'a hoş geldiniz"
+
+#: applet.js:1179
+msgid "Your Claude plan, right in the Cinnamon panel."
+msgstr "Claude planınız, doğrudan Cinnamon panelinde."
+
+#: applet.js:1185
+msgid "Usage at a glance"
+msgstr "Bir bakışta kullanım"
+
+#: applet.js:1186
+msgid ""
+"The ring and the percentages in the panel show how much of your 5-hour "
+"session and of your weekly limit you have used. Click them, in the panel, to "
+"open this window: the Usage tab gives the details (limits per model, reset "
+"times, what uses your plan)."
+msgstr ""
+"Paneldeki halka ve yüzdeler, 5 saatlik oturumunuzun ve haftalık limitinizin "
+"ne kadarını kullandığınızı gösterir. Bu pencereyi açmak için paneldeki "
+"halkaya veya yüzdelere tıklayın: “Kullanım” sekmesi ayrıntıları gösterir "
+"(model başına limitler, sıfırlanma saatleri, planınızı nelerin kullandığı)."
+
+#: applet.js:1187 chat.js:1859
+msgid "Chat with Claude Code"
+msgstr "Claude Code ile sohbet edin"
+
+#: applet.js:1188
+msgid ""
+"Ask questions, paste images, drop files, and resume past conversations "
+"folder by folder. Replies count against your plan, like Claude Code in a "
+"terminal."
+msgstr ""
+"Soru sorun, görsel yapıştırın, dosya bırakın ve geçmiş konuşmaları klasör "
+"klasör sürdürün. Yanıtlar, terminaldeki Claude Code gibi planınızdan düşer."
+
+#: applet.js:1189
+msgid "Floating windows"
+msgstr "Kayan pencereler"
+
+#: applet.js:1190
+msgid ""
+"Detach the usage or a conversation into windows on the desktop, as many as "
+"you like, each with its own theme."
+msgstr ""
+"Kullanımı veya bir konuşmayı masaüstünde pencerelere ayırın; istediğiniz "
+"kadar, her biri kendi temasıyla."
+
+#: applet.js:1191
+msgid "No password, no key"
+msgstr "Parola yok, anahtar yok"
+
+#: applet.js:1192
+msgid ""
+"It reuses the Claude Code sign-in already on this computer and only talks to "
+"Anthropic. An independent project, not made by Anthropic."
+msgstr ""
+"Bu bilgisayarda zaten açık olan Claude Code oturumunu kullanır ve yalnızca "
+"Anthropic ile iletişim kurar. Bağımsız bir projedir, Anthropic tarafından "
+"yapılmamıştır."
+
+#: applet.js:1208
+msgid ""
+"You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
+"The next screen helps you set it up."
+msgstr ""
+"Pro, Max, Team veya Enterprise planıyla oturum açılmış Claude Code gerekir. "
+"Sonraki ekran kurulumda yardımcı olur."
+
+#: applet.js:1209
+msgid "Claude Code is set up: you are ready to go."
+msgstr "Claude Code kurulu: başlamaya hazırsınız."
+
+#: applet.js:1214
+msgid "Get started"
+msgstr "Başla"
+
+#: applet.js:1215
+msgid "Close this presentation (it can be shown again from the settings)"
+msgstr "Bu tanıtımı kapat (ayarlardan yeniden gösterilebilir)"
+
+#: applet.js:1218
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: applet.js:1219
+msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
+msgstr ""
+"Panel görünümü, uyarılar, tema ve Claude Code'un sohbette neler yapabileceği"
+
+#: applet.js:1288 applet.js:1328
+msgid "Close"
+msgstr "Kapat"
+
+#: applet.js:1303
+#, javascript-format
+msgid "Version %s"
+msgstr "Sürüm %s"
+
+#: applet.js:1304
+#, javascript-format
+msgid "Created by %s"
+msgstr "Hazırlayan: %s"
+
+#: applet.js:1308
+msgid ""
+"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
+"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
+"its local sign-in."
+msgstr ""
+"Claude planı kullanımınız bir bakışta (5 saatlik oturum, haftalık ve model "
+"başına limitler) ve Claude Code sohbeti, doğrudan panelde. Claude Code "
+"içindir: yerel oturumunu kullanır."
+
+#: applet.js:1309
+msgid ""
+"Made with Claude: developed with its help, designed and tested by the author."
+msgstr ""
+"Claude ile yapıldı: onun yardımıyla geliştirildi, yazarı tarafından "
+"tasarlandı ve test edildi."
+
+#: applet.js:1310
+msgid "Free software under the MIT licence."
+msgstr "MIT lisanslı özgür yazılım."
+
+#: applet.js:1311
+msgid ""
+"An independent project, not affiliated with or endorsed by Anthropic. "
+"“Claude” and “Claude Code” are Anthropic's trademarks."
+msgstr ""
+"Bağımsız bir projedir; Anthropic ile bağlantısı yoktur ve Anthropic "
+"tarafından onaylanmamıştır. “Claude” ve “Claude Code” Anthropic'in ticari "
+"markalarıdır."
+
+#: applet.js:1324
+msgid "Source code and help"
+msgstr "Kaynak kodu ve yardım"
+
+#: applet.js:1324
+msgid "Opens the project's page on GitHub"
+msgstr "Projenin GitHub sayfasını açar"
+
+#: applet.js:1325
+msgid "Report a problem"
+msgstr "Sorun bildir"
+
+#: applet.js:1325
+msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
+msgstr ""
+"GitHub'daki bildirim listesini açar. Uygulamacık kendisi hiçbir şey "
+"göndermez."
+
+#: applet.js:1330
+msgid "Presentation"
+msgstr "Tanıtım"
+
+#: applet.js:1330
+msgid "Show the introduction again"
+msgstr "Tanıtımı yeniden göster"
+
+#: applet.js:1442
+#, javascript-format
+msgid "%s plan"
+msgstr "%s planı"
+
+#: chat.js:36 chat.js:507 chat.js:508
+msgid "Claude Code's default model for your plan"
+msgstr "Claude Code'un planınız için varsayılan modeli"
+
+#: chat.js:37
+msgid "Fable: the most capable model"
+msgstr "Fable: en yetenekli model"
+
+#: chat.js:38
+msgid "Opus: very capable, for demanding tasks"
+msgstr "Opus: çok yetenekli, zorlu görevler için"
+
+#: chat.js:39
+msgid "Sonnet: fast and capable, good everyday choice"
+msgstr "Sonnet: hızlı ve yetenekli, günlük kullanım için iyi seçim"
+
+#: chat.js:40
+msgid "Haiku: the fastest, uses the least of your limits"
+msgstr "Haiku: en hızlısı, limitlerinizi en az kullanan"
+
+#: chat.js:240
+msgid "Attach files (or paste an image with Ctrl+V)"
+msgstr "Dosya ekle (veya Ctrl+V ile görsel yapıştır)"
+
+#: chat.js:241
+msgid "Conversation history: reopen or delete"
+msgstr "Konuşma geçmişi: yeniden aç veya sil"
+
+#: chat.js:243
+msgid "Start a new conversation"
+msgstr "Yeni konuşma başlat"
+
+#: chat.js:261
+msgid "Choose the model for the next messages"
+msgstr "Sonraki iletiler için modeli seç"
+
+#: chat.js:335 chat.js:1291 chat.js:1382 window.js:359
+msgid "Ask Claude Code…"
+msgstr "Claude Code'a sorun…"
+
+#: chat.js:430 chat.js:517
+msgid "Default"
+msgstr "Varsayılan"
+
+#: chat.js:439
+#, javascript-format
+msgid "Other versions of %s"
+msgstr "Diğer %s sürümleri"
+
+#: chat.js:462
+msgid "latest"
+msgstr "en yeni"
+
+#: chat.js:463
+#, javascript-format
+msgid "Always the newest %s (now %s)"
+msgstr "Her zaman en yeni %s (şu an %s)"
+
+#: chat.js:486
+msgid "no tools"
+msgstr "araç yok"
+
+#: chat.js:486
+msgid "read-only"
+msgstr "salt okunur"
+
+#: chat.js:486
+msgid "can edit files"
+msgstr "dosya düzenleyebilir"
+
+#: chat.js:486
+msgid "full access"
+msgstr "tam erişim"
+
+#: chat.js:488
+msgid "Home folder"
+msgstr "Ev klasörü"
+
+#: chat.js:493
+msgid ""
+"No tools: Claude only answers from the conversation. It cannot read your "
+"files or search the web."
+msgstr ""
+"Araç yok: Claude yalnızca konuşmaya dayanarak yanıt verir. Dosyalarınızı "
+"okuyamaz, web'de arama yapamaz."
+
+#: chat.js:494
+msgid ""
+"Read-only: Claude can read files and search the web, but cannot modify "
+"anything or run commands."
+msgstr ""
+"Salt okunur: Claude dosyaları okuyabilir ve web'de arama yapabilir, ancak "
+"hiçbir şeyi değiştiremez ve komut çalıştıramaz."
+
+#: chat.js:495
+msgid ""
+"Can edit files: Claude can read, create and modify files, and search the "
+"web, without asking you first. It cannot run commands."
+msgstr ""
+"Dosya düzenleyebilir: Claude size sormadan dosyaları okuyabilir, "
+"oluşturabilir, değiştirebilir ve web'de arama yapabilir. Komut çalıştıramaz."
+
+#: chat.js:496
+msgid ""
+"Full access: Claude can do everything, including running commands, without "
+"asking you first. Use with care."
+msgstr ""
+"Tam erişim: Claude, komut çalıştırmak dâhil her şeyi size sormadan "
+"yapabilir. Dikkatli kullanın."
+
+#: chat.js:498
+#, javascript-format
+msgid "Working folder: %s (Claude Code works and looks for files there)."
+msgstr ""
+"Çalışma klasörü: %s (Claude Code burada çalışır ve dosyaları burada arar)."
+
+#: chat.js:499
+msgid "Change the working folder (to resume its conversations)"
+msgstr "Çalışma klasörünü değiştir (oradaki konuşmaları sürdürmek için)"
+
+#: chat.js:500
+msgid "Click to change it in the settings (it applies to all chats)."
+msgstr "Ayarlarda değiştirmek için tıklayın (tüm sohbetler için geçerlidir)."
+
+#: chat.js:503
+#, javascript-format
+msgid "Default: %s"
+msgstr "Varsayılan: %s"
+
+#: chat.js:503
+msgid "Default model"
+msgstr "Varsayılan model"
+
+#: chat.js:505
+#, javascript-format
+msgid "Default model: %s"
+msgstr "Varsayılan model: %s"
+
+#: chat.js:506
+msgid "Chosen in the applet settings, Chat page."
+msgstr "Uygulamacık ayarlarının Sohbet sayfasında seçildi."
+
+#: chat.js:507
+msgid "Chosen in Claude Code's settings (the /model command)."
+msgstr "Claude Code ayarlarında seçildi (/model komutu)."
+
+#: chat.js:508
+msgid "Its name appears here after the first reply."
+msgstr "Adı ilk yanıttan sonra burada görünür."
+
+#: chat.js:557 chat.js:653
+msgid "None"
+msgstr "Yok"
+
+#: chat.js:558
+#, javascript-format
+msgid "Prompt: %s"
+msgstr "İstem: %s"
+
+#: chat.js:562
+msgid "System prompt: instructions Claude follows for the whole conversation"
+msgstr "Sistem istemi: Claude'un tüm konuşma boyunca uyduğu talimatlar"
+
+#: chat.js:627
+msgid "Choose a system prompt"
+msgstr "Sistem istemi seç"
+
+#: chat.js:627 chat.js:676
+msgid "Instructions Claude follows in this conversation"
+msgstr "Claude'un bu konuşmada uyduğu talimatlar"
+
+#: chat.js:627 chat.js:845 chat.js:992
+msgid "Back to the chat"
+msgstr "Sohbete dön"
+
+#: chat.js:627 chat.js:845
+msgid "Close the list and return to the conversation"
+msgstr "Listeyi kapat ve konuşmaya dön"
+
+#: chat.js:629
+msgid "New prompt…"
+msgstr "Yeni istem…"
+
+#: chat.js:631
+msgid "Write instructions and give them a name"
+msgstr "Talimatları yazın ve bir ad verin"
+
+#: chat.js:646
+msgid "Click to use it from the next message"
+msgstr "Sonraki iletiden itibaren kullanmak için tıklayın"
+
+#: chat.js:653
+msgid "Claude Code as it is"
+msgstr "Olduğu gibi Claude Code"
+
+#: chat.js:656
+msgid "default"
+msgstr "varsayılan"
+
+#: chat.js:666
+msgid "Used for new conversations: click to stop"
+msgstr "Yeni konuşmalarda kullanılıyor: durdurmak için tıklayın"
+
+#: chat.js:666
+msgid "Use it for every new conversation"
+msgstr "Her yeni konuşmada kullan"
+
+#: chat.js:668
+msgid "Edit this prompt"
+msgstr "Bu istemi düzenle"
+
+#: chat.js:669
+msgid "Delete this prompt (click twice)"
+msgstr "Bu istemi sil (iki kez tıklayın)"
+
+#: chat.js:676
+msgid "Edit the system prompt"
+msgstr "Sistem istemini düzenle"
+
+#: chat.js:676
+msgid "New system prompt"
+msgstr "Yeni sistem istemi"
+
+#: chat.js:676
+msgid "Cancel"
+msgstr "İptal"
+
+#: chat.js:676
+msgid "Return to the list without saving"
+msgstr "Kaydetmeden listeye dön"
+
+#: chat.js:678
+msgid "Name, for example: Short answer"
+msgstr "Ad, örneğin: Kısa yanıt"
+
+#: chat.js:685
+msgid "Instructions for Claude…"
+msgstr "Claude için talimatlar…"
+
+#: chat.js:704
+msgid "Save and use"
+msgstr "Kaydet ve kullan"
+
+#: chat.js:706
+msgid "Save this prompt and use it in this conversation"
+msgstr "Bu istemi kaydet ve bu konuşmada kullan"
+
+#: chat.js:834
+#, javascript-format
+msgid ""
+"Working folder: %s. No conversation there yet: your next message starts one."
+msgstr ""
+"Çalışma klasörü: %s. Burada henüz konuşma yok: sonraki iletiniz bir konuşma "
+"başlatır."
+
+#: chat.js:844
+msgid "Claude works there; each folder has its own conversations"
+msgstr "Claude orada çalışır; her klasörün kendi konuşmaları vardır"
+
+#: chat.js:847
+msgid "Other folder…"
+msgstr "Başka klasör…"
+
+#: chat.js:849
+msgid "Choose any folder"
+msgstr "Herhangi bir klasör seç"
+
+#: chat.js:868
+msgid "Default folder (applet settings)"
+msgstr "Varsayılan klasör (uygulamacık ayarları)"
+
+#: chat.js:871
+msgid "1 conversation"
+msgstr "1 konuşma"
+
+#: chat.js:871
+#, javascript-format
+msgid "%s conversations"
+msgstr "%s konuşma"
+
+#: chat.js:873
+msgid "Click to work in this folder and see its conversations"
+msgstr "Bu klasörde çalışmak ve konuşmalarını görmek için tıklayın"
+
+#: chat.js:886
+msgid ""
+"The “claude” command was not found. Install Claude Code to use the chat."
+msgstr ""
+"“claude” komutu bulunamadı. Sohbeti kullanmak için Claude Code'u yükleyin."
+
+#: chat.js:914
+#, javascript-format
+msgid "Could not prepare the system prompt: %s"
+msgstr "Sistem istemi hazırlanamadı: %s"
+
+#: chat.js:927
+#, javascript-format
+msgid "Could not start Claude Code: %s"
+msgstr "Claude Code başlatılamadı: %s"
+
+#: chat.js:941
+msgid "Claude is thinking…"
+msgstr "Claude düşünüyor…"
+
+#: chat.js:976
+msgid "Stopped."
+msgstr "Durduruldu."
+
+#: chat.js:977
+msgid "Claude Code exited without answering."
+msgstr "Claude Code yanıt vermeden kapandı."
+
+#: chat.js:991
+msgid "Resume a conversation"
+msgstr "Bir konuşmayı sürdür"
+
+#: chat.js:991
+#, javascript-format
+msgid "Recent conversations in %s"
+msgstr "Son konuşmalar: %s"
+
+#: chat.js:992
+msgid "Close the history and return to the conversation"
+msgstr "Geçmişi kapat ve konuşmaya dön"
+
+#: chat.js:997
+#, javascript-format
+msgid "No conversation yet in %s."
+msgstr "Henüz konuşma yok: %s."
+
+#: chat.js:1009
+msgid "1 message"
+msgstr "1 ileti"
+
+#: chat.js:1009
+#, javascript-format
+msgid "%s messages"
+msgstr "%s ileti"
+
+#: chat.js:1010
+#, javascript-format
+msgid "%s tokens"
+msgstr "%s token"
+
+#: chat.js:1012
+msgid "current"
+msgstr "geçerli"
+
+#: chat.js:1019
+#, javascript-format
+msgid ""
+"Size: %s tokens. Claude rereads all of it with each new message, so a long "
+"conversation uses your limits faster."
+msgstr ""
+"Boyut: %s token. Claude her yeni iletide tamamını yeniden okur; bu yüzden "
+"uzun konuşmalar limitlerinizi daha hızlı tüketir."
+
+#: chat.js:1020
+msgid "Click to reopen this conversation and continue it"
+msgstr "Bu konuşmayı yeniden açıp sürdürmek için tıklayın"
+
+#: chat.js:1047
+msgid "Delete?"
+msgstr "Silinsin mi?"
+
+#: chat.js:1060
+msgid "Delete this conversation (click twice; it goes to the trash)"
+msgstr "Bu konuşmayı sil (iki kez tıklayın; çöpe taşınır)"
+
+#: chat.js:1062
+#, javascript-format
+msgid "Could not delete this conversation: %s"
+msgstr "Bu konuşma silinemedi: %s"
+
+#: chat.js:1120
+msgid "Loading the conversation…"
+msgstr "Konuşma yükleniyor…"
+
+#: chat.js:1124
+#, javascript-format
+msgid "Could not read this conversation: %s"
+msgstr "Bu konuşma okunamadı: %s"
+
+#: chat.js:1135
+msgid "Conversation resumed: your next message continues it."
+msgstr "Konuşma yeniden açıldı: sonraki iletiniz kaldığı yerden sürdürür."
+
+#: chat.js:1144
+#, javascript-format
+msgid "%s attachment(s)"
+msgstr "%s ek"
+
+#: chat.js:1164
+#, javascript-format
+msgid "%s earlier messages: scroll up or click to show %s more"
+msgstr ""
+"%s eski ileti: %s tane daha göstermek için yukarı kaydırın veya tıklayın"
+
+#: chat.js:1223
+msgid "Could not read the image from the clipboard."
+msgstr "Panodaki görsel okunamadı."
+
+#: chat.js:1268
+msgid "Click to open the image"
+msgstr "Görseli açmak için tıklayın"
+
+#: chat.js:1277 chat.js:1311
+msgid "Remove this attachment"
+msgstr "Bu eki kaldır"
+
+#: chat.js:1296 window.js:359
+msgid "Add a message, or send the attachments…"
+msgstr "İleti yazın veya ekleri gönderin…"
+
+#: chat.js:1308
+msgid "Sent as a path: Claude Code reads it with its tools."
+msgstr "Yol olarak gönderildi: Claude Code dosyayı araçlarıyla okur."
+
+#: chat.js:1323
+#, javascript-format
+msgid "Could not attach %s: %s"
+msgstr "%s eklenemedi: %s"
+
+#: chat.js:1330
+msgid "not a local file"
+msgstr "yerel bir dosya değil"
+
+#: chat.js:1430
+msgid "Working…"
+msgstr "Çalışıyor…"
+
+#: chat.js:1442
+msgid "Claude Code reported an error."
+msgstr "Claude Code bir hata bildirdi."
+
+#: chat.js:1587 chat.js:1669 chat.js:1674 chat.js:1817 chat.js:1824
+msgid "Copy"
+msgstr "Kopyala"
+
+#: chat.js:1589
+msgid "Copy the selection"
+msgstr "Seçimi kopyala"
+
+#: chat.js:1595 chat.js:1673 chat.js:1823
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: chat.js:1668
+msgid "code"
+msgstr "kod"
+
+#: chat.js:1670
+msgid "Copy this code"
+msgstr "Bu kodu kopyala"
+
+#: chat.js:1819
+msgid ""
+"Copy this reply to the clipboard (Markdown), or only the text you selected"
+msgstr "Bu yanıtı (Markdown) veya yalnızca seçtiğiniz metni panoya kopyala"
+
+#: chat.js:1861
+msgid ""
+"Replies use your Claude plan, like Claude Code in a terminal. Tools, model "
+"and working folder can be changed in the settings."
+msgstr ""
+"Yanıtlar, terminaldeki Claude Code gibi Claude planınızı kullanır. Araçlar, "
+"model ve çalışma klasörü ayarlardan değiştirilebilir."
+
+#: chat.js:1869
+msgid "Stop the reply"
+msgstr "Yanıtı durdur"
+
+#: chat.js:1869
+msgid "Send (Enter)"
+msgstr "Gönder (Enter)"
+
+#: usage.js:46
+msgid ""
+"This applet shows how much of your Claude plan you have used, and lets you "
+"chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
+"installed first."
+msgstr ""
+"Bu uygulamacık, Claude planınızın ne kadarını kullandığınızı gösterir ve "
+"Claude Code ile sohbet etmenizi sağlar. Claude Code oturumunu kullandığından "
+"önce Claude Code yüklenmelidir."
+
+#: usage.js:47
+msgid ""
+"Claude Code is installed. Sign in with your Claude account: a terminal "
+"opens, then follow the prompts in your browser."
+msgstr ""
+"Claude Code yüklü. Claude hesabınızla oturum açın: bir terminal açılır, "
+"ardından tarayıcınızdaki yönergeleri izleyin."
+
+#: usage.js:52
+msgid ""
+"Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
+"Claude Code."
+msgstr ""
+"Pro, Max, Team veya Enterprise planı gerekir; ücretsiz plan Claude Code'u "
+"içermez."
+
+#: usage.js:58
+msgid "Sign in"
+msgstr "Oturum aç"
+
+#: usage.js:59
+msgid "Opens a terminal running “claude auth login”"
+msgstr "“claude auth login” komutunu çalıştıran bir terminal açar"
+
+#: usage.js:64
+msgid "The applet detects it automatically: no need to restart anything."
+msgstr ""
+"Uygulamacık bunu otomatik olarak algılar: hiçbir şeyi yeniden başlatmanız "
+"gerekmez."
+
+#: usage.js:98
+msgid "Could not fetch usage"
+msgstr "Kullanım bilgisi alınamadı"
+
+#: usage.js:102
+msgid "Showing the last known values."
+msgstr "Bilinen son değerler gösteriliyor."
+
+#: usage.js:107
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#: usage.js:114
+#, javascript-format
+msgid "Limit reached: %s"
+msgstr "Limite ulaşıldı: %s"
+
+#: usage.js:129
+msgid "Per-model limits"
+msgstr "Model başına limitler"
+
+#: usage.js:135
+msgid "This week's breakdown"
+msgstr "Bu haftanın dağılımı"
+
+#: usage.js:142
+#, javascript-format
+msgid "%s of the weekly limit"
+msgstr "Haftalık limitin %s kadarı"
+
+#: usage.js:167
+#, javascript-format
+msgid "Updated %s · every %s min"
+msgstr "Güncelleme: %s · her %s dk"
+
+#: usage.js:168
+msgid "white mark = steady pace"
+msgstr "beyaz işaret = sabit tempo"
+
+#: usage.js:197
+#, javascript-format
+msgid "Resets %s · in %s"
+msgstr "Sıfırlanma: %s · %s içinde"
+
+#: usage.js:200
+msgid "ahead of pace"
+msgstr "temponun üzerinde"
+
+#: usage.js:201
+msgid "on track"
+msgstr "tempoya uygun"
+
+#: util.js:108
+msgid "now"
+msgstr "şimdi"
+
+#: util.js:110
+#, javascript-format
+msgid "%s min"
+msgstr "%s dk"
+
+#: util.js:112
+#, javascript-format
+msgid "%s h %s"
+msgstr "%s sa %s"
+
+#: util.js:113
+#, javascript-format
+msgid "%s d %s h"
+msgstr "%s g %s sa"
+
+#: util.js:133
+#, javascript-format
+msgid "today at %s"
+msgstr "bugün %s"
+
+#: util.js:134
+#, javascript-format
+msgid "tomorrow at %s"
+msgstr "yarın %s"
+
+#: util.js:138
+#, javascript-format
+msgid "%s at %s"
+msgstr "%s %s"
+
+#: util.js:164
+msgid "Press Enter to close this window."
+msgstr "Bu pencereyi kapatmak için Enter tuşuna basın."
+
+#: util.js:322
+msgid "Window size: drag or scroll to enlarge"
+msgstr "Pencere boyutu: büyütmek için sürükleyin veya kaydırın"
+
+#: util.js:332
+msgid "Change the theme"
+msgstr "Temayı değiştir"
+
+#: util.js:339
+msgid "Theme"
+msgstr "Tema"
+
+#: util.js:341
+msgid "More settings…"
+msgstr "Diğer ayarlar…"
+
+#: util.js:342
+msgid "Open the applet settings"
+msgstr "Uygulamacık ayarlarını aç"
+
+#: util.js:361
+#, javascript-format
+msgid "Apply the %s theme"
+msgstr "%s temasını uygula"
+
+#: util.js:391
+msgid "Midnight"
+msgstr "Gece yarısı"
+
+#: util.js:391
+msgid "Ocean"
+msgstr "Okyanus"
+
+#: util.js:391
+msgid "Forest"
+msgstr "Orman"
+
+#: util.js:391
+msgid "Violet"
+msgstr "Menekşe"
+
+#: util.js:391
+msgid "Rose"
+msgstr "Gül"
+
+#: util.js:391
+msgid "Ember"
+msgstr "Kor"
+
+#: util.js:391
+msgid "Sunset"
+msgstr "Gün batımı"
+
+#: util.js:392
+msgid "Nord"
+msgstr "Nord"
+
+#: util.js:392
+msgid "Graphite"
+msgstr "Grafit"
+
+#: util.js:392
+msgid "High contrast"
+msgstr "Yüksek karşıtlık"
+
+#: util.js:392
+msgid "Light"
+msgstr "Açık"
+
+#: util.js:392
+msgid "Paper"
+msgstr "Kâğıt"
+
+#: window.js:61
+msgid "Close this window"
+msgstr "Bu pencereyi kapat"
+
+#: window.js:164
+msgid "Claude Code chat"
+msgstr "Claude Code sohbeti"
+
+#: window.js:338
+msgid "Drop to attach"
+msgstr "Eklemek için bırakın"
+
+#. settings-schema.json / metadata.json
+msgid "General"
+msgstr "Genel"
+
+#. settings-schema.json / metadata.json
+msgid "Panel"
+msgstr "Panel"
+
+#. settings-schema.json / metadata.json
+msgid "Alerts"
+msgstr "Uyarılar"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh and sign-in"
+msgstr "Yenileme ve oturum"
+
+#. settings-schema.json / metadata.json
+msgid "Activity"
+msgstr "Etkinlik"
+
+#. settings-schema.json / metadata.json
+msgid "When Claude Code works, waits, fails or finishes"
+msgstr ""
+"Claude Code çalıştığında, beklediğinde, başarısız olduğunda veya "
+"tamamladığında"
+
+#. settings-schema.json / metadata.json
+msgid "Colours"
+msgstr "Renkler"
+
+#. settings-schema.json / metadata.json
+msgid "About"
+msgstr "Hakkında"
+
+#. settings-schema.json / metadata.json
+msgid "Language"
+msgstr "Dil"
+
+#. settings-schema.json / metadata.json
+msgid "Automatic (system language)"
+msgstr "Otomatik (sistem dili)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Language of the panel, the popup and the windows. This settings window "
+"always follows the system language."
+msgstr ""
+"Panelin, açılır pencerenin ve pencerelerin dili. Bu ayarlar penceresi her "
+"zaman sistem dilini kullanır."
+
+#. settings-schema.json / metadata.json
+msgid "Text shown in the panel"
+msgstr "Panelde gösterilen metin"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) and weekly"
+msgstr "Oturum (5 sa) ve haftalık"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) only"
+msgstr "Yalnızca oturum (5 sa)"
+
+#. settings-schema.json / metadata.json
+msgid "Weekly only"
+msgstr "Yalnızca haftalık"
+
+#. settings-schema.json / metadata.json
+msgid "Highest limit"
+msgstr "En yüksek limit"
+
+#. settings-schema.json / metadata.json
+msgid "None (ring only)"
+msgstr "Yok (yalnızca halka)"
+
+#. settings-schema.json / metadata.json
+msgid "Show the ring (outer: session, inner: weekly)"
+msgstr "Halkayı göster (dış: oturum, iç: haftalık)"
+
+#. settings-schema.json / metadata.json
+msgid "Show the time left before the reset"
+msgstr "Sıfırlanmaya kalan süreyi göster"
+
+#. settings-schema.json / metadata.json
+msgid "Tell me with"
+msgstr "Bildirme yöntemi"
+
+#. settings-schema.json / metadata.json
+msgid "Colours in the panel"
+msgstr "Paneldeki renkler"
+
+#. settings-schema.json / metadata.json
+msgid "System notifications"
+msgstr "Sistem bildirimleri"
+
+#. settings-schema.json / metadata.json
+msgid "Both"
+msgstr "Her ikisi"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing"
+msgstr "Hiçbiri"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Covers the chats of the applet and every Claude Code session on this "
+"computer. A notification comes when Claude waits for your answer, fails or "
+"finishes, unless you are already looking at that conversation."
+msgstr ""
+"Uygulamacığın sohbetlerini ve bu bilgisayardaki tüm Claude Code oturumlarını "
+"kapsar. Claude yanıtınızı beklediğinde, başarısız olduğunda veya "
+"tamamladığında, o konuşmaya zaten bakmıyorsanız bildirim gelir."
+
+#. settings-schema.json / metadata.json
+msgid "Claude is working"
+msgstr "Claude çalışıyor"
+
+#. settings-schema.json / metadata.json
+msgid "A chat of the applet has failed"
+msgstr "Uygulamacığın bir sohbeti başarısız oldu"
+
+#. settings-schema.json / metadata.json
+msgid "Back to the original colours"
+msgstr "Özgün renklere dön"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Click the applet to clear a finished or failed signal. Nothing is sent and "
+"nothing counts against your limits."
+msgstr ""
+"Tamamlandı veya başarısız işaretini temizlemek için uygulamacığa tıklayın. "
+"Hiçbir şey gönderilmez ve limitlerinizden düşülmez."
+
+#. settings-schema.json / metadata.json
+msgid "Animate the background while Claude Code is working or waiting"
+msgstr "Claude Code çalışırken veya beklerken arka planı canlandır"
+
+#. settings-schema.json / metadata.json
+msgid "Notify when a threshold is crossed"
+msgstr "Bir eşik aşıldığında bildir"
+
+#. settings-schema.json / metadata.json
+msgid "Warning threshold"
+msgstr "Uyarı eşiği"
+
+#. settings-schema.json / metadata.json
+msgid "Critical threshold"
+msgstr "Kritik eşik"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh interval"
+msgstr "Yenileme aralığı"
+
+#. settings-schema.json / metadata.json
+msgid "Ask Claude Code to renew an expired sign-in"
+msgstr "Süresi dolan oturumu Claude Code'a yenilet"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"When the token has expired, briefly starts Claude Code in the background (a "
+"local command: no message is sent, nothing counts against your limits) so it "
+"renews its sign-in. At most every 5 minutes. The applet never touches your "
+"refresh token itself."
+msgstr ""
+"Belirtecin süresi dolduğunda, oturumunu yenilemesi için Claude Code'u arka "
+"planda kısa süreliğine başlatır (yerel bir komut: ileti gönderilmez, "
+"limitlerinizden düşülmez). En fazla 5 dakikada bir. Uygulamacık yenileme "
+"belirtecinize kendisi asla dokunmaz."
+
+#. settings-schema.json / metadata.json
+msgid "Credentials file (leave empty for automatic)"
+msgstr "Kimlik bilgileri dosyası (otomatik için boş bırakın)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Empty: $CLAUDE_CONFIG_DIR/.credentials.json, otherwise ~/.claude/."
+"credentials.json. The token is read locally and only sent to api.anthropic."
+"com."
+msgstr ""
+"Boş: $CLAUDE_CONFIG_DIR/.credentials.json, yoksa ~/.claude/.credentials."
+"json. Belirteç yerel olarak okunur ve yalnızca api.anthropic.com adresine "
+"gönderilir."
+
+#. settings-schema.json / metadata.json
+msgid "What Claude Code may do"
+msgstr "Claude Code neler yapabilir"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing (conversation only)"
+msgstr "Hiçbir şey (yalnızca konuşma)"
+
+#. settings-schema.json / metadata.json
+msgid "Read files and search the web (recommended)"
+msgstr "Dosyaları okuma ve web'de arama (önerilen)"
+
+#. settings-schema.json / metadata.json
+msgid "Also edit and create files"
+msgstr "Ayrıca dosya düzenleme ve oluşturma"
+
+#. settings-schema.json / metadata.json
+msgid "Everything, including running commands (at your own risk)"
+msgstr "Komut çalıştırma dâhil her şey (risk size aittir)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"There is no confirmation dialog in the panel: the chosen permissions apply "
+"without asking."
+msgstr "Panelde onay penceresi yoktur: seçilen izinler sorulmadan uygulanır."
+
+#. settings-schema.json / metadata.json
+msgid "Default model for new chats (empty = Claude Code default)"
+msgstr "Yeni sohbetler için varsayılan model (boş = Claude Code varsayılanı)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"For example: fable, opus, sonnet, haiku, or a full model name. Each chat can "
+"also pick its model from the selector."
+msgstr ""
+"Örneğin: fable, opus, sonnet, haiku veya tam bir model adı. Her sohbetin "
+"modeli seçiciden de belirlenebilir."
+
+#. settings-schema.json / metadata.json
+msgid "Working folder (empty = home folder)"
+msgstr "Çalışma klasörü (boş = ev klasörü)"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Requires Claude Code (the “claude” command). Replies count against your "
+"Claude plan."
+msgstr ""
+"Claude Code (“claude” komutu) gerekir. Yanıtlar Claude planınızdan düşer."
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Also available from the small round button at the bottom right of the popup "
+"and of each window."
+msgstr ""
+"Açılır pencerenin ve her pencerenin sağ altındaki küçük yuvarlak düğmeden de "
+"erişilebilir."
+
+#. settings-schema.json / metadata.json
+msgid "Opens the popup on the short presentation shown at first launch"
+msgstr "Açılır pencereyi ilk açılışta gösterilen kısa tanıtımla açar"
+
+#. settings-schema.json / metadata.json
+msgid "Version, author and licence"
+msgstr "Sürüm, yazar ve lisans"

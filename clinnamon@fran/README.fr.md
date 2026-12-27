@@ -6,7 +6,7 @@
 
 **Votre forfait Claude d'un coup d'œil, et un chat Claude Code, dans votre panneau Cinnamon.**
 
-Une applet pour le bureau Cinnamon (Linux Mint), en français et en anglais. Elle utilise la connexion du Claude Code déjà présent sur votre ordinateur : aucune clé à copier, aucun mot de passe à saisir.
+Une applet pour le bureau Cinnamon (Linux Mint), en douze langues. Elle utilise la connexion du Claude Code déjà présent sur votre ordinateur : aucune clé à copier, aucun mot de passe à saisir.
 
 *Projet indépendant, sans lien avec Anthropic ni approbation de sa part. « Claude » et « Claude Code » sont des marques d'Anthropic.*
 
@@ -86,12 +86,12 @@ cp -r cinnamon-applets/clinnamon@fran ~/.local/share/cinnamon/applets/
 msgfmt -o ~/.local/share/locale/fr/LC_MESSAGES/clinnamon@fran.mo cinnamon-applets/clinnamon@fran/po/fr.po
 ```
 
-La dernière commande installe les textes français ; elle demande le paquet `gettext`.
+La dernière commande met la fenêtre des réglages en français ; elle demande le paquet `gettext`. L'applet elle-même n'en a pas besoin.
 
 Faites ensuite un clic droit sur le panneau, choisissez **Applets**, sélectionnez **Clinnamon** et cliquez sur **+**.
 Si elle n'est pas dans la liste, redémarrez Cinnamon : <kbd>Alt</kbd>+<kbd>F2</kbd>, puis `r` et <kbd>Entrée</kbd>.
 
-Pour mettre à jour, actualisez le dépôt, refaites les deux dernières commandes et redémarrez Cinnamon. Vos réglages et vos prompts sont conservés.
+Pour mettre à jour, actualisez le dépôt, refaites les deux dernières commandes et redémarrez Cinnamon. Vos réglages et vos prompts sont conservés. Les nouveautés de chaque version sont dans le [journal des versions](CHANGELOG.md) (en anglais), et dans l'applet : cliquez sur le numéro de version.
 
 ## Réglages
 
@@ -99,9 +99,10 @@ Tout se trouve dans *clic droit → Configurer* :
 
 | Page | Ce que vous choisissez |
 |---|---|
-| **Général** | pourcentages et anneau dans le panneau, thème, seuils d'alerte, fréquence d'actualisation |
+| **Général** | langue, pourcentages et anneau dans le panneau, thème, seuils d'alerte, fréquence d'actualisation |
 | **Activité** | couleurs, notifications, les deux ou rien ; la couleur de chaque état ; l'animation |
 | **Chat** | ce que Claude peut faire, modèle par défaut, dossier de travail |
+| **À propos** | version, auteur, licence, code source, signalement d'un problème |
 
 ⚠️ **L'accès complet** permet à Claude de lancer des commandes sur votre ordinateur sans demander. Le chat n'a pas de fenêtre de confirmation : restez en lecture seule si vous n'avez pas besoin de plus.
 
@@ -120,9 +121,11 @@ Si votre connexion a expiré, l'applet demande à Claude Code de la renouveler, 
 - Une session de terminal passe au vert même si sa dernière phrase est une question : seules les questions et les demandes d'autorisation propres à Claude Code la font passer à l'orange. Dans les chats de l'applet, une réponse qui se termine par une question suffit.
 - Si une fenêtre de terminal a plusieurs onglets, l'applet met la fenêtre au premier plan, pas l'onglet.
 
-## Traductions
+## Langues
 
-Le français et l'anglais sont tenus à jour par l'auteur. Pour ajouter une langue, copiez `po/clinnamon@fran.pot` vers `po/<langue>.po` et traduisez-le.
+Français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais (Brésil), russe, turc, japonais et chinois simplifié. L'applet suit la langue du système ; choisissez-en une autre dans *Réglages → Général → Langue*, le changement est immédiat. La fenêtre des réglages, elle, suit toujours la langue du système.
+
+Le français et l'anglais sont tenus à jour par l'auteur. Les autres langues ont été écrites avec Claude et n'ont pas encore été relues par des personnes dont c'est la langue : les corrections sont bienvenues. Pour en ajouter une, copiez `po/clinnamon@fran.pot` vers `po/<langue>.po` et traduisez-le.
 
 ## Crédits et licence
 

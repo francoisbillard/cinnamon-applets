@@ -2,8 +2,9 @@
     "uuid": "clinnamon@fran",
     "name": "Clinnamon",
     "description": "Your Claude plan usage at a glance (5-hour session, weekly and per-model limits) and a Claude Code chat, right in the panel. For Claude Code: uses its local sign-in.",
-    "version": "1.6.6",
+    "version": "1.9.0",
     "max-instances": 1,
     "multiversion": false,
-    "website": "https://claude.ai/settings/usage"
+    "website": "https://github.com/francoisbillard/cinnamon-applets",
+    "contributors": "Francois Billard"
 }

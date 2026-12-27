@@ -6,7 +6,7 @@
 
 **Your Claude plan at a glance, and a Claude Code chat, right in your Cinnamon panel.**
 
-An applet for the Cinnamon desktop (Linux Mint), in English and French. It uses the sign-in of the Claude Code already on your computer: no key to copy, no password to type.
+An applet for the Cinnamon desktop (Linux Mint), in twelve languages. It uses the sign-in of the Claude Code already on your computer: no key to copy, no password to type.
 
 *An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks.*
 
@@ -88,7 +88,7 @@ cp -r cinnamon-applets/clinnamon@fran ~/.local/share/cinnamon/applets/
 Then right-click the panel, choose **Applets**, select **Clinnamon** and click **+**.
 If it is not in the list, restart Cinnamon: <kbd>Alt</kbd>+<kbd>F2</kbd>, then `r` and <kbd>Enter</kbd>.
 
-To update, pull the repository, copy the folder again and restart Cinnamon. Your settings and prompts are kept.
+To update, pull the repository, copy the folder again and restart Cinnamon. Your settings and prompts are kept. The changes of each version are in the [changelog](CHANGELOG.md), and in the applet: click the version number.
 
 ## Settings
 
@@ -96,9 +96,10 @@ Everything is in *right-click → Configure*:
 
 | Page | What you choose |
 |---|---|
-| **General** | percentages and ring in the panel, theme, alert thresholds, refresh interval |
+| **General** | language, percentages and ring in the panel, theme, alert thresholds, refresh interval |
 | **Activity** | colours, notifications, both or nothing; the colour of each state; animation |
 | **Chat** | what Claude may do, default model, working folder |
+| **About** | version, author, licence, source code, reporting a problem |
 
 ⚠️ **Full access** lets Claude run commands on your computer without asking. The chat has no confirmation dialog: keep read-only unless you need more.
 
@@ -117,10 +118,13 @@ If your sign-in has expired, the applet asks Claude Code to renew it, with a com
 - A session in a terminal turns green even if its last sentence is a question: only Claude Code's own questions and permission requests turn it orange there. In the applet's chats, a reply that ends with a question does.
 - With several tabs in one terminal window, the applet brings the window to the front, not the tab.
 
-## Translations
+## Languages
 
-English and French are maintained by the author. To add a language, copy `po/clinnamon@fran.pot` to `po/<language>.po` and translate it.
-After an installation by hand, the French texts need this command, from the repository, then a restart of Cinnamon:
+English, French, German, Spanish, Italian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish, Japanese and Simplified Chinese. The applet follows the system language; choose another one in *Settings → General → Language*, and it applies at once.
+
+English and French are maintained by the author. The others were written with Claude and have not been proofread by native speakers yet: corrections are welcome. To add a language, copy `po/clinnamon@fran.pot` to `po/<language>.po` and translate it.
+
+The settings window always follows the system language, and needs a compiled file after an installation by hand. For French, from the repository:
 
 ```bash
 mkdir -p ~/.local/share/locale/fr/LC_MESSAGES

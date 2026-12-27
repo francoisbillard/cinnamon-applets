@@ -1085,6 +1085,27 @@ class ChatView {
         this._clearPanel();
     }
 
+    get busy() { return !!this._proc; }
+
+    /* What it takes to show the same conversation in a new view (see restore). */
+    snapshot() {
+        return { id: this._sessionId, cwd: this._cwd(), override: this._cwdOverride, model: this._model,
+                 prompt: this._promptId, draft: this._entry.get_text() };
+    }
+
+    restore(s) {
+        this._cwdOverride = s.override;
+        this._model = s.model;
+        this._promptId = s.prompt;
+        this.refreshModels();
+        this.refreshPrompts();
+        this.updateContext();
+        this._entry.set_text(s.draft);
+        if (!s.id) return;
+        let path = GLib.build_filenamev([History.projectDir(s.cwd), s.id + ".jsonl"]);
+        if (GLib.file_test(path, GLib.FileTest.EXISTS)) this._openSession({ id: s.id, path });
+    }
+
     _openSession(s) {
         this._closeHistory();
         if (s.id === this._sessionId) return;

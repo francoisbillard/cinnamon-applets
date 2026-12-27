@@ -2,7 +2,6 @@
  * Clinnamon — shared helpers: i18n, formatting, themes, small widgets
  */
 
-const Gettext = imports.gettext;
 const Tooltips = imports.ui.tooltips;
 const St = imports.gi.St;
 const Clutter = imports.gi.Clutter;
@@ -11,11 +10,14 @@ const GLib = imports.gi.GLib;
 
 const UUID = "clinnamon@fran";
 
-Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
-function _(s) { return Gettext.dgettext(UUID, s); }
+const I18n = require('./i18n');
+// one by one: Cinnamon's require() exports only plain declarations
+const _ = I18n._;
+const setLanguage = I18n.setLanguage;
+const getLocale = I18n.getLocale;
 
-/* "%s of %s" style formatting with positional %s */
-function fmt(s, ...args) { let i = 0; return s.replace(/%s/g, () => String(args[i++])); }
+/* "%s of %s"; a translation that needs another order writes %2$s … %1$s */
+function fmt(s, ...args) { let i = 0; return s.replace(/%(?:(\d)\$)?s/g, (m, n) => String(args[n ? n - 1 : i++])); }
 
 /* ------------------------------------------------------------------ themes */
 
@@ -88,7 +90,7 @@ function sizeFor(v) {
 
 function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
 
-function decSep() { return (1.5).toLocaleString().charAt(1); }
+function decSep() { return (1.5).toLocaleString(getLocale()).charAt(1); }
 
 function fmtPct(p) {
     if (p === null || p === undefined || isNaN(p)) return "–";
@@ -98,7 +100,7 @@ function fmtPct(p) {
 
 function fmtMoney(minor, exponent, currency) {
     let v = minor / Math.pow(10, exponent === undefined || exponent === null ? 2 : exponent);
-    try { return v.toLocaleString(undefined, { style: "currency", currency: currency || "USD" }); }
+    try { return v.toLocaleString(getLocale(), { style: "currency", currency: currency || "USD" }); }
     catch (e) { return v.toFixed(2) + " " + (currency || ""); }
 }
 
@@ -130,8 +132,10 @@ function fmtWhen(date) {
     let t = fmtTime(date);
     if (date.toDateString() === now.toDateString()) return fmt(_("today at %s"), t);
     if (date.toDateString() === new Date(now.getTime() + 86400e3).toDateString()) return fmt(_("tomorrow at %s"), t);
-    let dt = GLib.DateTime.new_from_unix_local(Math.floor(date.getTime() / 1000));
-    return fmt(_("%s at %s"), dt.format("%a %e %b").replace(/\s+/g, " "), t);
+    let day = getLocale()
+        ? date.toLocaleDateString(getLocale(), { weekday: "short", day: "numeric", month: "short" }).replace(",", "")
+        : GLib.DateTime.new_from_unix_local(Math.floor(date.getTime() / 1000)).format("%a %e %b").replace(/\s+/g, " ");
+    return fmt(_("%s at %s"), day, t);
 }
 
 /* 950 → "950", 42310 → "42 k", 1250000 → "1.3 M" */
