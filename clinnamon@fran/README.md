@@ -4,7 +4,9 @@
 
 **English** · [Français](README.fr.md)
 
-**See when Claude Code needs you, chat with it, and keep an eye on your Claude plan, right from your Cinnamon panel.**
+**Chat, Claude Code sessions and plan usage: all in one applet.**
+
+See when Claude Code needs you, chat with it, and keep an eye on your Claude plan, right from your Cinnamon panel.
 
 An applet for the Cinnamon desktop (Linux Mint), in thirteen languages. It uses the sign-in of the Claude Code already on your computer: no key to copy, no password to type.
 

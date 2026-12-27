@@ -4,7 +4,9 @@
 
 [English](README.md) · **Français**
 
-**Voyez quand Claude Code vous attend, discutez avec lui et gardez un œil sur votre forfait Claude, depuis votre panneau Cinnamon.**
+**Le chat, les sessions Claude Code et l'usage du forfait, réunis dans une seule applet.**
+
+Voyez quand Claude Code vous attend, discutez avec lui et gardez un œil sur votre forfait Claude, depuis votre panneau Cinnamon.
 
 Une applet pour le bureau Cinnamon (Linux Mint), en treize langues. Elle utilise la connexion du Claude Code déjà présent sur votre ordinateur : aucune clé à copier, aucun mot de passe à saisir.
 
