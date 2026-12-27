@@ -75,7 +75,7 @@ Take a conversation, or your usage, out of the panel and leave it on the desktop
 ### Your plan
 
 - **Current session and week**, with the reset time and a countdown.
-- **Steady-pace marker** on each bar: beyond it, you are using your plan faster than it refills.
+- **Steady-pace marker** on each bar: beyond it, you are using your plan faster than it refills. Point at it: a small card compares the time elapsed with what you have used, and tells where the current pace leads.
 - **Limits per model**, this week's breakdown, and extra credits when your plan has them.
 - **Alerts** at 75 % and 90 %, adjustable.
 

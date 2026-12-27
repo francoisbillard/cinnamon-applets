@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clinnamon@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:42+0100\n"
+"POT-Creation-Date: 2026-12-27 11:59+0100\n"
 "PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Clinnamon author\n"
 "Language-Team: Simplified Chinese\n"
@@ -79,11 +79,11 @@ msgstr "正在加载…"
 msgid "resets in %s"
 msgstr "%s后重置"
 
-#: applet.js:520 usage.js:154
+#: applet.js:520 usage.js:277
 msgid "Extra usage"
 msgstr "额外用量"
 
-#: applet.js:527 usage.js:165
+#: applet.js:527 usage.js:288
 msgid "No usage limits reported for this account."
 msgstr "此账户没有报告用量限额。"
 
@@ -280,7 +280,7 @@ msgstr ""
 "以专家的身份回答：准确、完整，并用百分比说明回答的可靠程度。考虑其他方案，并"
 "指出盲点：我的问题或你的回答中可能遗漏的内容。"
 
-#: applet.js:1183 usage.js:48
+#: applet.js:1183 usage.js:171
 msgid "Welcome to Clinnamon"
 msgstr "欢迎使用 Clinnamon"
 
@@ -909,7 +909,35 @@ msgstr "停止回复"
 msgid "Send (Enter)"
 msgstr "发送 (Enter)"
 
-#: usage.js:50
+#: usage.js:75
+msgid "Are you going too fast?"
+msgstr "用得太快了吗？"
+
+#: usage.js:87
+msgid "Time elapsed"
+msgstr "已过时间"
+
+#: usage.js:87
+msgid "Used"
+msgstr "已使用"
+
+#: usage.js:94
+msgid ""
+"If you make Claude work too much, the bar passes the mark: you may be "
+"blocked before the reset."
+msgstr "如果让 Claude 工作过多，进度条会超过标记：您可能在重置前就无法使用。"
+
+#: usage.js:110
+#, javascript-format
+msgid "All is well: at this pace, you will have about %s left at the reset."
+msgstr "一切正常：按此速度，重置时还会剩余约 %s。"
+
+#: usage.js:111
+#, javascript-format
+msgid "Too fast: at this pace, you will be blocked in about %s."
+msgstr "太快了：按此速度，约 %s后将无法使用。"
+
+#: usage.js:173
 msgid ""
 "This applet shows how much of your Claude plan you have used, and lets you "
 "chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
@@ -918,7 +946,7 @@ msgstr ""
 "此小程序显示您的 Claude 套餐已使用多少，并可让您与 Claude Code 聊天。它使用 "
 "Claude Code 的登录，因此必须先安装 Claude Code。"
 
-#: usage.js:51
+#: usage.js:174
 msgid ""
 "Claude Code is installed. Sign in with your Claude account: a terminal "
 "opens, then follow the prompts in your browser."
@@ -926,73 +954,73 @@ msgstr ""
 "Claude Code 已安装。请使用您的 Claude 账户登录：终端打开后，按照浏览器中的提"
 "示操作。"
 
-#: usage.js:56
+#: usage.js:179
 msgid ""
 "Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
 "Claude Code."
 msgstr "需要 Pro、Max、Team 或 Enterprise 套餐；免费套餐不包含 Claude Code。"
 
-#: usage.js:62
+#: usage.js:185
 msgid "Sign in"
 msgstr "登录"
 
-#: usage.js:63
+#: usage.js:186
 msgid "Opens a terminal running “claude auth login”"
 msgstr "打开终端并运行“claude auth login”"
 
-#: usage.js:68
+#: usage.js:191
 msgid "The applet detects it automatically: no need to restart anything."
 msgstr "小程序会自动检测，无需重新启动。"
 
-#: usage.js:102
+#: usage.js:225
 msgid "Could not fetch usage"
 msgstr "无法获取用量"
 
-#: usage.js:106
+#: usage.js:229
 msgid "Showing the last known values."
 msgstr "正在显示最近一次获取的值。"
 
-#: usage.js:111
+#: usage.js:234
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: usage.js:118
+#: usage.js:241
 #, javascript-format
 msgid "Limit reached: %s"
 msgstr "已达到限额：%s"
 
-#: usage.js:133
+#: usage.js:256
 msgid "Per-model limits"
 msgstr "各模型限额"
 
-#: usage.js:139
+#: usage.js:262
 msgid "This week's breakdown"
 msgstr "本周明细"
 
-#: usage.js:146
+#: usage.js:269
 #, javascript-format
 msgid "%s of the weekly limit"
 msgstr "每周限额的 %s"
 
-#: usage.js:171
+#: usage.js:294
 #, javascript-format
 msgid "Updated %s · every %s min"
 msgstr "更新于 %s · 每 %s 分钟"
 
-#: usage.js:172
+#: usage.js:295
 msgid "white mark = steady pace"
 msgstr "白色标记 = 匀速用量"
 
-#: usage.js:201
+#: usage.js:327
 #, javascript-format
 msgid "Resets %s · in %s"
 msgstr "%s 重置 · %s后"
 
-#: usage.js:204
+#: usage.js:330
 msgid "ahead of pace"
 msgstr "超出进度"
 
-#: usage.js:205
+#: usage.js:331
 msgid "on track"
 msgstr "进度正常"
 

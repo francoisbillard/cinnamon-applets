@@ -115,6 +115,12 @@
                   background-color: rgba(120,150,255,0.55); }
 .cu-welcome-btn:hover, .cu-welcome-btn:focus { background-color: rgba(120,150,255,0.75); }
 .cu-prompt-hint { padding: 8px 8px 4px 8px; }
+/* what the "steady pace" mark means, over the bar */
+.cu-pace-card { width: 310px; spacing: 7px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22);
+    background-gradient-direction: vertical; box-shadow: 0 4px 16px rgba(0,0,0,0.45); }
+.cu-pace-card.cu-light { border-color: rgba(0,0,0,0.20); }
+.cu-pace-row { spacing: 10px; }
+
 /* release notes */
 /* no negative margin here: St takes it for a huge width and the popup goes blank */
 .cu-version { padding: 0; border-radius: 4px; }

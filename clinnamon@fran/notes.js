@@ -5,6 +5,12 @@
 
 const NOTES = [
     {
+        "version": "1.9.3", "date": "2026-12-27", "title": "The pace, explained",
+        "changes": [
+            ["New", "Point at the small vertical mark of a usage bar: a card compares the time elapsed with what you have used, and tells where the current pace leads."]
+        ]
+    },
+    {
         "version": "1.9.2", "date": "2026-12-27", "title": "Smoother, ready for Cinnamon 6.8",
         "changes": [
             ["Improved", "Files are read and written in the background: opening a long history no longer holds up the desktop."],

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.3 — The pace, explained
+
+*2026-12-27*
+
+- **New**: Point at the small vertical mark of a usage bar: a card compares the time elapsed with what you have used, and tells where the current pace leads.
+
 ## 1.9.2 — Smoother, ready for Cinnamon 6.8
 
 *2026-12-27*

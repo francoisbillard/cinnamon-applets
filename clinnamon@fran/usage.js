@@ -6,12 +6,135 @@
 const St = imports.gi.St;
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
+const Main = imports.ui.main;
 // The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
 const Extension = imports.ui.extension;
 const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
 const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
 const U = local("util");
 const { _, fmt, label, num, fmtPct, fmtWhen, fmtDuration, fmtTime, capitalize } = U;
+
+/* What the "steady pace" mark of a bar means, drawn in a small card when the pointer is on
+   it: the time elapsed and the use, one above the other, crossed by the same mark; then
+   where the current pace leads. */
+const MARK_REACH = 12;   // px on each side of the mark
+const PACE_BARS = 170, PACE_ROW = 22;
+
+class PaceCard {
+    /* d: { pct, pace (0..100), win (ms), colour ([r, g, b]), themeKey } */
+    constructor(bar, d) {
+        this._bar = bar;
+        this._d = d;
+        bar.reactive = true;
+        bar.connect("motion-event", (a, e) => {
+            let [ok, x] = a.transform_stage_point(...e.get_coords());
+            if (ok && Math.abs(x - this._markX()) <= MARK_REACH) this._show(); else this._hide();
+            return Clutter.EVENT_PROPAGATE;
+        });
+        bar.connect("leave-event", () => { this._hide(); return Clutter.EVENT_PROPAGATE; });
+        bar.connect("notify::mapped", () => { if (!bar.mapped) this._hide(); });
+        bar.connect("destroy", () => { this._bar = null; this._hide(); });
+    }
+
+    _markX() {
+        let k = this._d.pace / 100;
+        return this._bar.width * (U.isRtl() ? 1 - k : k);
+    }
+
+    _show() {
+        if (this._card) return;
+        this._bar._cuHot = true;
+        this._bar.queue_repaint();
+        let card = this._card = this._build();
+        Main.uiGroup.add_child(card);
+        U.setDirection(card);
+        // above the mark, or below it when there is no room; never off the screen
+        let m = Main.layoutManager.findMonitorForActor(this._bar);
+        let [x, y] = this._bar.get_transformed_position();
+        // its height for that width: without it, wrapped text is cut to one line
+        let w = card.width, h = Math.ceil(card.get_preferred_height(w)[1]);
+        card.set_size(w, h);
+        let left = Math.max(m.x + 6, Math.min(m.x + m.width - w - 6, x + this._markX() - w / 2));
+        let top = y - h - 8 >= m.y + 6 ? y - h - 8 : y + this._bar.height + 8;
+        card.set_position(Math.round(left), Math.round(top));
+        card.opacity = 0;
+        card.ease({ opacity: 255, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+    }
+
+    _hide() {
+        if (!this._card) return;
+        this._card.destroy();
+        this._card = null;
+        if (this._bar) { this._bar._cuHot = false; this._bar.queue_repaint(); }
+    }
+
+    _build() {
+        let d = this._d;
+        let card = new St.BoxLayout({ vertical: true, style_class: "cu-pace-card" });
+        U.applyThemeClass(card, d.themeKey);
+        card.add_child(label(_("Are you going too fast?"), "cu-limit-title"));
+
+        let row = new St.BoxLayout({ style_class: "cu-pace-row" });
+        let column = (...texts) => {
+            let c = new St.BoxLayout({ vertical: true });
+            for (let [text, cls] of texts) {
+                let cell = new St.Bin({ height: PACE_ROW, x_align: St.Align.START });
+                cell.set_child(label(text, cls));
+                c.add_child(cell);
+            }
+            row.add_child(c);
+        };
+        column([_("Time elapsed"), "cu-limit-title-sm"], [_("Used"), "cu-limit-title-sm"]);
+        let area = new St.DrawingArea({ width: PACE_BARS, height: 2 * PACE_ROW });
+        area.connect("repaint", a => this._paint(a));
+        row.add_child(area);
+        column([fmtPct(d.pace), "cu-pct-sm"], [fmtPct(d.pct), "cu-pct-sm"]);
+        card.add_child(row);
+
+        let lines = [[_("If you make Claude work too much, the bar passes the mark: you may be blocked before the reset."), "cu-muted"]];
+        let next = this._forecast();
+        if (next) lines.unshift([next, "cu-limit-title-sm"]);
+        for (let [text, cls] of lines) {
+            let l = label(text, cls);
+            l.clutter_text.line_wrap = true;
+            card.add_child(l);
+        }
+        return card;
+    }
+
+    /* Where the same pace leads: what is left at the reset, or when the limit is reached. */
+    _forecast() {
+        let d = this._d;
+        if (d.pct >= 100) return null;
+        let end = d.pct / d.pace * 100;
+        if (end <= 100) return fmt(_("All is well: at this pace, you will have about %s left at the reset."), fmtPct(Math.round(100 - end)));
+        return fmt(_("Too fast: at this pace, you will be blocked in about %s."), fmtDuration(d.win * d.pace / 100 * (100 - d.pct) / d.pct));
+    }
+
+    _paint(a) {
+        let d = this._d, th = U.theme(d.themeKey), cr = a.get_context();
+        let [w, h] = a.get_surface_size(), bh = 8, r = bh / 2;
+        if (U.isRtl()) { cr.translate(w, 0); cr.scale(-1, 1); }
+        let bar = (row, pct, rgba) => {
+            let y = (row + 0.5) * h / 2 - r;
+            for (let [len, c] of [[w, th.track], [Math.max(bh, w * Math.min(100, pct) / 100), rgba]]) {
+                cr.newSubPath();
+                cr.arc(len - r, y + r, r, -Math.PI / 2, Math.PI / 2);
+                cr.arc(r, y + r, r, Math.PI / 2, 3 * Math.PI / 2);
+                cr.closePath();
+                cr.setSourceRGBA(...c);
+                cr.fill();
+            }
+        };
+        bar(0, d.pace, [...th.pace.slice(0, 3), 0.42]);
+        bar(1, d.pct, [...d.colour, 1]);
+        cr.setSourceRGBA(...th.pace);
+        cr.setLineWidth(2);
+        let x = Math.round(w * d.pace / 100);
+        cr.moveTo(x, 2); cr.lineTo(x, h - 2); cr.stroke();
+        cr.$dispose();
+    }
+}
 
 class UsageView {
     /* themeKey(): the theme of the place it is shown in (popup or its own window) */
@@ -194,7 +317,10 @@ class UsageView {
             let elapsed = 1 - (l.resets.getTime() - Date.now()) / l.win;
             if (elapsed > 0 && elapsed < 1) pace = elapsed * 100;
         }
-        box.add_child(this._bar(l.pct, pace, bw, compact ? 6 : 9));
+        let bar = this._bar(l.pct, pace, bw, compact ? 6 : 9);
+        if (pace !== null)
+            new PaceCard(bar, { pct: l.pct || 0, pace, win: l.win, colour: a._color(l.pct || 0), themeKey: this._themeKey() });
+        box.add_child(bar);
 
         if (l.resets) {
             let left = l.resets.getTime() - Date.now();

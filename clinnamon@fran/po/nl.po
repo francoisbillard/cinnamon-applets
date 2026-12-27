@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clinnamon@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:42+0100\n"
+"POT-Creation-Date: 2026-12-27 11:59+0100\n"
 "PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Clinnamon author\n"
 "Language-Team: Dutch\n"
@@ -83,11 +83,11 @@ msgstr "laden…"
 msgid "resets in %s"
 msgstr "reset over %s"
 
-#: applet.js:520 usage.js:154
+#: applet.js:520 usage.js:277
 msgid "Extra usage"
 msgstr "Extra gebruik"
 
-#: applet.js:527 usage.js:165
+#: applet.js:527 usage.js:288
 msgid "No usage limits reported for this account."
 msgstr "Geen gebruikslimieten gemeld voor dit account."
 
@@ -296,7 +296,7 @@ msgstr ""
 "benoem de blinde vlekken: wat er misschien ontbreekt in mijn vraag of in "
 "jouw antwoord."
 
-#: applet.js:1183 usage.js:48
+#: applet.js:1183 usage.js:171
 msgid "Welcome to Clinnamon"
 msgstr "Welkom bij Clinnamon"
 
@@ -948,7 +948,35 @@ msgstr "Het antwoord stoppen"
 msgid "Send (Enter)"
 msgstr "Versturen (Enter)"
 
-#: usage.js:50
+#: usage.js:75
+msgid "Are you going too fast?"
+msgstr "Ga je te snel?"
+
+#: usage.js:87
+msgid "Time elapsed"
+msgstr "Verstreken tijd"
+
+#: usage.js:87
+msgid "Used"
+msgstr "Gebruikt"
+
+#: usage.js:94
+msgid ""
+"If you make Claude work too much, the bar passes the mark: you may be "
+"blocked before the reset."
+msgstr "Als je Claude te veel laat werken, gaat de balk voorbij het streepje: je kunt vóór de reset geblokkeerd raken."
+
+#: usage.js:110
+#, javascript-format
+msgid "All is well: at this pace, you will have about %s left at the reset."
+msgstr "Alles goed: in dit tempo heb je bij de reset nog ongeveer %s over."
+
+#: usage.js:111
+#, javascript-format
+msgid "Too fast: at this pace, you will be blocked in about %s."
+msgstr "Te snel: in dit tempo ben je over ongeveer %s geblokkeerd."
+
+#: usage.js:173
 msgid ""
 "This applet shows how much of your Claude plan you have used, and lets you "
 "chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
@@ -958,7 +986,7 @@ msgstr ""
 "je chatten met Claude Code. Het gebruikt de aanmelding van Claude Code, dus "
 "Claude Code moet eerst geïnstalleerd zijn."
 
-#: usage.js:51
+#: usage.js:174
 msgid ""
 "Claude Code is installed. Sign in with your Claude account: a terminal "
 "opens, then follow the prompts in your browser."
@@ -966,7 +994,7 @@ msgstr ""
 "Claude Code is geïnstalleerd. Meld je aan met je Claude-account: er opent "
 "een terminal, volg daarna de aanwijzingen in je browser."
 
-#: usage.js:56
+#: usage.js:179
 msgid ""
 "Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
 "Claude Code."
@@ -974,67 +1002,67 @@ msgstr ""
 "Vereist een Pro-, Max-, Team- of Enterprise-abonnement; het gratis "
 "abonnement bevat Claude Code niet."
 
-#: usage.js:62
+#: usage.js:185
 msgid "Sign in"
 msgstr "Aanmelden"
 
-#: usage.js:63
+#: usage.js:186
 msgid "Opens a terminal running “claude auth login”"
 msgstr "Opent een terminal en voert “claude auth login” uit"
 
-#: usage.js:68
+#: usage.js:191
 msgid "The applet detects it automatically: no need to restart anything."
 msgstr "Het applet merkt dit automatisch: je hoeft niets opnieuw te starten."
 
-#: usage.js:102
+#: usage.js:225
 msgid "Could not fetch usage"
 msgstr "Kan het gebruik niet ophalen"
 
-#: usage.js:106
+#: usage.js:229
 msgid "Showing the last known values."
 msgstr "De laatst bekende waarden worden getoond."
 
-#: usage.js:111
+#: usage.js:234
 msgid "Loading…"
 msgstr "Laden…"
 
-#: usage.js:118
+#: usage.js:241
 #, javascript-format
 msgid "Limit reached: %s"
 msgstr "Limiet bereikt: %s"
 
-#: usage.js:133
+#: usage.js:256
 msgid "Per-model limits"
 msgstr "Limieten per model"
 
-#: usage.js:139
+#: usage.js:262
 msgid "This week's breakdown"
 msgstr "Uitsplitsing van deze week"
 
-#: usage.js:146
+#: usage.js:269
 #, javascript-format
 msgid "%s of the weekly limit"
 msgstr "%s van de weeklimiet"
 
-#: usage.js:171
+#: usage.js:294
 #, javascript-format
 msgid "Updated %s · every %s min"
 msgstr "Bijgewerkt om %s · elke %s min"
 
-#: usage.js:172
+#: usage.js:295
 msgid "white mark = steady pace"
 msgstr "wit streepje = gelijkmatig tempo"
 
-#: usage.js:201
+#: usage.js:327
 #, javascript-format
 msgid "Resets %s · in %s"
 msgstr "Reset %s · over %s"
 
-#: usage.js:204
+#: usage.js:330
 msgid "ahead of pace"
 msgstr "sneller dan gepland"
 
-#: usage.js:205
+#: usage.js:331
 msgid "on track"
 msgstr "op schema"
 

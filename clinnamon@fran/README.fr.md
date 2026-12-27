@@ -75,7 +75,7 @@ Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le b
 ### Votre forfait
 
 - **Session en cours et semaine**, avec l'heure de réinitialisation et un compte à rebours.
-- **Repère de rythme régulier** sur chaque barre : au-delà, vous consommez votre forfait plus vite qu'il ne se recharge.
+- **Repère de rythme régulier** sur chaque barre : au-delà, vous consommez votre forfait plus vite qu'il ne se recharge. Passez la souris dessus : une petite carte compare le temps écoulé et ce que vous avez utilisé, et dit où mène le rythme actuel.
 - **Limites par modèle**, répartition de la semaine, et crédits supplémentaires si votre forfait en a.
 - **Alertes** à 75 % et 90 %, réglables.
 

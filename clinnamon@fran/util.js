@@ -241,7 +241,7 @@ function bar(pct, pace, width, height, rgb, themeKey, levelColor) {
         if (pace !== null && pace !== undefined) {
             let x = Math.round(w * pace / 100) + 0.5;
             cr.setSourceRGBA(...th.pace);
-            cr.setLineWidth(2);
+            cr.setLineWidth(a._cuHot ? 4 : 2);   // under the pointer: see PaceCard
             cr.moveTo(x, 0); cr.lineTo(x, h); cr.stroke();
         }
         cr.$dispose();

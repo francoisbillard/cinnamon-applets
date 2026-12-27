@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clinnamon@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:42+0100\n"
+"POT-Creation-Date: 2026-12-27 11:59+0100\n"
 "PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Clinnamon author\n"
 "Language-Team: Russian\n"
@@ -83,11 +83,11 @@ msgstr "загрузка…"
 msgid "resets in %s"
 msgstr "сброс через %s"
 
-#: applet.js:520 usage.js:154
+#: applet.js:520 usage.js:277
 msgid "Extra usage"
 msgstr "Доп. использование"
 
-#: applet.js:527 usage.js:165
+#: applet.js:527 usage.js:288
 msgid "No usage limits reported for this account."
 msgstr "Для этого аккаунта нет данных о лимитах использования."
 
@@ -293,7 +293,7 @@ msgstr ""
 "Рассматривай альтернативы и отмечай слепые зоны: чего может не хватать в "
 "моём вопросе или в твоём ответе."
 
-#: applet.js:1183 usage.js:48
+#: applet.js:1183 usage.js:171
 msgid "Welcome to Clinnamon"
 msgstr "Добро пожаловать в Clinnamon"
 
@@ -942,7 +942,35 @@ msgstr "Остановить ответ"
 msgid "Send (Enter)"
 msgstr "Отправить (Enter)"
 
-#: usage.js:50
+#: usage.js:75
+msgid "Are you going too fast?"
+msgstr "Не слишком ли быстро?"
+
+#: usage.js:87
+msgid "Time elapsed"
+msgstr "Прошло времени"
+
+#: usage.js:87
+msgid "Used"
+msgstr "Использовано"
+
+#: usage.js:94
+msgid ""
+"If you make Claude work too much, the bar passes the mark: you may be "
+"blocked before the reset."
+msgstr "Если Claude работает слишком много, полоса заходит за метку: доступ может быть заблокирован до сброса."
+
+#: usage.js:110
+#, javascript-format
+msgid "All is well: at this pace, you will have about %s left at the reset."
+msgstr "Всё хорошо: при таком темпе к моменту сброса останется около %s."
+
+#: usage.js:111
+#, javascript-format
+msgid "Too fast: at this pace, you will be blocked in about %s."
+msgstr "Слишком быстро: при таком темпе блокировка наступит примерно через %s."
+
+#: usage.js:173
 msgid ""
 "This applet shows how much of your Claude plan you have used, and lets you "
 "chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
@@ -952,7 +980,7 @@ msgstr ""
 "позволяет общаться с Claude Code. Он использует вход Claude Code, поэтому "
 "сначала нужно установить Claude Code."
 
-#: usage.js:51
+#: usage.js:174
 msgid ""
 "Claude Code is installed. Sign in with your Claude account: a terminal "
 "opens, then follow the prompts in your browser."
@@ -960,7 +988,7 @@ msgstr ""
 "Claude Code установлен. Войдите со своим аккаунтом Claude: откроется "
 "терминал, затем следуйте инструкциям в браузере."
 
-#: usage.js:56
+#: usage.js:179
 msgid ""
 "Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
 "Claude Code."
@@ -968,67 +996,67 @@ msgstr ""
 "Требуется план Pro, Max, Team или Enterprise; бесплатный план не включает "
 "Claude Code."
 
-#: usage.js:62
+#: usage.js:185
 msgid "Sign in"
 msgstr "Войти"
 
-#: usage.js:63
+#: usage.js:186
 msgid "Opens a terminal running “claude auth login”"
 msgstr "Открывает терминал с командой «claude auth login»"
 
-#: usage.js:68
+#: usage.js:191
 msgid "The applet detects it automatically: no need to restart anything."
 msgstr "Апплет обнаружит это автоматически: ничего перезапускать не нужно."
 
-#: usage.js:102
+#: usage.js:225
 msgid "Could not fetch usage"
 msgstr "Не удалось получить данные о расходе"
 
-#: usage.js:106
+#: usage.js:229
 msgid "Showing the last known values."
 msgstr "Показаны последние известные значения."
 
-#: usage.js:111
+#: usage.js:234
 msgid "Loading…"
 msgstr "Загрузка…"
 
-#: usage.js:118
+#: usage.js:241
 #, javascript-format
 msgid "Limit reached: %s"
 msgstr "Лимит исчерпан: %s"
 
-#: usage.js:133
+#: usage.js:256
 msgid "Per-model limits"
 msgstr "Лимиты по моделям"
 
-#: usage.js:139
+#: usage.js:262
 msgid "This week's breakdown"
 msgstr "Разбивка за эту неделю"
 
-#: usage.js:146
+#: usage.js:269
 #, javascript-format
 msgid "%s of the weekly limit"
 msgstr "%s недельного лимита"
 
-#: usage.js:171
+#: usage.js:294
 #, javascript-format
 msgid "Updated %s · every %s min"
 msgstr "Обновлено в %s · каждые %s мин"
 
-#: usage.js:172
+#: usage.js:295
 msgid "white mark = steady pace"
 msgstr "белая метка = равномерный темп"
 
-#: usage.js:201
+#: usage.js:327
 #, javascript-format
 msgid "Resets %s · in %s"
 msgstr "Сброс %s · через %s"
 
-#: usage.js:204
+#: usage.js:330
 msgid "ahead of pace"
 msgstr "быстрее нормы"
 
-#: usage.js:205
+#: usage.js:331
 msgid "on track"
 msgstr "в норме"
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: clinnamon@fran\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:42+0100\n"
+"POT-Creation-Date: 2026-12-27 11:59+0100\n"
 "PO-Revision-Date: 2026-12-27 12:00+0100\n"
 "Last-Translator: Clinnamon author\n"
 "Language-Team: Japanese\n"
@@ -82,11 +82,11 @@ msgstr "読み込み中…"
 msgid "resets in %s"
 msgstr "%s後にリセット"
 
-#: applet.js:520 usage.js:154
+#: applet.js:520 usage.js:277
 msgid "Extra usage"
 msgstr "追加使用量"
 
-#: applet.js:527 usage.js:165
+#: applet.js:527 usage.js:288
 msgid "No usage limits reported for this account."
 msgstr "このアカウントの使用上限は報告されていません。"
 
@@ -292,7 +292,7 @@ msgstr ""
 "別の選択肢も検討し、私の質問やあなたの回答に欠けているかもしれない盲点を指摘"
 "してください。"
 
-#: applet.js:1183 usage.js:48
+#: applet.js:1183 usage.js:171
 msgid "Welcome to Clinnamon"
 msgstr "Clinnamon へようこそ"
 
@@ -938,7 +938,35 @@ msgstr "返信を停止"
 msgid "Send (Enter)"
 msgstr "送信 (Enter)"
 
-#: usage.js:50
+#: usage.js:75
+msgid "Are you going too fast?"
+msgstr "ペースが速すぎませんか？"
+
+#: usage.js:87
+msgid "Time elapsed"
+msgstr "経過時間"
+
+#: usage.js:87
+msgid "Used"
+msgstr "使用量"
+
+#: usage.js:94
+msgid ""
+"If you make Claude work too much, the bar passes the mark: you may be "
+"blocked before the reset."
+msgstr "Claude を働かせすぎると、バーが目印を追い越し、リセット前に使えなくなるおそれがあります。"
+
+#: usage.js:110
+#, javascript-format
+msgid "All is well: at this pace, you will have about %s left at the reset."
+msgstr "順調です。このペースなら、リセット時に約 %s 残ります。"
+
+#: usage.js:111
+#, javascript-format
+msgid "Too fast: at this pace, you will be blocked in about %s."
+msgstr "速すぎます。このペースでは、約 %s で使えなくなります。"
+
+#: usage.js:173
 msgid ""
 "This applet shows how much of your Claude plan you have used, and lets you "
 "chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
@@ -948,7 +976,7 @@ msgstr ""
 "を提供します。Claude Code のサインインを利用するため、先に Claude Code をイン"
 "ストールする必要があります。"
 
-#: usage.js:51
+#: usage.js:174
 msgid ""
 "Claude Code is installed. Sign in with your Claude account: a terminal "
 "opens, then follow the prompts in your browser."
@@ -956,7 +984,7 @@ msgstr ""
 "Claude Code はインストール済みです。Claude アカウントでサインインしてくださ"
 "い。端末が開いたら、ブラウザーの指示に従ってください。"
 
-#: usage.js:56
+#: usage.js:179
 msgid ""
 "Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
 "Claude Code."
@@ -964,67 +992,67 @@ msgstr ""
 "Pro、Max、Team、Enterprise のいずれかのプランが必要です。無料プランに Claude "
 "Code は含まれません。"
 
-#: usage.js:62
+#: usage.js:185
 msgid "Sign in"
 msgstr "サインイン"
 
-#: usage.js:63
+#: usage.js:186
 msgid "Opens a terminal running “claude auth login”"
 msgstr "端末を開いて「claude auth login」を実行します"
 
-#: usage.js:68
+#: usage.js:191
 msgid "The applet detects it automatically: no need to restart anything."
 msgstr "アプレットが自動的に検出します。再起動は不要です。"
 
-#: usage.js:102
+#: usage.js:225
 msgid "Could not fetch usage"
 msgstr "使用量を取得できませんでした"
 
-#: usage.js:106
+#: usage.js:229
 msgid "Showing the last known values."
 msgstr "最後に取得した値を表示しています。"
 
-#: usage.js:111
+#: usage.js:234
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: usage.js:118
+#: usage.js:241
 #, javascript-format
 msgid "Limit reached: %s"
 msgstr "上限に達しました: %s"
 
-#: usage.js:133
+#: usage.js:256
 msgid "Per-model limits"
 msgstr "モデルごとの上限"
 
-#: usage.js:139
+#: usage.js:262
 msgid "This week's breakdown"
 msgstr "今週の内訳"
 
-#: usage.js:146
+#: usage.js:269
 #, javascript-format
 msgid "%s of the weekly limit"
 msgstr "週間上限の %s"
 
-#: usage.js:171
+#: usage.js:294
 #, javascript-format
 msgid "Updated %s · every %s min"
 msgstr "%s 更新 · %s 分ごと"
 
-#: usage.js:172
+#: usage.js:295
 msgid "white mark = steady pace"
 msgstr "白い印 = 均等なペース"
 
-#: usage.js:201
+#: usage.js:327
 #, javascript-format
 msgid "Resets %s · in %s"
 msgstr "%s にリセット · 残り %s"
 
-#: usage.js:204
+#: usage.js:330
 msgid "ahead of pace"
 msgstr "ペース超過"
 
-#: usage.js:205
+#: usage.js:331
 msgid "on track"
 msgstr "ペース内"
 
