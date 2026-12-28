@@ -12,7 +12,7 @@ Une applet pour le bureau Cinnamon (Linux Mint), en treize langues. Elle utilise
 
 *Projet indépendant, sans lien avec Anthropic ni approbation de sa part. « Claude » et « Claude Code » sont des marques d'Anthropic.*
 
-![Clinnamon ouverte sur ses deux onglets : Usage, avec les limites de session et de semaine, et Chat, avec une réponse à propos d'un script](screenshot.fr.png?v=1.9.1-graphite)
+![Clinnamon ouverte sur ses deux onglets : Usage, avec les limites de session et de semaine, et Chat, avec une réponse à propos d'un script](screenshot.fr.png?v=1.10.0)
 
 **Trois fonctions dont vous ne voudrez plus vous passer :**
 
@@ -26,18 +26,18 @@ Le panneau, lui, affiche deux anneaux et deux pourcentages : votre session de 5 
 
 Vous lancez une tâche dans un terminal, vous passez à autre chose, et vous découvrez dix minutes plus tard que Claude attendait un « oui » depuis la deuxième minute. C'est fini : **le panneau change de couleur**.
 
-![L'applet dans le panneau : au repos, bleue quand Claude travaille, orange et clignotante quand il attend une réponse, verte quand il a fini, rouge quand une réponse a échoué](screenshot-activity.fr.gif?v=1.9.1-graphite)
+![L'applet dans le panneau : au repos, bleue quand Claude travaille, orange et clignotante quand il attend une réponse, verte quand il a fini, rouge quand une réponse a échoué](screenshot-activity.fr.gif?v=1.10.0)
 
 - **Toutes les sessions Claude Code de l'ordinateur** sont suivies, dans les terminaux et les éditeurs, ainsi que les chats de l'applet.
 - **Rien à configurer** : aucun *hook*, aucun changement dans vos réglages Claude Code, et rien n'est décompté de votre forfait.
 
 **Laquelle attend ?** Ouvrez la fenêtre : chaque session de terminal a sa ligne, avec son nom et son état. **Un clic met son terminal au premier plan.**
 
-![Trois sessions Claude Code en haut de la fenêtre : l'une attend une réponse, une autre a fini, la dernière travaille](screenshot-sessions.fr.png?v=1.9.1-graphite)
+![Trois sessions Claude Code en haut de la fenêtre : l'une attend une réponse, une autre a fini, la dernière travaille](screenshot-sessions.fr.png?v=1.10.0)
 
 **Simple coup d'œil ?** Passez la souris sur l'applet : vos limites, le temps avant leur réinitialisation, et ce que fait chaque session.
 
-![L'infobulle au-dessus du panneau : limites de session, de semaine et de Fable avec leur réinitialisation, puis trois sessions avec leur état](screenshot-tooltip.fr.png?v=1.9.1-graphite)
+![L'infobulle au-dessus du panneau : limites de session, de semaine et de Fable avec leur réinitialisation, puis trois sessions avec leur état](screenshot-tooltip.fr.png?v=1.10.0)
 
 **Vous préférez les notifications ?** Celles du système ont un bouton *Y aller* qui mène à la bonne fenêtre. Choisissez les couleurs, les notifications, les deux ou rien, et votre couleur pour chaque état, dans *Réglages → Activité*.
 
@@ -45,7 +45,7 @@ Vous lancez une tâche dans un terminal, vous passez à autre chose, et vous dé
 
 Ne tapez plus sans cesse les mêmes consignes. Écrivez-les une fois, donnez-leur un nom, et appliquez-les à n'importe quelle conversation.
 
-![À gauche, la liste des prompts système. À droite, l'éditeur de prompt](screenshot-prompts.fr.png?v=1.9.1-graphite)
+![À gauche, la liste des prompts système. À droite, l'éditeur de prompt](screenshot-prompts.fr.png?v=1.10.0)
 
 **Trois prompts sont fournis par défaut. Ce n'est qu'un début : modifiez-les, supprimez-les, et ajoutez autant des vôtres que vous voulez.**
 
@@ -65,7 +65,7 @@ Créez ensuite les vôtres : un relecteur, un réviseur de code, un professeur p
 
 Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le bureau. Ouvrez autant de fenêtres que vous voulez.
 
-![Trois fenêtres détachées : l'utilisation en bleu, un chat traducteur en gris, un chat de programmation en violet](screenshot-windows.fr.png?v=1.9.1-graphite)
+![Trois fenêtres détachées : l'utilisation en bleu, un chat traducteur en gris, un chat de programmation en violet](screenshot-windows.fr.png?v=1.10.0)
 
 - **Chaque fenêtre est indépendante** : sa conversation, son modèle, son prompt système, son dossier de travail et son thème.
 - **Toujours sous la main** : elles restent au-dessus des autres fenêtres, se déplacent et se redimensionnent.
@@ -83,18 +83,31 @@ Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le b
 
 ### Discuter avec Claude Code
 
-![À gauche, l'historique des conversations d'un dossier. À droite, le choix du modèle, avec les versions d'Opus](screenshot-chat.fr.png?v=1.9.1-graphite)
+![À gauche, l'historique des conversations d'un dossier. À droite, le choix du modèle, avec les versions d'Opus](screenshot-chat.fr.png?v=1.10.0)
 
 - **Réponses affichées au fil de l'écriture**, avec tableaux, blocs de code et bouton Copier.
 - **Historique des conversations**, dossier par dossier, y compris celles commencées dans un terminal.
 - **Choix du modèle** pour chaque conversation, à tout moment.
 - **Images et fichiers** : collez une image, joignez des fichiers, ou déposez-les sur une fenêtre détachée.
 - **Sélection du texte à la souris**, collé d'un clic du milieu comme partout sous Linux.
-- **Droits toujours visibles** : jaune en lecture seule (par défaut), orange si Claude peut modifier des fichiers, rouge pour l'accès complet. Un clic les change pour la conversation en cours ; les réglages donnent le choix par défaut.
+
+**Vous décidez de ce que Claude peut faire, conversation par conversation.** Le bouton coloré au-dessus du chat l'indique d'un coup d'œil ; cliquez dessus pour le changer.
+
+![À gauche, les quatre niveaux de droits. À droite, la fiche d'un modèle, avec sa capacité, sa vitesse et sa consommation du forfait](screenshot-access.fr.png?v=1.10.0)
+
+| Droits | Claude peut |
+|---|---|
+| ⚪ **Sans outils** | seulement répondre à partir de la conversation |
+| 🟡 **Lecture seule** (par défaut) | lire des fichiers et chercher sur le web |
+| 🟠 **Modifie les fichiers** | aussi créer et modifier des fichiers, sans demander avant |
+| 🔴 **Accès complet** | tout faire, y compris lancer des commandes, sans demander avant |
+
+- **Pour cette conversation seulement** : chaque conversation nouvelle ou rouverte repart du choix par défaut, à définir dans les réglages.
+- **Une fiche vous en dit plus** : passez la souris sur les droits, le modèle ou le prompt système. Pour un modèle, trois jauges comparent sa capacité, sa vitesse et sa consommation du forfait.
 
 ### Douze thèmes
 
-![Le chat dans les douze thèmes de couleur](screenshot-themes.png?v=1.9.1-graphite)
+![Le chat dans les douze thèmes de couleur](screenshot-themes.png?v=1.10.0)
 
 Minuit, Océan, Forêt, Violet, Rose, Braise, Couchant, Nord, Graphite, Contraste élevé, Clair et Papier.
 
@@ -129,7 +142,7 @@ Tout se trouve dans *clic droit → Configurer* :
 |---|---|
 | **Général** | langue, pourcentages et anneau dans le panneau, thème, seuils d'alerte, fréquence d'actualisation |
 | **Activité** | couleurs, notifications, les deux ou rien ; la couleur de chaque état ; l'animation |
-| **Chat** | ce que Claude peut faire, modèle par défaut, dossier de travail |
+| **Chat** | ce que Claude peut faire par défaut, modèle par défaut, dossier de travail |
 | **À propos** | version, auteur, licence, code source, signalement d'un problème |
 
 ⚠️ **L'accès complet** permet à Claude de lancer des commandes sur votre ordinateur sans demander. Le chat n'a pas de fenêtre de confirmation : restez en lecture seule si vous n'avez pas besoin de plus.

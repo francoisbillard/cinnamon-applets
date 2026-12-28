@@ -12,7 +12,7 @@ An applet for the Cinnamon desktop (Linux Mint), in thirteen languages. It uses 
 
 *An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks.*
 
-![Clinnamon open on its two tabs: Usage, with the session and weekly limits, and Chat, with a reply about a script](screenshot.png?v=1.9.1-graphite)
+![Clinnamon open on its two tabs: Usage, with the session and weekly limits, and Chat, with a reply about a script](screenshot.png?v=1.10.0)
 
 **Three things you will not want to give up:**
 
@@ -26,18 +26,18 @@ The panel itself shows two rings and two percentages: your 5-hour session (outer
 
 You start a task in a terminal, switch to something else, and find out ten minutes later that Claude had been waiting for a “yes” since minute two. Not any more: **the panel changes colour**.
 
-![The applet in the panel: at rest, blue while Claude works, pulsing orange when it waits for an answer, green when it has finished, red when a reply failed](screenshot-activity.gif?v=1.9.1-graphite)
+![The applet in the panel: at rest, blue while Claude works, pulsing orange when it waits for an answer, green when it has finished, red when a reply failed](screenshot-activity.gif?v=1.10.0)
 
 - **Every Claude Code session on the computer** is covered, in terminals and editors, as well as the applet's own chats.
 - **Nothing to set up**: no hook, no change to your Claude Code settings, and none of your plan is used.
 
 **Which one is waiting?** Open the window: each terminal session has its own line, with its name and state. **One click brings its terminal to the front.**
 
-![Three Claude Code sessions listed at the top of the window: one waits for an answer, one has finished, one is working](screenshot-sessions.png?v=1.9.1-graphite)
+![Three Claude Code sessions listed at the top of the window: one waits for an answer, one has finished, one is working](screenshot-sessions.png?v=1.10.0)
 
 **Just curious?** Hover over the applet: your limits, the time left before they reset, and what each session is doing.
 
-![The tooltip above the panel: session, weekly and Fable limits with their reset times, then three sessions with their state](screenshot-tooltip.png?v=1.9.1-graphite)
+![The tooltip above the panel: session, weekly and Fable limits with their reset times, then three sessions with their state](screenshot-tooltip.png?v=1.10.0)
 
 **Rather have notifications?** System notifications have a *Go there* button that leads to the right window. Choose colours, notifications, both or nothing, and your own colour for each state, in *Settings → Activity*.
 
@@ -45,7 +45,7 @@ You start a task in a terminal, switch to something else, and find out ten minut
 
 Stop typing the same instructions again and again. Write them once, give them a name, and apply them to any conversation.
 
-![Left: the list of system prompts. Right: the prompt editor](screenshot-prompts.png?v=1.9.1-graphite)
+![Left: the list of system prompts. Right: the prompt editor](screenshot-prompts.png?v=1.10.0)
 
 **Three prompts are provided to start with. They are only a beginning: edit them, delete them, and add as many of your own as you like.**
 
@@ -65,7 +65,7 @@ Then make your own: a proofreader, a code reviewer, a tutor for your children, t
 
 Take a conversation, or your usage, out of the panel and leave it on the desktop. Open as many windows as you like.
 
-![Three detached windows: the usage in blue, a translator chat in grey, a coding chat in purple](screenshot-windows.png?v=1.9.1-graphite)
+![Three detached windows: the usage in blue, a translator chat in grey, a coding chat in purple](screenshot-windows.png?v=1.10.0)
 
 - **Each window is independent**: its own conversation, model, system prompt, working folder and colour theme.
 - **Always at hand**: they stay above your other windows, and can be moved and resized.
@@ -83,18 +83,31 @@ Take a conversation, or your usage, out of the panel and leave it on the desktop
 
 ### Chat with Claude Code
 
-![Left: the conversation history of a folder. Right: the model selector, with the versions of Opus](screenshot-chat.png?v=1.9.1-graphite)
+![Left: the conversation history of a folder. Right: the model selector, with the versions of Opus](screenshot-chat.png?v=1.10.0)
 
 - **Replies as they are written**, with tables, code blocks and a Copy button.
 - **Conversation history**, folder by folder, including the conversations started in a terminal.
 - **Choice of model** for each conversation, at any time.
 - **Images and files**: paste a picture, attach files, or drop them on a detached window.
 - **Text selection with the mouse**, pasted with a middle click as anywhere else on Linux.
-- **Permissions always in sight**: yellow for read-only (the default), orange when Claude may edit files, red for full access. One click changes them for the current conversation; the settings hold the default.
+
+**You decide what Claude may do, conversation by conversation.** The coloured button above the chat tells at a glance; click it to change.
+
+![Left: the four levels of permission. Right: the card of a model, with its capability, speed and plan usage](screenshot-access.png?v=1.10.0)
+
+| Permissions | Claude can |
+|---|---|
+| ⚪ **No tools** | only answer from the conversation |
+| 🟡 **Read-only** (the default) | read files and search the web |
+| 🟠 **Can edit files** | also create and modify files, without asking first |
+| 🔴 **Full access** | do everything, including running commands, without asking first |
+
+- **For this conversation only**: every new or reopened one starts from the default, which you choose in the settings.
+- **A card tells you more**: point at the permissions, the model or the system prompt. For a model, three gauges compare its capability, its speed and how much of your plan it uses.
 
 ### Twelve themes
 
-![The chat in the twelve colour themes](screenshot-themes.png?v=1.9.1-graphite)
+![The chat in the twelve colour themes](screenshot-themes.png?v=1.10.0)
 
 Midnight, Ocean, Forest, Violet, Rose, Ember, Sunset, Nord, Graphite, High contrast, Light and Paper.
 
@@ -133,7 +146,7 @@ Everything is in *right-click → Configure*:
 |---|---|
 | **General** | language, percentages and ring in the panel, theme, alert thresholds, refresh interval |
 | **Activity** | colours, notifications, both or nothing; the colour of each state; animation |
-| **Chat** | what Claude may do, default model, working folder |
+| **Chat** | what Claude may do by default, default model, working folder |
 | **About** | version, author, licence, source code, reporting a problem |
 
 ⚠️ **Full access** lets Claude run commands on your computer without asking. The chat has no confirmation dialog: keep read-only unless you need more.
