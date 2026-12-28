@@ -252,14 +252,14 @@
     "chat-tools": {
         "type": "combobox",
         "default": "read",
-        "description": "What Claude Code may do",
+        "description": "What Claude Code may do by default",
         "options": {
             "Nothing (conversation only)": "none",
             "Read files and search the web (recommended)": "read",
             "Also edit and create files": "edit",
             "Everything, including running commands (at your own risk)": "all"
         },
-        "tooltip": "There is no confirmation dialog in the panel: the chosen permissions apply without asking."
+        "tooltip": "There is no confirmation dialog in the panel: the chosen permissions apply without asking. Each conversation can use others: click the coloured button above it."
     },
     "chat-model": {
         "type": "entry",

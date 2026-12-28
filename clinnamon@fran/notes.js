@@ -5,6 +5,15 @@
 
 const NOTES = [
     {
+        "version": "1.10.0", "date": "2026-12-28", "title": "Permissions at hand",
+        "changes": [
+            ["New", "Click the permissions button above a conversation to change what Claude may do there, without opening the settings."],
+            ["Changed", "The permissions of the settings are now the default: every new or reopened conversation starts with them."],
+            ["Improved", "The message that opens a conversation says what the buttons above it are for."],
+            ["Improved", "Point at the model, the permissions or the system prompt: a card tells what the choice means, and compares the models."]
+        ]
+    },
+    {
         "version": "1.9.4", "date": "2026-12-27", "title": "A window that keeps its size",
         "changes": [
             ["Fixed", "Opening About or the release notes no longer resizes the window: long texts scroll."],

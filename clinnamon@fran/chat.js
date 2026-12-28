@@ -25,6 +25,7 @@ const U = local("util");
 const History = local("history");
 const Files = local("files");
 const Activity = local("activity");
+const Cards = local("cards");
 const { _, fmt, UUID } = U;
 
 /* Model choices offered by the selector. "" = the default from the settings
@@ -45,7 +46,8 @@ const MODEL_TIPS = {
     "haiku": () => _("Haiku: the fastest, uses the least of your limits"),
 };
 
-/* Tool sets per permission level (see the "chat-tools" setting). */
+/* Tool sets per permission level. The "chat-tools" setting is the default one; each
+   conversation can use another (see toggleAccess). */
 const TOOL_MODES = {
     none: ["--tools", ""],
     read: ["--tools", "Read,Glob,Grep,WebSearch,WebFetch",
@@ -53,6 +55,27 @@ const TOOL_MODES = {
     edit: ["--tools", "default", "--permission-mode", "acceptEdits",
            "--allowedTools", "Read,Glob,Grep,WebSearch,WebFetch,Edit,Write"],
     all: ["--tools", "default", "--dangerously-skip-permissions"],
+};
+
+/* Capability, speed and plan usage, from 1 to 4, each model compared with the others.
+   After the comparison table of platform.claude.com/docs/en/models/overview: its order,
+   its "comparative latency" (moderate, moderate, fast, fastest) and its prices. */
+const MODEL_LEVELS = { fable: [4, 2, 4], opus: [3, 2, 3], sonnet: [2, 3, 2], haiku: [1, 4, 1] };
+
+/* "Opus: very capable" -> "Very capable", for a text shown under that name */
+const afterName = text => U.capitalize(text.replace(/^[^:：]*[:：]\s*/, ""));
+
+const ACCESS_NAMES = {
+    none: () => _("no tools"),
+    read: () => _("read-only"),
+    edit: () => _("can edit files"),
+    all: () => _("full access"),
+};
+const ACCESS_TIPS = {
+    none: () => _("No tools: Claude only answers from the conversation. It cannot read your files or search the web."),
+    read: () => _("Read-only: Claude can read files and search the web, but cannot modify anything or run commands."),
+    edit: () => _("Can edit files: Claude can read, create and modify files, and search the web, without asking you first. It cannot run commands."),
+    all: () => _("Full access: Claude can do everything, including running commands, without asking you first. Use with care."),
 };
 
 const findClaude = U.findClaude;
@@ -202,13 +225,14 @@ function wordAt(text, pos) {
 }
 
 class ChatView {
-    /* opts: { model, prompt, isVisible(): bool, onEntryPress(entry), onModelChanged(model), onPromptChanged() } */
+    /* opts: { model, prompt, themeKey(), isVisible(): bool, onEntryPress(entry), onModelChanged(model), onPromptChanged() } */
     constructor(applet, opts) {
         this._applet = applet;      // gives access to settings
         this._opts = opts || {};
         this._model = this._opts.model || "";
         // system prompt: null = the default one, "" = none, otherwise an id
         this._promptId = typeof this._opts.prompt === "string" ? this._opts.prompt : null;
+        this._access = null;        // what Claude may do here: null = the default of the settings
         this._editEntries = [];     // text fields of the prompt editor, while open
         this._cwdOverride = this._opts.cwd || null;   // this conversation's own working folder
         this._proc = null;
@@ -249,13 +273,11 @@ class ChatView {
         modeRow.add_child(this._modeDot);
         modeRow.add_child(this._ctxMode);
         this._modeBtn.set_child(modeRow);
-        this._modeBtn.connect("clicked", () => {
-            if (applet.menu.isOpen) applet.menu.close();
-            applet.configureApplet(SETTINGS_CHAT_PAGE);
-        });
+        new Cards.InfoCard(this._modeBtn, () => this._accessCard());
+        this._modeBtn.connect("clicked", () => this.toggleAccess());
         chips.add_child(this._modeBtn);
         this._modelBtn = new St.Button({ style_class: "cu-model-chip", can_focus: true, reactive: true });
-        U.tip(this._modelBtn, _("Choose the model for the next messages"));
+        new Cards.InfoCard(this._modelBtn, () => this._modelCard(this._model));
         this._modelBtn.connect("clicked", () => {
             this.updateContext();   // the default may have changed in Claude Code meanwhile
             this._modelRow.visible = !this._modelRow.visible;
@@ -263,6 +285,7 @@ class ChatView {
         });
         chips.add_child(this._modelBtn);
         this._promptBtn = new St.Button({ style_class: "cu-model-chip cu-prompt-chip", can_focus: true, reactive: true });
+        new Cards.InfoCard(this._promptBtn, () => this._promptCard());
         this._promptBtn.connect("clicked", () => this.togglePrompts());
         chips.add_child(this._promptBtn);
         this.actor.add_child(chips);
@@ -405,10 +428,35 @@ class ChatView {
     _defaultModel() {
         let id = this._applet.chat_model || History.configuredModel(this._cwd());
         let seen = (this._applet.seen_models || {})[id];
-        if (seen) return { id, name: this._modelName(seen) };
+        if (seen) return { id, name: this._modelName(seen), real: seen };
         let plain = id.replace(/\[.*\]$/, "");   // "opus[1m]"
         let latest = (this._families()[plain.toLowerCase()] || [])[0];
-        return { id, name: this._modelName(latest ? latest.id : plain) };
+        return { id, name: this._modelName(latest ? latest.id : plain), real: plain };
+    }
+
+    _themeKey() { return this._opts.themeKey ? this._opts.themeKey() : this._applet.theme; }
+
+    /* What the card of a model says (see Cards.InfoCard); "" is the default one. */
+    _modelCard(id, notes) {
+        notes = notes || [];
+        let real = id;
+        if (!id) {
+            let def = this._defaultModel();
+            real = def.real || "";
+            notes = [def.name && this._applet.chat_model ? _("Chosen in the applet settings, Chat page.")
+                : def.name && def.id ? _("Chosen in Claude Code's settings (the /model command).") : _("Claude Code's default model for your plan"),
+                ...(def.name ? [] : [_("Its name appears here after the first reply.")]), ...notes];
+        }
+        let fam = (/^(?:claude-)?([a-z]+)/.exec(real.toLowerCase()) || [])[1];
+        let latest = (this._families()[real.toLowerCase()] || [])[0];
+        let name = this._modelName(latest ? latest.id : real);
+        return {
+            themeKey: this._themeKey(),
+            title: id ? name : name ? fmt(_("Default: %s"), name) : _("Default model"),
+            text: MODEL_LEVELS[fam] ? afterName(MODEL_TIPS[fam]()) : "",
+            levels: MODEL_LEVELS[fam] || null,
+            notes,
+        };
     }
 
     /* Claude Code says which model answers: remember what the name asked for gives. */
@@ -425,7 +473,7 @@ class ChatView {
         let fams = this._families();
         for (let [id, name] of MODELS) {
             let c = new St.Button({ label: id ? name : _("Default"), style_class: "cu-model-opt", can_focus: true, reactive: true });
-            U.tip(c, MODEL_TIPS[id]());
+            new Cards.InfoCard(c, () => this._modelCard(id));
             c.connect("clicked", () => this.setModel(id));
             this._modelChips[id] = c;
             let versions = id ? fams[id] || [] : [];
@@ -457,13 +505,13 @@ class ChatView {
         if (!versions.length) { this._versionRow.visible = false; return; }
         this._versionRow.add_child(new St.Label({ text: name, style_class: "cu-version-family", y_align: Clutter.ActorAlign.CENTER }));
         let latest = new St.Button({ label: _("latest"), style_class: "cu-model-opt cu-version-opt", can_focus: true, reactive: true });
-        U.tip(latest, fmt(_("Always the newest %s (now %s)"), name, versions[0].short));
+        new Cards.InfoCard(latest, () => this._modelCard(fam, [fmt(_("Always the newest %s (now %s)"), name, versions[0].short)]));
         latest.connect("clicked", () => this.setModel(fam));
         latest._model = fam;
         this._versionRow.add_child(latest);
         for (let v of versions) {
             let b = new St.Button({ label: v.short, style_class: "cu-model-opt cu-version-opt", can_focus: true, reactive: true });
-            U.tip(b, v.name + "\n" + v.id);
+            new Cards.InfoCard(b, () => this._modelCard(v.id, [v.id]));
             b.connect("clicked", () => this.setModel(v.id));
             b._model = v.id;
             this._versionRow.add_child(b);
@@ -482,29 +530,17 @@ class ChatView {
         let s = this._applet;
         // Claude Code's own settings may have changed: shown as soon as they are read
         History.loadConfiguredModel(this._cwd()).then(changed => { if (changed && !this._destroyed) this.updateContext(); });
-        let mode = { none: _("no tools"), read: _("read-only"), edit: _("can edit files"), all: _("full access") }[s.chat_tools] || s.chat_tools;
+        let access = this._accessMode();
         let cwd = this._cwd().replace(GLib.get_home_dir(), "~");
         this._ctxPath.text = cwd === "~" ? _("Home folder") : cwd;
-        this._ctxMode.text = mode;
-        this._modeDot.style_class = "cu-mode-dot cu-mode-" + (s.chat_tools || "read");
-        this._modeBtn.style_class = "cu-model-chip cu-chip-" + (s.chat_tools || "read");
-        let what = {
-            none: _("No tools: Claude only answers from the conversation. It cannot read your files or search the web."),
-            read: _("Read-only: Claude can read files and search the web, but cannot modify anything or run commands."),
-            edit: _("Can edit files: Claude can read, create and modify files, and search the web, without asking you first. It cannot run commands."),
-            all: _("Full access: Claude can do everything, including running commands, without asking you first. Use with care."),
-        }[s.chat_tools] || mode;
+        this._ctxMode.text = ACCESS_NAMES[access]() + " ▾";
+        this._modeDot.style_class = "cu-mode-dot cu-mode-" + access;
+        this._modeBtn.style_class = "cu-model-chip cu-chip-" + access;
         U.tip(this._folderBtn, fmt(_("Working folder: %s (Claude Code works and looks for files there)."), cwd) + "\n" +
                                _("Change the working folder (to resume its conversations)"));
-        U.tip(this._modeBtn, what + "\n" + _("Click to change it in the settings (it applies to all chats)."));
         let def = this._defaultModel();
         this._modelBtn.label = (this._model ? this._modelName(this._model)
             : def.name ? fmt(_("Default: %s"), def.name) : _("Default model")) + " ▾";
-        if (this._modelChips[""])
-            U.tip(this._modelChips[""], def.name ? fmt(_("Default model: %s"), def.name) + "\n" +
-                (s.chat_model ? _("Chosen in the applet settings, Chat page.")
-                    : def.id ? _("Chosen in Claude Code's settings (the /model command).") : _("Claude Code's default model for your plan"))
-                : _("Claude Code's default model for your plan") + "\n" + _("Its name appears here after the first reply."));
         let cur = this._model || "";
         for (let id in this._modelChips) {
             let c = this._modelChips[id];
@@ -529,6 +565,73 @@ class ChatView {
         this._versionRow.visible = false;
         this.updateContext();
         if (this._opts.onModelChanged) this._opts.onModelChanged(this._model);
+    }
+
+    /* ------------------------------------------------------------ permissions
+       The settings give the default. Another choice holds for this conversation only: a
+       new or reopened one starts from the default again, so that wider permissions never
+       carry over unnoticed. */
+
+    _accessMode() {
+        let id = this._access || this._applet.chat_tools;
+        return TOOL_MODES[id] ? id : "read";
+    }
+
+    _setAccess(id) {
+        this._access = id === this._applet.chat_tools ? null : id;
+        this.updateContext();
+    }
+
+    _accessCard() {
+        let id = this._accessMode(), rank = Object.keys(TOOL_MODES).indexOf(id);   // none, read, edit, all
+        return {
+            themeKey: this._themeKey(),
+            dot: "cu-mode-dot cu-mode-" + id,
+            title: U.capitalize(ACCESS_NAMES[id]()),
+            checks: [[_("Read files"), rank >= 1], [_("Search the web"), rank >= 1],
+                     [_("Edit and create files"), rank >= 2], [_("Run commands"), rank >= 3]],
+            notes: rank >= 2 ? [_("Without asking you first.")] : [],
+        };
+    }
+
+    toggleAccess() {
+        if (this._histScroll.visible && this._panel === "access") { this._closeHistory(); return; }
+        if (this._histScroll.visible) this._closeHistory();
+        this._panel = "access";
+        this._fillAccess();
+        this._openPanel();
+    }
+
+    _fillAccess() {
+        this._clearPanel();
+        this._panelHead(_("What Claude Code may do"), _("For this conversation, from the next message on. New conversations start with the default of the settings."), _("Back to the chat"), _("Close the list and return to the conversation"), () => this._closeHistory());
+        for (let id in TOOL_MODES) {
+            let b = new St.Button({ style_class: "cu-hist-item", x_expand: true, x_fill: true, can_focus: true });
+            let box = new St.BoxLayout({ vertical: true, x_expand: true });
+            let head = new St.BoxLayout({ style_class: "cu-mode-row" });
+            head.add_child(new St.Label({ text: "●", style_class: "cu-mode-dot cu-mode-" + id, y_align: Clutter.ActorAlign.CENTER }));
+            head.add_child(new St.Label({ text: U.capitalize(ACCESS_NAMES[id]()), style_class: "cu-hist-title" }));
+            if (id === this._applet.chat_tools)
+                head.add_child(new St.Label({ text: "· " + _("default"), style_class: "cu-hist-when", y_align: Clutter.ActorAlign.CENTER }));
+            box.add_child(head);
+            // the name is already above: only what follows it
+            let l = new St.Label({ text: afterName(ACCESS_TIPS[id]()), style_class: "cu-hist-when" });
+            l.clutter_text.line_wrap = true;
+            l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+            box.add_child(l);
+            b.set_child(box);
+            if (id === this._accessMode()) b.add_style_pseudo_class("checked");
+            b.connect("clicked", () => { this._setAccess(id); this._closeHistory(); });
+            this._histList.add_child(b);
+        }
+        let more = new St.Button({ style_class: "cu-copy", label: _("Change the default…") });
+        Clutter.Actor.prototype.set_x_align.call(more, Clutter.ActorAlign.START);
+        more.connect("clicked", () => {
+            this._closeHistory();
+            if (this._applet.menu.isOpen) this._applet.menu.close();
+            this._applet.configureApplet(SETTINGS_CHAT_PAGE);
+        });
+        this._histList.add_child(more);
     }
 
     /* ------------------------------------------------------------ system prompts
@@ -556,9 +659,14 @@ class ChatView {
         let name = p ? p.name : _("None");
         this._promptBtn.label = fmt(_("Prompt: %s"), name) + " ▾";
         if (p) this._promptBtn.add_style_pseudo_class("checked"); else this._promptBtn.remove_style_pseudo_class("checked");
-        U.tip(this._promptBtn, p
-            ? p.name + "\n" + (p.text.length > 300 ? p.text.slice(0, 300) + "…" : p.text)
-            : _("System prompt: instructions Claude follows for the whole conversation"));
+    }
+
+    _promptCard() {
+        let p = this._activePrompt();
+        if (!p) return { themeKey: this._themeKey(), title: fmt(_("Prompt: %s"), _("None")),
+                         text: afterName(_("System prompt: instructions Claude follows for the whole conversation")) };
+        let text = p.text.trim();
+        return { themeKey: this._themeKey(), title: p.name, text: text.length > 300 ? text.slice(0, 300) + "…" : text };
     }
 
     /* the list or the default changed, maybe from another chat */
@@ -607,18 +715,23 @@ class ChatView {
     /* Title of a list, what it is for, and the button that leaves it. */
     _panelHead(title, sub, backLabel, backTip, onBack) {
         let head = new St.BoxLayout({ style_class: "cu-hist-head" });
-        let col = new St.BoxLayout({ vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER });
-        col.add_child(U.label(title, "cu-panel-title"));
-        let l = U.label(sub, "cu-hist-when");
-        l.clutter_text.line_wrap = true;
-        col.add_child(l);
-        head.add_child(col);
+        let wrap = (text, cls) => {
+            let l = U.label(text, cls);
+            l.clutter_text.line_wrap = true;
+            l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+            return l;
+        };
+        let name = wrap(title, "cu-panel-title");
+        name.x_expand = true;
+        head.add_child(name);
         let back = new St.Button({ style_class: "cu-copy", label: backLabel });
         Clutter.Actor.prototype.set_y_align.call(back, Clutter.ActorAlign.START);
         U.tip(back, backTip);
         back.connect("clicked", onBack);
         head.add_child(back);
         this._histList.add_child(head);
+        // on its own line: it gets the whole width, and the height its text needs
+        this._histList.add_child(wrap(sub, "cu-hist-when cu-hist-sub"));
     }
 
     _fillPrompts() {
@@ -770,6 +883,8 @@ class ChatView {
         if (this._histScroll.visible) this._closeHistory();
         this._sessionId = null;
         this._setPrompt(null);
+        this._access = null;
+        this.updateContext();
         this._older = null;
         this._olderEnd = 0;
         this._clearAttachments(true);
@@ -909,7 +1024,7 @@ class ChatView {
             if (prompt) content.push({ type: "text", text: prompt });
             input = JSON.stringify({ type: "user", message: { role: "user", content } }) + "\n";
         }
-        argv.push(...(TOOL_MODES[s.chat_tools] || TOOL_MODES.read));
+        argv.push(...TOOL_MODES[this._accessMode()]);
         let model = this._model || s.chat_model;
         if (model) argv.push("--model", model);
         if (this._sessionId) argv.push("--resume", this._sessionId);
@@ -1117,7 +1232,7 @@ class ChatView {
 
     /* What it takes to show the same conversation in a new view (see restore). */
     snapshot() {
-        return { id: this._sessionId, cwd: this._cwd(), override: this._cwdOverride, model: this._model,
+        return { id: this._sessionId, cwd: this._cwd(), override: this._cwdOverride, model: this._model, access: this._access,
                  prompt: this._promptId, draft: this._entry.get_text() };
     }
 
@@ -1125,18 +1240,22 @@ class ChatView {
         this._cwdOverride = s.override;
         this._model = s.model;
         this._promptId = s.prompt;
+        let access = s.access || null;
+        this._access = access;
         this.refreshModels();
         this.refreshPrompts();
         this.updateContext();
         this._entry.set_text(s.draft);
         if (!s.id) return;
         let path = GLib.build_filenamev([History.projectDir(s.cwd), s.id + ".jsonl"]);
-        Files.exists(path).then(there => { if (there && !this._destroyed) this._openSession({ id: s.id, path }); });
+        Files.exists(path).then(there => { if (there && !this._destroyed) { this._openSession({ id: s.id, path }); this._access = access; this.updateContext(); } });
     }
 
     _openSession(s) {
         this._closeHistory();
         if (s.id === this._sessionId) return;
+        this._access = null;
+        this.updateContext();
         this.stop();
         this.acknowledge();
         this._clearAttachments(true);
@@ -1902,11 +2021,14 @@ class ChatView {
 
     _showWelcome() {
         this._welcome = new St.BoxLayout({ vertical: true, style_class: "cu-chat-welcome" });
-        this._welcome.add_child(new St.Label({ text: _("Chat with Claude Code"), style_class: "cu-limit-title" }));
-        let t = new St.Label({ style_class: "cu-muted",
-            text: _("Replies use your Claude plan, like Claude Code in a terminal. Tools, model and working folder can be changed in the settings.") });
-        t.clutter_text.line_wrap = true;
-        this._welcome.add_child(t);
+        this._welcome.add_child(new St.Label({ text: _("What can I help you with?"), style_class: "cu-limit-title" }));
+        for (let text of [_("The buttons above choose the folder, permissions, model and system prompt of this conversation. You can also drop files here or paste an image."),
+                          _("Replies count against your Claude plan.")]) {
+            let t = new St.Label({ style_class: "cu-muted", text });
+            t.clutter_text.line_wrap = true;
+            t.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+            this._welcome.add_child(t);
+        }
         this._list.add_child(this._welcome);
     }
 

@@ -90,7 +90,7 @@ Sortez une conversation, ou votre utilisation, du panneau et laissez-la sur le b
 - **Choix du modèle** pour chaque conversation, à tout moment.
 - **Images et fichiers** : collez une image, joignez des fichiers, ou déposez-les sur une fenêtre détachée.
 - **Sélection du texte à la souris**, collé d'un clic du milieu comme partout sous Linux.
-- **Droits toujours visibles** : jaune en lecture seule (par défaut), orange si Claude peut modifier des fichiers, rouge pour l'accès complet.
+- **Droits toujours visibles** : jaune en lecture seule (par défaut), orange si Claude peut modifier des fichiers, rouge pour l'accès complet. Un clic les change pour la conversation en cours ; les réglages donnent le choix par défaut.
 
 ### Douze thèmes
 

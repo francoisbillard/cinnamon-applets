@@ -74,6 +74,7 @@ class FloatingWindow {
             this.view.actor.visible = true;
             this.view.setOptions({
                 isVisible: () => true,
+                themeKey: () => this.themeKey(),
                 isWatched: () => this._kbGrab,   // open, but maybe not looked at
                 onEntryPress: entry => this._grabKeyboard(entry),
                 onModelChanged: () => applet._saveWindows(),
@@ -86,6 +87,7 @@ class FloatingWindow {
                 prompt: state.prompt,
                 cwd: state.cwd || null,
                 isVisible: () => true,
+                themeKey: () => this.themeKey(),
                 isWatched: () => this._kbGrab,   // open, but maybe not looked at
                 onEntryPress: entry => this._grabKeyboard(entry),
                 onModelChanged: () => applet._saveWindows(),

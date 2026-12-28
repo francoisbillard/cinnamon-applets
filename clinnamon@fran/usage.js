@@ -6,12 +6,12 @@
 const St = imports.gi.St;
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
-const Main = imports.ui.main;
 // The applet's own files: the way of Cinnamon 6.8, or the older one that 6.6 still needs.
 const Extension = imports.ui.extension;
 const Me = Extension.getCurrentExtension ? Extension.getCurrentExtension().imports : null;
 const local = name => (Me ? Me[name] : require("./" + name + ".js")).exports_;
 const U = local("util");
+const Cards = local("cards");
 const { _, fmt, label, num, fmtPct, fmtWhen, fmtDuration, fmtTime, capitalize } = U;
 
 /* What the "steady pace" mark of a bar means, drawn in a small card when the pointer is on
@@ -46,19 +46,7 @@ class PaceCard {
         this._bar._cuHot = true;
         this._bar.queue_repaint();
         let card = this._card = this._build();
-        Main.uiGroup.add_child(card);
-        U.setDirection(card);
-        // above the mark, or below it when there is no room; never off the screen
-        let m = Main.layoutManager.findMonitorForActor(this._bar);
-        let [x, y] = this._bar.get_transformed_position();
-        // its height for that width: without it, wrapped text is cut to one line
-        let w = card.width, h = Math.ceil(card.get_preferred_height(w)[1]);
-        card.set_size(w, h);
-        let left = Math.max(m.x + 6, Math.min(m.x + m.width - w - 6, x + this._markX() - w / 2));
-        let top = y - h - 8 >= m.y + 6 ? y - h - 8 : y + this._bar.height + 8;
-        card.set_position(Math.round(left), Math.round(top));
-        card.opacity = 0;
-        card.ease({ opacity: 255, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        Cards.place(card, this._bar, this._markX(), false);
     }
 
     _hide() {

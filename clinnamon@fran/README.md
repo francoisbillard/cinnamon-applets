@@ -90,7 +90,7 @@ Take a conversation, or your usage, out of the panel and leave it on the desktop
 - **Choice of model** for each conversation, at any time.
 - **Images and files**: paste a picture, attach files, or drop them on a detached window.
 - **Text selection with the mouse**, pasted with a middle click as anywhere else on Linux.
-- **Permissions always in sight**: yellow for read-only (the default), orange when Claude may edit files, red for full access.
+- **Permissions always in sight**: yellow for read-only (the default), orange when Claude may edit files, red for full access. One click changes them for the current conversation; the settings hold the default.
 
 ### Twelve themes
 

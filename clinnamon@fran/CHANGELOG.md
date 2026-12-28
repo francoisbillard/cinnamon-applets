@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.0 — Permissions at hand
+
+*2026-12-28*
+
+- **New**: Click the permissions button above a conversation to change what Claude may do there, without opening the settings.
+- **Changed**: The permissions of the settings are now the default: every new or reopened conversation starts with them.
+- **Improved**: The message that opens a conversation says what the buttons above it are for.
+- **Improved**: Point at the model, the permissions or the system prompt: a card tells what the choice means, and compares the models.
+
 ## 1.9.4 — A window that keeps its size
 
 *2026-12-27*
